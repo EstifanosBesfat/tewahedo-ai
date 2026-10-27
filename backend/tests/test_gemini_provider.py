@@ -1,0 +1,340 @@
+"""Gemini provider tests. These tests do not call the network or use a real key."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from app.answers.gemini import (
+    DEFAULT_MODEL,
+    GeminiAnswerError,
+    GeminiAnswerProvider,
+    GeminiConfigError,
+    GeminiTransportError,
+    build_gemini_client,
+    gemini_provider_from_env,
+)
+from app.answers.schemas import AnswerGenerationRequest, SourcePassage
+
+FAKE_KEY = "test-key-not-real"
+
+
+class FakeGemini:
+    def __init__(
+        self,
+        payload: dict[str, object] | None = None,
+        error: BaseException | None = None,
+        script: list[object] | None = None,
+    ) -> None:
+        self.payload = payload
+        self.error = error
+        self.script = list(script or [])
+        self.calls: list[dict[str, object]] = []
+
+    def generate(self, model_name: str, body: dict[str, object]) -> dict[str, object]:
+        self.calls.append({"model": model_name, "body": body})
+        if self.script:
+            item = self.script.pop(0)
+            if isinstance(item, BaseException):
+                raise item
+            if not isinstance(item, dict):
+                raise AssertionError("scripted Gemini payloads must be objects")
+            return item
+        if self.error is not None:
+            raise self.error
+        if self.payload is None:
+            raise AssertionError("FakeGemini needs a payload")
+        return self.payload
+
+
+def _passage() -> SourcePassage:
+    return SourcePassage(
+        rank=1,
+        document_id="10commandments",
+        source_filename="10commandments.pdf",
+        parent_chunk_id="10commandments:chunk-0032",
+        page_start=11,
+        page_end=11,
+        extraction_method="ocr",
+        source_quality_score=80,
+        text="ሰንበትን የማክበር ትእዛዝ ከሕግ አስቀድሞ ተሰጠ",
+        retrieved_units=[],
+    )
+
+
+def _request(
+    passages: list[SourcePassage] | None = None,
+    contradictory: bool = False,
+) -> AnswerGenerationRequest:
+    return AnswerGenerationRequest(
+        question_id="direct-02",
+        question="ሰንበትን የማክበር ትእዛዝ መቼ ተሰጠ?",
+        language="am",
+        passages=passages if passages is not None else [_passage()],
+        contradictory=contradictory,
+    )
+
+
+def _model_json(**overrides: object) -> str:
+    payload: dict[str, object] = {
+        "answer_text": "ከተመለሰው ምንጭ የሰንበት ትእዛዝ ከሕግ አስቀድሞ ተሰጥቷል።",
+        "abstained": False,
+        "abstention_code": "none",
+        "cited_parent_chunk_ids": ["10commandments:chunk-0032"],
+    }
+    payload.update(overrides)
+    return json.dumps(payload, ensure_ascii=False)
+
+
+def _gemini_payload(content: str, thought: str | None = None, finish: str = "STOP") -> dict[str, object]:
+    parts: list[dict[str, object]] = []
+    if thought is not None:
+        parts.append({"text": thought, "thought": True})
+    parts.append({"text": content})
+    return {
+        "candidates": [
+            {
+                "content": {"role": "model", "parts": parts},
+                "finishReason": finish,
+            }
+        ]
+    }
+
+
+def test_missing_api_key_fails_before_a_client_exists(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.setattr("app.answers.env.backend_env_path", lambda: tmp_path / "missing.env")
+
+    with pytest.raises(GeminiConfigError) as missing_key:
+        gemini_provider_from_env()
+
+    assert missing_key.value.code == "missing_api_key"
+    assert FAKE_KEY not in str(missing_key.value)
+    assert "GEMINI_API_KEY" in str(missing_key.value)
+
+
+def test_env_file_defaults_the_flash_model_without_overriding_the_process(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        f"GEMINI_API_KEY={FAKE_KEY}\nGEMINI_TIMEOUT_SECONDS=15\n",
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.setenv("GEMINI_TIMEOUT_SECONDS", "20")
+    monkeypatch.setattr("app.answers.env.backend_env_path", lambda: env_file)
+    created: dict[str, object] = {}
+
+    def factory(api_key: str, timeout: float) -> FakeGemini:
+        created["api_key"] = api_key
+        created["timeout"] = timeout
+        return FakeGemini(_gemini_payload(_model_json()))
+
+    monkeypatch.setattr("app.answers.gemini.build_gemini_client", factory)
+
+    provider = gemini_provider_from_env()
+
+    assert provider.model_name == DEFAULT_MODEL
+    assert created["api_key"] == FAKE_KEY
+    assert created["timeout"] == 20.0
+
+
+def test_explicit_model_is_used_as_given(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        f"GEMINI_API_KEY={FAKE_KEY}\nGEMINI_MODEL=gemini-3.6-flash\n",
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.setattr("app.answers.env.backend_env_path", lambda: env_file)
+    monkeypatch.setattr(
+        "app.answers.gemini.build_gemini_client",
+        lambda api_key, timeout: FakeGemini(_gemini_payload(_model_json())),
+    )
+
+    provider = gemini_provider_from_env()
+
+    assert provider.model_name == "gemini-3.6-flash"
+
+
+def test_mocked_completion_copies_citation_metadata_and_hides_pages() -> None:
+    client = FakeGemini(_gemini_payload(_model_json(), thought="hidden reasoning"))
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=client,
+        timeout_seconds=15,
+    )
+    passage = _passage()
+
+    answer = provider.generate(_request([passage]))
+
+    call = client.calls[0]
+    assert call["model"] == "gemini-3.8-flash"
+    body = call["body"]
+    assert isinstance(body, dict)
+    prompt = json.dumps(body, ensure_ascii=False)
+    assert FAKE_KEY not in prompt
+    assert "page_start" not in prompt
+    assert "10commandments.pdf" not in prompt
+    assert passage.parent_chunk_id in prompt
+    assert "hidden reasoning" not in answer.answer_text
+    generation = body["generationConfig"]
+    assert isinstance(generation, dict)
+    assert generation["responseMimeType"] == "application/json"
+    assert generation["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert answer.provider_name == "gemini"
+    assert answer.model_name == "gemini-3.8-flash"
+    assert answer.abstained is False
+    assert answer.citations[0].parent_chunk_id == passage.parent_chunk_id
+    assert answer.citations[0].document_id == "10commandments"
+    assert answer.citations[0].page_start == 11
+    assert answer.citations[0].page_end == 11
+    assert answer.citations[0].excerpt == passage.text
+
+
+def test_unknown_chunk_id_abstains_without_keeping_the_invented_citation() -> None:
+    client = FakeGemini(
+        _gemini_payload(_model_json(cited_parent_chunk_ids=["10commandments:chunk-9999"]))
+    )
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=client,
+    )
+
+    answer = provider.generate(_request())
+
+    assert answer.abstained is True
+    assert answer.abstention_code == "rejected_citations"
+    assert answer.citations == []
+    assert answer.rejected_citation_ids == ["10commandments:chunk-9999"]
+
+
+def test_missing_and_contradictory_evidence_abstain_without_calling_gemini() -> None:
+    client = FakeGemini(_gemini_payload(_model_json()))
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=client,
+    )
+
+    missing = provider.generate(_request([]))
+    contradictory = provider.generate(_request(contradictory=True))
+
+    assert client.calls == []
+    assert missing.abstained is True
+    assert missing.abstention_code == "missing_evidence"
+    assert missing.provider_name == "gemini"
+    assert contradictory.abstained is True
+    assert contradictory.abstention_code == "contradictory_evidence"
+    assert "አያስረግጡም" in contradictory.answer_text
+
+
+def test_invalid_json_names_gemini_and_hides_the_key() -> None:
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=FakeGemini(_gemini_payload("not-json")),
+    )
+
+    with pytest.raises(GeminiAnswerError) as caught:
+        provider.generate(_request())
+
+    assert caught.value.code == "invalid_response"
+    assert "Groq" not in str(caught.value)
+    assert FAKE_KEY not in str(caught.value)
+
+
+def test_server_error_retries_and_authentication_does_not() -> None:
+    waits: list[float] = []
+    recovered = FakeGemini(
+        script=[
+            GeminiTransportError("http", status_code=503),
+            _gemini_payload(_model_json()),
+        ]
+    )
+    rejected = FakeGemini(error=GeminiTransportError("http", status_code=401))
+    distant = FakeGemini(
+        error=GeminiTransportError("http", status_code=429, retry_after=90)
+    )
+    limited = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=recovered,
+        sleeper=waits.append,
+    )
+    unauthorized = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=rejected,
+        sleeper=waits.append,
+    )
+    rate_limited = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=distant,
+        sleeper=waits.append,
+    )
+
+    answer = limited.generate(_request())
+    with pytest.raises(GeminiAnswerError) as auth_error:
+        unauthorized.generate(_request())
+    with pytest.raises(GeminiAnswerError) as wait_error:
+        rate_limited.generate(_request())
+
+    assert answer.provider_name == "gemini"
+    assert waits == [1.0]
+    assert len(recovered.calls) == 2
+    assert auth_error.value.code == "authentication"
+    assert len(rejected.calls) == 1
+    assert wait_error.value.code == "rate_limit"
+    assert "90" in str(wait_error.value)
+    assert FAKE_KEY not in str(wait_error.value)
+    assert len(distant.calls) == 1
+
+
+def test_http_client_puts_the_key_in_a_header(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: dict[str, object] = {}
+
+    class FakeResponse:
+        def __enter__(self) -> "FakeResponse":
+            return self
+
+        def __exit__(self, *_args: object) -> bool:
+            return False
+
+        def read(self) -> bytes:
+            return b'{"candidates":[]}'
+
+    def fake_urlopen(request: object, timeout: float) -> FakeResponse:
+        captured["url"] = request.full_url  # type: ignore[attr-defined]
+        captured["header"] = request.get_header("X-goog-api-key")  # type: ignore[attr-defined]
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr("app.answers.gemini.urllib.request.urlopen", fake_urlopen)
+    client = build_gemini_client(FAKE_KEY, 12)
+
+    payload = client.generate("gemini-3.8-flash", {"contents": []})
+
+    assert payload == {"candidates": []}
+    assert captured["timeout"] == 12
+    assert captured["header"] == FAKE_KEY
+    url = str(captured["url"])
+    assert FAKE_KEY not in url
+    assert url.endswith("/models/gemini-3.8-flash:generateContent")
+
+
+def test_model_id_with_a_slash_is_rejected_before_a_request() -> None:
+    with pytest.raises(GeminiConfigError) as caught:
+        GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini/flash")
+
+    assert caught.value.code == "invalid_model"
