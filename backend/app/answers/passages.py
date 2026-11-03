@@ -21,6 +21,7 @@ class ParentCorpus:
             raise ValueError("corpus must contain a chunks list")
         self.document_id = str(document["document_id"])
         self.source_filename = str(document["source_filename"])
+        self._source_by_chunk: dict[str, str] = {}
         self._chunks: dict[str, Mapping[str, object]] = {}
         for chunk in chunks:
             if not isinstance(chunk, Mapping):
@@ -34,6 +35,54 @@ class ParentCorpus:
     @classmethod
     def load(cls, path: Path) -> "ParentCorpus":
         return cls(json.loads(path.read_text(encoding="utf-8")))
+
+    @classmethod
+    def load_many(cls, paths: Sequence[Path]) -> "ParentCorpus":
+        """Load parent chunks from several prepared documents.
+
+        Chunk text stays exactly as stored. Each passage keeps the source
+        filename of the file that contained its parent chunk.
+        """
+
+        if not paths:
+            raise ValueError("at least one corpus file is required")
+        chunks: list[object] = []
+        filenames: dict[str, str] = {}
+        document_ids: list[str] = []
+        source_filenames: list[str] = []
+        for path in paths:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(document, Mapping):
+                raise ValueError("corpus must be an object")
+            page_chunks = document.get("chunks")
+            if not isinstance(page_chunks, list):
+                raise ValueError("corpus must contain a chunks list")
+            document_ids.append(str(document["document_id"]))
+            source_filename = str(document["source_filename"])
+            source_filenames.append(source_filename)
+            for chunk in page_chunks:
+                if not isinstance(chunk, Mapping):
+                    raise ValueError("each corpus chunk must be an object")
+                chunk_id = str(chunk["chunk_id"])
+                if chunk_id in filenames:
+                    raise ValueError(f"duplicate chunk id {chunk_id}")
+                chunks.append(chunk)
+                filenames[chunk_id] = source_filename
+        if len(paths) == 1:
+            merged_id = document_ids[0]
+            merged_filename = source_filenames[0]
+        else:
+            merged_id = "combined"
+            merged_filename = "combined"
+        corpus = cls(
+            {
+                "document_id": merged_id,
+                "source_filename": merged_filename,
+                "chunks": chunks,
+            }
+        )
+        corpus._source_by_chunk = filenames
+        return corpus
 
     def text(self, parent_chunk_id_value: str) -> str:
         return str(self._chunk(parent_chunk_id_value)["text"])
@@ -53,7 +102,10 @@ class ParentCorpus:
         return SourcePassage(
             rank=rank,
             document_id=str(chunk["document_id"]),
-            source_filename=self.source_filename,
+            source_filename=self._source_by_chunk.get(
+                str(chunk["chunk_id"]),
+                self.source_filename,
+            ),
             parent_chunk_id=str(chunk["chunk_id"]),
             page_start=int(chunk["page_start"]),
             page_end=int(chunk["page_end"]),

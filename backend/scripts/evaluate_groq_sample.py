@@ -24,7 +24,12 @@ from app.answers.passages import ParentCorpus, passages_from_search_results
 from app.retrieval.runtime import create_bge_m3_service
 
 QUESTIONS_PATH = BACKEND_ROOT / "data" / "evaluation" / "amharic_retrieval_questions.json"
-CORPUS_PATH = BACKEND_ROOT / "data" / "processed" / "10commandments.chunks.json"
+PROCESSED = BACKEND_ROOT / "data" / "processed"
+CORPUS_PATHS = [
+    PROCESSED / "10commandments.chunks.json",
+    PROCESSED / "meron.chunks.json",
+    PROCESSED / "halewotegziabher.chunks.json",
+]
 OUTPUT_JSON = BACKEND_ROOT / "data" / "evaluation" / "groq-answer-sample.json"
 OUTPUT_REPORT = BACKEND_ROOT / "data" / "evaluation" / "groq-answer-sample-report.md"
 
@@ -39,7 +44,7 @@ def main() -> None:
         print(str(exc))
         print(f"wrote {OUTPUT_JSON}")
         return
-    corpus = ParentCorpus.load(CORPUS_PATH)
+    corpus = ParentCorpus.load_many(CORPUS_PATHS)
     service = create_bge_m3_service()
 
     def retrieve(question: str):

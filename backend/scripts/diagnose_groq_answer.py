@@ -34,7 +34,12 @@ SNAPSHOT = (
     / "5617a9f61b028005a4858fdac845db406aefb181"
 )
 QUESTIONS_PATH = BACKEND_ROOT / "data" / "evaluation" / "amharic_retrieval_questions.json"
-CORPUS_PATH = BACKEND_ROOT / "data" / "processed" / "10commandments.chunks.json"
+PROCESSED = BACKEND_ROOT / "data" / "processed"
+CORPUS_PATHS = [
+    PROCESSED / "10commandments.chunks.json",
+    PROCESSED / "meron.chunks.json",
+    PROCESSED / "halewotegziabher.chunks.json",
+]
 OUTPUT_JSON = BACKEND_ROOT / "data" / "evaluation" / "groq-answer-diagnostic-top3.json"
 OUTPUT_REPORT = BACKEND_ROOT / "data" / "evaluation" / "groq-answer-diagnostic-top3-report.md"
 
@@ -50,7 +55,7 @@ def main() -> None:
         if question["question_id"] == QUESTION_ID
     ]
     provider = groq_provider_from_env()
-    corpus = ParentCorpus.load(CORPUS_PATH)
+    corpus = ParentCorpus.load_many(CORPUS_PATHS)
     service = create_bge_m3_service(model_path=SNAPSHOT)
 
     def retrieve(question: str):

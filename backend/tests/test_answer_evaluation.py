@@ -398,3 +398,60 @@ def test_written_dataset_keeps_the_question_and_parent_ranking() -> None:
         ]
         assert record.source_passages_retrieved[0].document_id == "10commandments"
         assert record.source_passages_retrieved[0].source_filename == "10commandments.pdf"
+
+
+def test_load_many_keeps_each_document_filename(tmp_path: Path) -> None:
+    first = tmp_path / "meron.chunks.json"
+    second = tmp_path / "halewotegziabher.chunks.json"
+    first.write_text(
+        json.dumps(
+            {
+                "document_id": "meron",
+                "source_filename": "meron.pdf",
+                "chunks": [
+                    {
+                        "chunk_id": "meron:chunk-0001",
+                        "document_id": "meron",
+                        "page_start": 1,
+                        "page_end": 1,
+                        "text": "ሜሮን",
+                        "extraction_method": "ocr",
+                        "source_quality_score": 87.0,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    second.write_text(
+        json.dumps(
+            {
+                "document_id": "halewotegziabher",
+                "source_filename": "halewotegziabher.pdf",
+                "chunks": [
+                    {
+                        "chunk_id": "halewotegziabher:chunk-0001",
+                        "document_id": "halewotegziabher",
+                        "page_start": 1,
+                        "page_end": 1,
+                        "text": "ሀልዎተ አግዚአብሔር",
+                        "extraction_method": "ocr",
+                        "source_quality_score": 86.0,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    corpus = ParentCorpus.load_many([first, second])
+    hits = [
+        _hit("halewotegziabher:chunk-0001:unit-01", "unit", page_start=1, page_end=1),
+        _hit("meron:chunk-0001:unit-01", "unit", page_start=1, page_end=1),
+    ]
+    passages = passages_from_search_results(hits, corpus, width=5)
+    assert [passage.source_filename for passage in passages] == [
+        "halewotegziabher.pdf",
+        "meron.pdf",
+    ]
+    assert passages[0].text == "ሀልዎተ አግዚአብሔር"
+    assert passages[1].text == "ሜሮን"

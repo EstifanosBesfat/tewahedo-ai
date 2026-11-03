@@ -1,8 +1,8 @@
-"""Answer one question from live BGE-M3 passages and Groq.
+"""Answer one question from live BGE-M3 passages and Gemini Flash.
 
-Run this from the backend directory after backend/.env contains GROQ_API_KEY
-and GROQ_MODEL. The script prints the answer and citation ids. It does not
-print the API key.
+Run this from the backend directory after backend/.env contains GEMINI_API_KEY.
+GEMINI_MODEL defaults to gemini-3.5-flash. The script prints the answer and
+citation ids. It does not print the API key.
 """
 
 from __future__ import annotations
@@ -14,12 +14,17 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
-from app.answers.groq import GroqAnswerError, GroqConfigError, groq_provider_from_env
+from app.answers.gemini import GeminiAnswerError, GeminiConfigError, gemini_provider_from_env
 from app.answers.passages import ParentCorpus, passages_from_search_results
 from app.answers.schemas import AnswerGenerationRequest
 from app.retrieval.runtime import create_bge_m3_service
 
-CORPUS_PATH = BACKEND_ROOT / "data" / "processed" / "10commandments.chunks.json"
+PROCESSED = BACKEND_ROOT / "data" / "processed"
+CORPUS_PATHS = [
+    PROCESSED / "10commandments.chunks.json",
+    PROCESSED / "meron.chunks.json",
+    PROCESSED / "halewotegziabher.chunks.json",
+]
 
 
 def main() -> None:
@@ -27,10 +32,10 @@ def main() -> None:
         raise SystemExit("Usage: python scripts/answer_question.py \"የጥያቄ ጽሑፍ\"")
     question = sys.argv[1].strip()
     try:
-        provider = groq_provider_from_env()
-    except GroqConfigError as exc:
+        provider = gemini_provider_from_env()
+    except GeminiConfigError as exc:
         raise SystemExit(str(exc)) from exc
-    corpus = ParentCorpus.load(CORPUS_PATH)
+    corpus = ParentCorpus.load_many(CORPUS_PATHS)
     service = create_bge_m3_service()
     passages = passages_from_search_results(service.search(question, top_k=20), corpus)
     try:
@@ -42,7 +47,7 @@ def main() -> None:
                 passages=passages,
             )
         )
-    except GroqAnswerError as exc:
+    except GeminiAnswerError as exc:
         raise SystemExit(f"{exc.code}: {exc}") from exc
     print(f"model: {answer.model_name}")
     print(f"abstained: {answer.abstained}")

@@ -32,21 +32,23 @@ From `backend/`, extract a PDF already stored in `data/raw/`:
 .\.venv\Scripts\python.exe scripts\extract_pdf.py document.pdf
 ```
 
-## Groq answers
+## Gemini answers
 
-Answer generation uses the official `groq` Python SDK. The API key stays in a local file that Git ignores. The application reads `GROQ_MODEL` and calls that model id; it does not substitute another model.
+Live answers use Gemini Flash through the free Google AI Studio API. The key stays in `backend/.env`, which Git ignores. `scripts/answer_question.py` calls `GEMINI_MODEL` and does not substitute another model. Retrieval, the prompt, abstention, and citation checks are the same path as before.
 
-Create `backend/.env` yourself and put these lines in it. Replace the placeholders locally. Do not paste the key into chat, source files, or tests:
+Create a key at [Google AI Studio](https://aistudio.google.com/apikey), then put these lines in `backend/.env`. Paste the key only in that file. Do not paste it into chat, source files, or tests:
 
 ```
-GROQ_API_KEY=your_actual_key_here
-GROQ_MODEL=your_selected_model_id
-GROQ_TIMEOUT_SECONDS=60
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_TIMEOUT_SECONDS=60
 ```
 
-`backend/.env.example` shows the same placeholders. Groq's current chat-completions quickstart uses `llama-3.3-70b-versatile`. The models page also lists `llama-3.1-8b-instant`, `openai/gpt-oss-20b`, and `openai/gpt-oss-120b`. Rate limits differ by model and account, so set `GROQ_MODEL` to an id your account can call.
+`gemini-3.5-flash` is a free-tier Flash model that answers on a new AI Studio key. `gemini-3.8-flash` is listed for the same key, but during this check it did not return a response. `backend/.env.example` lists the same names.
 
-From `backend/`, install the SDK and confirm Git ignores the key file without printing it:
+The Groq sample scripts still read `GROQ_API_KEY` and `GROQ_MODEL`. Those scripts are separate from `answer_question.py`.
+
+From `backend/`, install dependencies and confirm Git ignores the key file without printing it:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -61,19 +63,19 @@ Start the ingestion API from `backend/`:
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Ask one question from `backend/`. The first run loads the local BGE-M3 retrieval model, then sends the top retrieved parent passages to Groq:
+Ask one question from `backend/`. The first run loads the local BGE-M3 retrieval model, then sends the top retrieved parent passages to Gemini:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\answer_question.py "ሰንበትን የማክበር ትእዛዝ መቼ ተሰጠ?"
 ```
 
-A four-question sample writes `backend/data/evaluation/groq-answer-sample.json` and does not replace the frozen retrieval files:
+A four-question Groq sample writes `backend/data/evaluation/groq-answer-sample.json` and does not replace the frozen retrieval files:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\evaluate_groq_sample.py
 ```
 
-If Groq rejects the key, the process exits with `authentication`. A rate limit exits with `rate_limit`. An unknown or unavailable model exits with `model_unavailable` and is not replaced. A missing key exits with the message to set `GROQ_API_KEY` in `backend/.env`.
+If Gemini rejects the key, the process exits with `authentication`. A rate limit exits with `rate_limit`. An unknown or unavailable model exits with `model_unavailable` and is not replaced. A missing key exits with the message to set `GEMINI_API_KEY` in `backend/.env`.
 
 ## Frontend
 
