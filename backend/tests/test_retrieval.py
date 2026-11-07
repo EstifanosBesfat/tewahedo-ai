@@ -248,6 +248,51 @@ def test_indexes_searches_and_preserves_all_provenance(
     assert results[0].similarity_score > results[1].similarity_score
 
 
+def test_search_drops_url_only_pages_and_keeps_answer_text(tmp_path: Path) -> None:
+    chunks = [
+        *_prepared_document().chunks,
+        PreparedChunk(
+            chunk_id="sample:chunk-0003",
+            document_id="sample",
+            page_start=8,
+            page_end=8,
+            text="www.ethiopianorthodox.org",
+            extraction_method="pymupdf",
+            source_quality_score=35.0,
+        ),
+    ]
+    document = PreparedDocument(
+        document_id="sample",
+        source_filename="sample.pdf",
+        source_page_count=8,
+        chunking=ChunkingConfig(target_chars=1200, overlap_chars=150),
+        chunk_count=len(chunks),
+        chunks=chunks,
+    )
+    source_path = tmp_path / "sample.chunks.json"
+    source_path.write_text(document.model_dump_json(indent=2), encoding="utf-8")
+    provider = KeywordEmbeddingProvider()
+    store = ChromaVectorStore(
+        persist_path=tmp_path / "chroma",
+        collection_name="test_url_only_filter",
+        model_name=provider.model_name,
+        dimension=provider.dimension,
+    )
+    service = RetrievalService(provider, store)
+    service.index_document(source_path)
+
+    url_first = service.search("unrelated query", top_k=2)
+    sabbath = service.search("ሰንበት ለምን ተሰጠ?", top_k=1)
+
+    assert {hit.chunk_id for hit in url_first} == {
+        "sample:chunk-0001",
+        "sample:chunk-0002",
+    }
+    assert all("ethiopianorthodox" not in hit.text for hit in url_first)
+    assert sabbath[0].chunk_id == "sample:chunk-0001"
+    assert store.count == 3
+
+
 @pytest.mark.parametrize(
     ("query", "top_k"),
     [

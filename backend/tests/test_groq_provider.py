@@ -244,9 +244,11 @@ def test_answer_prompt_states_grounding_and_language_rules() -> None:
     assert "only the supplied passages" in system
     assert "clear, natural Amharic" in system
     assert "explicitly requests another language" in system
+    assert "Do not insert English words" in system
     assert "historical, biblical, doctrinal, or denominational" in system
     assert "what it does not establish" in system
-    assert "concise explanation" in system
+    assert "complete answer" in system
+    assert "Do not stop after the first clause" in system
     assert "generic filler" in system
     assert "say so honestly" in system
     assert "Do not guess" in system

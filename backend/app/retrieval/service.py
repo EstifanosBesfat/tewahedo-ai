@@ -9,6 +9,8 @@ from app.retrieval.embeddings import EmbeddingProvider
 from app.retrieval.schemas import IndexingReport, SearchResult, TokenLimitItem
 from app.retrieval.store import ChromaVectorStore
 
+_URL_ONLY_FETCH_PADDING = 8
+
 
 class RetrievalService:
     def __init__(
@@ -62,4 +64,15 @@ class RetrievalService:
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
         query_vector = self.embedding_provider.embed_query(normalized)
-        return self.vector_store.search(query_vector, top_k)
+        available = self.vector_store.count
+        if available == 0:
+            return []
+        from app.retrieval.hybrid_experiment import is_url_only_passage
+
+        fetch = min(available, top_k + _URL_ONLY_FETCH_PADDING)
+        hits = [
+            hit
+            for hit in self.vector_store.search(query_vector, fetch)
+            if not is_url_only_passage(hit.text)
+        ]
+        return hits[:top_k]

@@ -1,8 +1,9 @@
 """Offline dense-plus-lexical retrieval experiment.
 
-RetrievalService.search is unchanged. This module ranks prepared units with
-Okapi BM25, fuses that order with a dense ranking by Reciprocal Rank Fusion,
-and can drop URL-only pages from an experiment candidate list. It does not
+This module ranks prepared units with Okapi BM25, fuses that order with a
+dense ranking by Reciprocal Rank Fusion, and can drop URL-only pages from an
+experiment candidate list. Live search reuses is_url_only_passage so the
+church-site address does not occupy an answer slot. This module does not
 read or write the vector index.
 """
 

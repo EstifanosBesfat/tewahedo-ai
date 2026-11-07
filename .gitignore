@@ -7,3 +7,11 @@ backend/.tessdata/
 backend/data/vectorstore/
 .env
 **/.env
+
+# Local eval scratch. Keep official 20-question and retrieval reports tracked.
+backend/data/evaluation/groq-answer-controlled-four-*.json
+backend/data/evaluation/groq-answer-controlled-four-*.md
+backend/data/evaluation/new-agent-rag-improvement-prompt.md
+backend/data/evaluation/paraphrased-02-retrieval-diagnostic.json
+backend/scripts/check_evaluation_progress.py
+backend/scripts/diagnose_paraphrased_02_retrieval.py
