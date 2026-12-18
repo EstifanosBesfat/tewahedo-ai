@@ -3,6 +3,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+node_modules/
+dist/
 backend/.tessdata/
 backend/data/vectorstore/
 .env
@@ -15,3 +17,7 @@ backend/data/evaluation/new-agent-rag-improvement-prompt.md
 backend/data/evaluation/paraphrased-02-retrieval-diagnostic.json
 backend/scripts/check_evaluation_progress.py
 backend/scripts/diagnose_paraphrased_02_retrieval.py
+
+# Source PDFs live outside git; track them with a manifest (roadmap M1).
+# The three PDFs committed before this rule stay tracked.
+backend/data/raw/*.pdf

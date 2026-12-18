@@ -1,0 +1,84 @@
+"""HTTP tests for live answers. The retrieval model and Gemini stay mocked."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from app.answers.gemini import GeminiAnswerError, GeminiConfigError
+from app.answers.schemas import Citation, GeneratedAnswer
+from app.main import app
+
+
+def _answer() -> GeneratedAnswer:
+    return GeneratedAnswer(
+        question_id="ad-hoc",
+        language="am",
+        answer_text="ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
+        abstained=False,
+        abstention_code="none",
+        citations=[
+            Citation(
+                document_id="meron",
+                source_filename="meron.pdf",
+                parent_chunk_id="meron:chunk-0001",
+                page_start=1,
+                page_end=1,
+                excerpt="ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
+                role="supports_answer",
+            )
+        ],
+        supporting_parent_chunk_ids=["meron:chunk-0001"],
+        rejected_citation_ids=[],
+        provider_name="gemini",
+        model_name="gemini-3.5-flash",
+    )
+
+
+def test_create_answer_returns_text_and_citations(monkeypatch) -> None:
+    monkeypatch.setattr("app.main.answer_live_question", lambda question: _answer())
+    response = TestClient(app).post("/answers", json={"question": "ሜሮን ምንድን ነዉ?"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["answer_text"] == "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።"
+    assert body["abstained"] is False
+    assert body["abstention_code"] == "none"
+    assert body["model_name"] == "gemini-3.5-flash"
+    assert body["citations"] == [
+        {
+            "document_id": "meron",
+            "source_filename": "meron.pdf",
+            "parent_chunk_id": "meron:chunk-0001",
+            "page_start": 1,
+            "page_end": 1,
+            "role": "supports_answer",
+            "excerpt": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
+        }
+    ]
+
+
+def test_create_answer_rejects_a_blank_question() -> None:
+    response = TestClient(app).post("/answers", json={"question": "   "})
+    assert response.status_code == 422
+
+
+def test_create_answer_maps_rate_limit(monkeypatch) -> None:
+    def raise_rate_limit(question: str) -> GeneratedAnswer:
+        raise GeminiAnswerError("rate_limit", "Gemini is rate limited. Try again soon.")
+
+    monkeypatch.setattr("app.main.answer_live_question", raise_rate_limit)
+    response = TestClient(app).post("/answers", json={"question": "ሜሮን ምንድን ነዉ?"})
+    assert response.status_code == 429
+    assert response.json()["detail"] == {
+        "code": "rate_limit",
+        "message": "Gemini is rate limited. Try again soon.",
+    }
+
+
+def test_create_answer_maps_missing_config(monkeypatch) -> None:
+    def raise_config(question: str) -> GeneratedAnswer:
+        raise GeminiConfigError("missing_api_key", "Set GEMINI_API_KEY in backend/.env.")
+
+    monkeypatch.setattr("app.main.answer_live_question", raise_config)
+    response = TestClient(app).post("/answers", json={"question": "ሜሮን ምንድን ነዉ?"})
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "missing_api_key"

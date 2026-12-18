@@ -3,7 +3,7 @@
 **Date:** 2026-11-03  
 **Model:** `gemini-3.5-flash`  
 **Corpus:** `10commandments`, `meron`, `halewotegziabher` parent chunks  
-**Live answers:** [`manual-review-questions-20-gemini.json`](manual-review-questions-20-gemini.json)  
+**Answers for this score:** [`manual-review-questions-20-gemini-2026-11-03.json`](manual-review-questions-20-gemini-2026-11-03.json)  
 **Baseline kept:** [`manual-review-questions-20-gemini-2026-10-24.json`](manual-review-questions-20-gemini-2026-10-24.json) (10commandments-only)
 
 Judged against expected answers in [`manual-review-questions-20.json`](manual-review-questions-20.json). An honest abstention is correct for out-of-scope questions and a product miss when the source book contains the answer.

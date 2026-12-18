@@ -1,0 +1,127 @@
+"""Answer one live question with the indexed corpus and Gemini.
+
+The retrieval model and parent corpus load once, either in the background at
+server startup (``start_warm_up``) or on the first question. The Gemini
+provider loads on the first question, so a missing key never blocks search
+from warming up. This module does not read or print the API key, and it
+never logs question text: incognito questions must leave no trace.
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+import time
+from pathlib import Path
+from typing import Literal
+
+from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
+from app.answers.passages import ParentCorpus, passages_from_search_results
+from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer
+from app.retrieval.runtime import create_bge_m3_service
+from app.retrieval.service import RetrievalService
+
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+PROCESSED = BACKEND_ROOT / "data" / "processed"
+CORPUS_PATHS = [
+    PROCESSED / "10commandments.chunks.json",
+    PROCESSED / "meron.chunks.json",
+    PROCESSED / "halewotegziabher.chunks.json",
+]
+SEARCH_TOP_K = 20
+
+ResourceState = Literal["idle", "loading", "ready", "failed"]
+
+logger = logging.getLogger("tewahedo.answers")
+
+_lock = threading.Lock()
+_state: ResourceState = "idle"
+_provider: GeminiAnswerProvider | None = None
+_corpus: ParentCorpus | None = None
+_service: RetrievalService | None = None
+
+
+def readiness() -> ResourceState:
+    """Report whether the retrieval model and corpus are loaded."""
+
+    return _state
+
+
+def warm_up() -> None:
+    """Load the retrieval model and corpus. Failures are logged, not raised."""
+
+    global _state
+    started = time.perf_counter()
+    try:
+        _retrieval_resources()
+    except Exception:
+        _state = "failed"
+        logger.exception("retrieval warm-up failed")
+        return
+    logger.info("retrieval warm-up finished in %.1fs", time.perf_counter() - started)
+
+
+def start_warm_up() -> threading.Thread:
+    thread = threading.Thread(target=warm_up, name="tewahedo-warm-up", daemon=True)
+    thread.start()
+    return thread
+
+
+def answer_live_question(question: str) -> GeneratedAnswer:
+    """Search the local index and ask Gemini, using the same path as the script."""
+
+    cleaned = question.strip()
+    if not cleaned:
+        raise ValueError("question must not be empty")
+    corpus, service = _retrieval_resources()
+    provider = _answer_provider()
+
+    started = time.perf_counter()
+    hits = service.search(cleaned, top_k=SEARCH_TOP_K)
+    passages = passages_from_search_results(hits, corpus)
+    searched = time.perf_counter()
+    answer = provider.generate(
+        AnswerGenerationRequest(
+            question_id="ad-hoc",
+            question=cleaned,
+            language="am",
+            passages=passages,
+        )
+    )
+    logger.info(
+        "answer question_chars=%d hits=%d passages=%s cited=%s abstention=%s "
+        "search_s=%.2f generate_s=%.2f",
+        len(cleaned),
+        len(hits),
+        [passage.parent_chunk_id for passage in passages],
+        [citation.parent_chunk_id for citation in answer.citations],
+        answer.abstention_code,
+        searched - started,
+        time.perf_counter() - searched,
+    )
+    return answer
+
+
+def _retrieval_resources() -> tuple[ParentCorpus, RetrievalService]:
+    global _state, _corpus, _service
+    with _lock:
+        if _corpus is None or _service is None:
+            _state = "loading"
+            try:
+                if _corpus is None:
+                    _corpus = ParentCorpus.load_many(CORPUS_PATHS)
+                if _service is None:
+                    _service = create_bge_m3_service()
+            except Exception:
+                _state = "failed"
+                raise
+        _state = "ready"
+        return _corpus, _service
+
+
+def _answer_provider() -> GeminiAnswerProvider:
+    global _provider
+    with _lock:
+        if _provider is None:
+            _provider = gemini_provider_from_env()
+        return _provider

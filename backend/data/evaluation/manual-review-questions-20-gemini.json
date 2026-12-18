@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-03T18:05:04.904852+00:00",
+  "generated_at": "2026-11-07T07:18:48.862724+00:00",
   "provider": "gemini",
   "model": "gemini-3.5-flash",
   "vector_store": "backend/data/vectorstore/bge-m3-units",
@@ -13,7 +13,7 @@
       "question_id": "set20-direct-01",
       "category": "direct",
       "question": "ሁለተኛው ትእዛዝ ምን ይላል?",
-      "answer_text": "በተሰጠው ማስረጃ መሠረት ሁለተኛው ትእዛዝ «የእግዚአብሔርን የአምላክህን ስም በከንቱ አትጥራ» ይላል።",
+      "answer_text": "ሁለተኛው ትእዛዝ «የእግዚአብሔርን የአምላክህን ስም በከንቱ አትጥራ» ይላል፤ እግዚአብሔር ስሙን በከንቱ የሚጠራውን ከበደል አያነጻውምና።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -53,7 +53,7 @@
       "question_id": "set20-direct-03",
       "category": "direct",
       "question": "ሜሮን ምንድን ነው?",
-      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ሲሆን «ሜሮን» የሚለው ቃል የግሪክ ቃል ነው፤ ትርጉሙም ቅብዕ ማለት ነው።",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው፤ «ሜሮን» የሚለው ቃል የግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -73,7 +73,7 @@
       "question_id": "set20-direct-04",
       "category": "direct",
       "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
-      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው በአንብሮተ እድ የተሾመ ሥልጣነ ክህነት ያለው ሰው ነው።",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው በአንብሮተ እድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -93,7 +93,7 @@
       "question_id": "set20-direct-05",
       "category": "direct",
       "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
-      "answer_text": "«እግዚአብሔር» የሚለው የአምላክ የባሕርይ ስም ትርጉሙ «ዓለምን ፈጥሮ የሚገዛ» ማለት ነው።",
+      "answer_text": "«እግዚአብሔር» የሚለው ስም ትርጉሙ «ዓለምን ፈጥሮ የሚገዛ» ማለት ነው።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -113,7 +113,7 @@
       "question_id": "set20-paraphrased-01",
       "category": "paraphrased",
       "question": "ዓለምንና ፍላጎቷን በፍቅር የሚከተል ሰው፣ እግዚአብሔርን መውደድና መታዘዝ ይቀረዋልን?",
-      "answer_text": "አዎ፤ ከዓለም ጋር በፍቅር የተሳሰረ (ዓለምንና ፍላጎቷን በፍቅር የሚከተል) ሰው የእግዚአብሔርን ፍቅር፣ ለእርሱም ያለውን ታዛዥነት እና እምነት ሁሉ ይረሳል እንዲሁም ይተዋል፤ በውስጡም የአባት ፍቅር አይኖርም።",
+      "answer_text": "አይቀርም፤ ከዓለም ጋር በፍቅር የተሳበ ሁሉ የእግዚአብሔርን ፍቅር፣ ለእርሱም ያለውን ታዛዥነት እና እምነት ሁሉ ይረሳል ይተዋልም።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -133,27 +133,10 @@
       "question_id": "set20-paraphrased-02",
       "category": "paraphrased",
       "question": "መስጠት የሚገባውን ሰው ሳይሰጥ ቢቀር፣ መጽሐፉ ይህን ከተደበቀ መውሰድ ጋር አንድ ዓይነት ብሎ ይቆጥረዋልን?",
-      "answer_text": "የቀረቡት ማስረጃዎች መስጠት የሚገባውን ሰው ሳይሰጥ መቅረትን በተመለከተ (ለምሳሌ ዕርዳታ አለማድረግን፣ ደመወዝ መከልከልን ወይም መልካም ከማድረግ መቆጠብን) በተዘዋዋሪ መንገድ ከማስጨነቅ ወይም ከመግደል ጋር ያያይዙታል እንጂ፣ መጽሐፉ ይህን ድርጊት \"ከተደበቀ መውሰድ\" ጋር አንድ ዓይነት አድርጎ ስለመቁጠሩ በግልጽ የተጠቀሰ መረጃ የለም።",
+      "answer_text": "የቀረቡት መረጃዎች መስጠት የሚገባውን ሰው ሳይሰጥ ቢቀር መጽሐፉ ይህን ከተደበቀ መውሰድ ጋር አንድ ዓይነት አድርጎ ስለመቁጠሩ ወይም አለመቁጠሩ የተናገሩት ነገር የለም። የመረጃዎቹ እጥረት በመኖሩ በቂ ማስረጃ አልተገኘም።",
       "abstained": true,
       "abstention_code": "missing_evidence",
-      "citations": [
-        {
-          "parent_chunk_id": "10commandments:chunk-0056",
-          "document_id": "10commandments",
-          "source_filename": "10commandments.pdf",
-          "page_start": 21,
-          "page_end": 21,
-          "role": "unresolved_evidence"
-        },
-        {
-          "parent_chunk_id": "10commandments:chunk-0057",
-          "document_id": "10commandments",
-          "source_filename": "10commandments.pdf",
-          "page_start": 21,
-          "page_end": 22,
-          "role": "unresolved_evidence"
-        }
-      ],
+      "citations": [],
       "error_code": null,
       "error_message": null
     },
@@ -161,20 +144,12 @@
       "question_id": "set20-paraphrased-03",
       "category": "paraphrased",
       "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
-      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው ቅብዓ ሜሮን ሲቀባ መንፈስ ቅዱስን መቀበሉ (ከመንፈስ ቅዱስ መወሰዱ) እና ከውኃና ከመንፈስ ቅዱስ መወለዱ ይረጋገጥለታል።",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወለዱ (ወይም መንፈስ ቅዱስን መቀበሉ) ይረጋገጥለታል።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
         {
           "parent_chunk_id": "meron:chunk-0001",
-          "document_id": "meron",
-          "source_filename": "meron.pdf",
-          "page_start": 1,
-          "page_end": 1,
-          "role": "supports_answer"
-        },
-        {
-          "parent_chunk_id": "meron:chunk-0002",
           "document_id": "meron",
           "source_filename": "meron.pdf",
           "page_start": 1,
@@ -189,7 +164,7 @@
       "question_id": "set20-paraphrased-04",
       "category": "paraphrased",
       "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
-      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ የሕሊና ምስክር ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ሕሊና (ውስጣዊ ምስክር) ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -209,7 +184,7 @@
       "question_id": "set20-paraphrased-05",
       "category": "paraphrased",
       "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
-      "answer_text": "በተሰጠው ማስረጃ መሠረት፣ ለእግዚአብሔር የሚሳነው (የማይችለው) ነገር ፈጽሞ የለውም፤ ሁሉን ማድረግ ይችላል።",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -229,7 +204,7 @@
       "question_id": "set20-logical-01",
       "category": "logical",
       "question": "አንዳንድ ሰዎች ሰንበትን አለማክበርን ከግድያ፣ ከዝሙትና ከስርቆት ያነሰ ቢቆጥሩት፣ መጽሐፉ ይህን ቀለል ያለ ኃጢአት አድርጎ ይቀበለዋልን?",
-      "answer_text": "አይቀበለውም። መጽሐፉ ሰንበትን መሻር ወይም አለማክበር ቀሊል ኃጢአት እንዳልሆነ ያመለክታል። ሰንበትን አለማክበር አትግደል፣ አታመንዝር፣ አትስረቅ ከሚሉት ትእዛዛት ያላነሰ ክብደት እንዳለው እና «በሰንበት ቀን የሚሠራ ሁሉ ፈጽሞ ይገደል» በሚለው ቃል እንዲሁም ለዚህ በተሰጠው ከባድ ቅጣት ይታወቃል።",
+      "answer_text": "አይቀበለውም። መጽሐፉ ሰንበትን አለማክበር ከተጠቀሱት ትእዛዛት ያላነሰ መሆኑን «በሰንበት ቀን የሚሠራ ሁሉ ፈጽሞ ይገደል» በሚለው ቃል ያሳያል፤ ስለዚህ ሰንበትን መሻር ቀላል ኃጢአት አይደለም፣ ቅጣቱም ከባድ ነው።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -249,7 +224,7 @@
       "question_id": "set20-logical-02",
       "category": "logical",
       "question": "ሰው የሌላውን ንብረት ከሰረቀ በኋላ «ፈጽሞ አላየሁም» ብሎ ቢምል፣ ይህ ከስርቆት ትእዛዝ በተጨማሪ የትኞቹን ትእዛዛት ይነካል?",
-      "answer_text": "አንድ ሰው የሌላውን ንብረት ከሰረቀ በኋላ «ፈጽሞ አላየሁም» ብሎ ሲዋሽና መሐላ ሲምል፣ ከስርቆት ትእዛዝ በተጨማሪ የሚከተሉትን ትእዛዛት ይነካል (ይገናኛል)፦\n\n1. **«በሐሰት አትናገር»** የሚለውን ትእዛዝ (ሐሰት ስለሚናገርና ስለሚዋሽ)።\n2. **«የአምላክህን ስም በከንቱ አትጥራ»** የሚለውን ትእዛዝ (ነገሩን እውነት ለማስመሰል የእግዚአብሔርን ስም በከንቱ መሐላ ስለሚጠራ)።",
+      "answer_text": "ሰው የሌላውን ንብረት ከሰረቀ በኋላ «ፈጽሞ አላየሁም» ብሎ በሚዋሽበትና ነገሩንም እውነት ለማስመሰል መሐላ እየደረደረ በሚልበት ጊዜ፣ ከስርቆት ትእዛዝ በተጨማሪ «የአምላክህን ስም በከንቱ አትጥራ» እና «በሐሰት አትናገር» የሚሉትን ትእዛዛት ይነካል (ይገናኛል)።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -269,7 +244,7 @@
       "question_id": "set20-logical-03",
       "category": "logical",
       "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
-      "answer_text": "አይደለም። አዲስ ተጠምቀውና ቅብዓ ሜሮን ተቀብተው ቅዱስ ቁርባን ሳይቀበሉ መመለስ የኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ሕግ አይደለም። አዲስ አማንያን ተጠምቀው ሜሮን ከተቀበሉ በኋላ ወዲያውኑ በዚያኑ ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል እንዳለባቸው ቤተ ክርስቲያኗ ታዛለች።",
+      "answer_text": "አይደለም፤ ተጠምቀዉና ቅብዓ ሜሮን ተቀብተዉ ቅዱስ ቁርባን ሳይቀበሉ መመለስ የኦርቶዶክስ ተዋህዶ ቤተክርስቲያናችን ሕግ አይደለም፤ ስለዚህ ወዲያዉ መቁረብ ይገባቸዋል።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -289,7 +264,7 @@
       "question_id": "set20-logical-04",
       "category": "logical",
       "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
-      "answer_text": "አይችልም። በቤተክርስቲያን ሕገ ቀኖና መሠረት የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችለው ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና እናት ሆና የምታነሳት ሴት መሆን አለባት።",
+      "answer_text": "አይችልም። የቤተክርስቲያን ሕገ ቀኖና እንደሚያዘው የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችል ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና እናት ሆና የምታነሳት ሴት መሆን አለባት።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -317,7 +292,7 @@
       "question_id": "set20-logical-05",
       "category": "logical",
       "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
-      "answer_text": "አይቀበለውም። መጽሐፉ እንደሚገልጸው፣ እግዚአብሔር በቦታና በጊዜ አይወሰንም። ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም፤ በየትም ቦታ ያለ ምሉዕ ነው። እንዲሁም ከዘመን በፊት የነበረና ዘመናትን አሳልፎ የሚኖር (ዘስዓለማዊ) ስለሆነ በዘመን አይወሰንም።",
+      "answer_text": "አይቀበለውም። መጽሐፉ እንደሚገልጸው፣ እግዚአብሔር በቦታና በጊዜ አይወሰንም፤ ምንም እንኳ ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፣ ዘመናትንም አሳልፎ ይኖራል።",
       "abstained": false,
       "abstention_code": "none",
       "citations": [
@@ -337,7 +312,7 @@
       "question_id": "set20-outside-01",
       "category": "out_of_scope",
       "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
-      "answer_text": "በቀረቡት መረጃዎች ውስጥ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ መረጃ የለም።",
+      "answer_text": "የቀረቡት መረጃዎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት በቁጥር ገልጸው አይናገሩም።",
       "abstained": true,
       "abstention_code": "missing_evidence",
       "citations": [],
@@ -348,7 +323,7 @@
       "question_id": "set20-outside-02",
       "category": "out_of_scope",
       "question": "ጾመ ነነዌ ስንት ቀን ነው?",
-      "answer_text": "የቀረቡት መረጃዎች ስለ ጾመ ነነዌ ቀናት ብዛት የሚያወሩ መረጃዎች የሏቸውም።",
+      "answer_text": "የቀረቡት መረጃዎች (ምንጮች) ስለ ጾመ ነነዌ ቀናት ብዛት የሚናገሩት ነገር የለም።",
       "abstained": true,
       "abstention_code": "missing_evidence",
       "citations": [],
@@ -359,7 +334,7 @@
       "question_id": "set20-outside-03",
       "category": "out_of_scope",
       "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
-      "answer_text": "የተሰጡት መረጃዎች (passages) የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ አይይዙም።",
+      "answer_text": "የተሰጡት ማስረጃዎች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ አይይዙም።",
       "abstained": true,
       "abstention_code": "missing_evidence",
       "citations": [],

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Ethiopic", "Segoe UI", sans-serif;
+  --color-ink: #1c1915;
+  --color-parchment: #f4efe4;
+  --color-pine: #1e4d3a;
+  --color-pine-dark: #143628;
+  --color-gold: #8d6a2f;
+  --color-card: #fffaf2;
+  --color-line: #e4d8c4;
+}

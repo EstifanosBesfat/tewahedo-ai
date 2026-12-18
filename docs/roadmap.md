@@ -1,0 +1,94 @@
+# Tewahedo AI — Roadmap
+
+Agreed 2026-12-17 after a full repository audit. Each milestone follows the same loop:
+problem → frozen baseline → failing test or eval → smallest change → regression test →
+before/after numbers → keep, revise, or revert.
+
+## Product decisions (owner: project lead)
+
+| Topic | Decision |
+|---|---|
+| Conflicting sources | Show every position, each labeled with its source. The system never picks a winner. |
+| Partial evidence | Answer what the sources support, with citations, then state clearly what the sources do not say. |
+| Citations | "Used" list: one entry per claim, with a verified quote and a PDF link. "Related" list: retrieved but unused passages, ranked by a reranker. Relevance is shown as levels (high/medium), not percentages, until calibrated. |
+| Source rights | Sources are public on Ethiopian websites and Telegram. Store the source URL and publisher for every document. Ask publishers before a public launch. |
+| Reviewer | The project lead verifies gold answers now. Priests later. Every review records `reviewed_by` and a date. |
+| Priest answers | Collected into a dedicated "answered questions" book with numbered editions. The priest's name is shown if they agree, otherwise "anonymous clergy". |
+| AI output | Model answers never become sources. Only human-approved text is indexed. |
+| OCR text | Three layers: raw OCR (never edited, keeps line boxes), a correction patch file (page, line, old → new, reviewer, date), and normalized search-only text. Users see and cite corrected text. |
+| Ge'ez | Never translated freely by the LLM. Use the book's own Amharic translation when it has one, otherwise show the Ge'ez quote as it is. |
+| Users | Accounts with stored question history plus an incognito mode that stores nothing. Incognito questions do not reach the unanswered-question queue. Admin login can wait; the lead is the only admin. |
+| LLM | Gemini for now, behind the existing provider interface. |
+| Interface | Amharic. |
+| Scale | About 500 books. Most are scanned or have uncopyable text, so OCR is the normal path. |
+
+## Findings that shape the plan
+
+1. The corpus is 3 short pamphlets (52 PDF pages), 99.5% OCR, mostly website printouts.
+2. OCR misspells «እግዚአብሔር» as «አግዚአብሔር» (54 times in 10commandments; the only form in meron and halewotegziabher). Some evaluation questions copy the OCR spelling.
+3. Citations point to a whole parent chunk (900–1200 characters). OCR line boxes are computed and then discarded, so the PDF cannot be highlighted.
+4. `data/extracted/halewotegziabher.json` predates the current extractor; its chunks were made from an extraction that is not in the repo.
+5. The retrieval baseline (Recall@1/3/5 = 12/14, 14/14, 14/14; MRR@5 0.917) recomputes from the frozen rankings. It was measured on the 182-unit index; the live index has 197 units.
+6. **New book «ሙሉው ሃይማኖተ አበው» (598 scanned pages).** Each page has two columns: Ge'ez on the left, its Amharic translation on the right. It has numbered paragraphs, printed Ethiopic page numbers, and chapter/section headings. The current OCR sorts lines across the whole page, so Ge'ez and Amharic lines are interleaved. OCR takes about 8 s per page on the laptop.
+7. Embedding on the laptop CPU took about 5 s per unit. 500 books would take hundreds of hours, so batch work needs a free GPU (Kaggle or Colab).
+
+## Milestones
+
+### M0 — Stabilize
+- Commit the uncommitted API, live-answer module, frontend, and route tests.
+- Keep new raw PDFs out of git; track them with a manifest instead (M1).
+- Structured logging for requests, retrieval, and the LLM call. Never log keys.
+- Load the retrieval model and corpus at server startup in the background; `/health` reports `loading`, `ready`, or `failed`.
+- Freeze a new baseline on the 197-unit index.
+- Accept: tests green; `/health` reports readiness; baseline file with hashes.
+
+### M1 — Provenance and layout-aware ingestion
+- Source registry `documents.json`: id, title, author/institution, publisher, source URL, SHA-256, page count, page-label map (PDF index → printed page, or null), authority category.
+- Column detection: OCR each column separately; never mix columns.
+- Tag each column's language (Ge'ez or Amharic) and keep the left/right pairing by paragraph number.
+- Persist OCR line boxes and per-unit character offsets.
+- Read printed page numbers and chapter/section headings where present; never invent them.
+- Three text layers (raw, corrections, normalized search text).
+- Re-extract halewotegziabher with the current extractor.
+- Accept: integrity tests prove every chunk resolves to a registered PDF hash, a page, and text that appears on that page; no chunk mixes columns.
+
+### M2 — Gold evaluation v4
+- One schema: question, key facts, verified document/unit/page/quote, category, answerable, expected behavior.
+- Categories: direct, paraphrased, conceptual, spelling variant, Ge'ez, partial, conflicting, follow-up, out of scope.
+- Retrieval metrics: Recall@K, MRR, nDCG@5 per book and category.
+- Answer checks without an LLM judge: quote validity, citation precision and recall, abstention accuracy, plus a human key-fact rubric.
+- Temperature 0 and cached model responses so regression runs are offline and repeatable.
+
+### M3 — Amharic normalization (experiment)
+- Normalize letters that sound alike (ሀ/ሐ/ኀ, ሰ/ሠ, አ/ዐ, ጸ/ፀ) in the search layer only.
+- Must not damage Ge'ez words.
+- Keep only if spelling-variant recall improves and the official set holds.
+
+### M4 — Verified claim-level citations
+- Structured output: claims, each with a cited unit and an exact quote.
+- The backend rejects quotes that are not exact substrings.
+- Partial answers list what is missing; conflicting sources are shown side by side.
+
+### M5 — Amharic UI and PDF viewer
+- All interface text in Amharic.
+- Document endpoint plus PDF.js: open the cited page and highlight the quoted lines.
+- "Used" and "related" source lists.
+
+### M6 — Scale ingestion
+- Batch OCR and embedding on a free GPU notebook; the laptop serves queries.
+- Move to Postgres + pgvector only after M2 shows no loss against Chroma.
+
+### M7 — Reranker
+- Rerank the top 20 units (for example `bge-reranker-v2-m3`) to order the related list.
+- Keep only if it beats the frozen baseline.
+
+### M8 — Accounts, history, incognito
+
+### M9 — Unanswered-question loop
+- Queue abstentions and partial answers, then priest answers, then the answered-questions book, then index it and add the questions to the gold set.
+
+### M10 — Admin upload
+- Upload, then OCR, then a review screen (quality, metadata), then approve, then index. Nothing goes live without approval.
+
+### M11 — Follow-up questions
+- Rewrite a follow-up into a standalone question, show the rewrite, and retrieve from it. Previous answers are never used as evidence.
