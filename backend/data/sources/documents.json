@@ -1,0 +1,56 @@
+{
+  "registry_version": 1,
+  "updated": "2026-12-18",
+  "notes": "Titles marked 'working' are descriptive labels chosen from the content, not titles printed on the source. Printed page anchors are entered by a person after looking at the page; none are recorded yet.",
+  "documents": [
+    {
+      "document_id": "10commandments",
+      "title": "አሠርቱ ትእዛዛት",
+      "title_status": "working",
+      "source_filename": "10commandments.pdf",
+      "sha256": "1098c6ecddf48f0dd46ab2dd4f1a2a1abf1844ecb810b9b03950c7cc4032af50",
+      "page_count": 47,
+      "authority_category": "website_printout",
+      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "page_anchors": [],
+      "notes": "Every page carries the site header 'የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ሃይማኖትና ሥርዓት'. No printed page numbers seen."
+    },
+    {
+      "document_id": "meron",
+      "title": "ምስጢረ ሜሮን",
+      "title_status": "verified",
+      "source_filename": "meron.pdf",
+      "sha256": "9487ac0998b0665d1fd6ce4ad8f3ced950f69e6caafb55a6699375fc4b168fef",
+      "page_count": 2,
+      "authority_category": "website_printout",
+      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "page_anchors": [],
+      "notes": "Title is the first line of page 1."
+    },
+    {
+      "document_id": "halewotegziabher",
+      "title": "ህላዌ እግዚአብሔር",
+      "title_status": "working",
+      "source_filename": "halewotegziabher.pdf",
+      "sha256": "6842280aeadff5cff4fddc6a6ee8af764c898f45e30c463947fb80a85a4cedc5",
+      "page_count": 3,
+      "authority_category": "website_printout",
+      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "page_anchors": [],
+      "notes": "Working title from the file name. Page 3 holds only the site address."
+    },
+    {
+      "document_id": "haymanote-abew",
+      "title": "ሃይማኖተ አበው",
+      "title_status": "verified",
+      "source_filename": "ሙሉው ሃይማኖተ አበው.pdf",
+      "sha256": "c184b9e9a3c8f5ea926f89dc35022e6b96ec2fcf42b562f04925bf2eb5f83b82",
+      "page_count": 598,
+      "authority_category": "book",
+      "source": {"channel": "Telegram", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "layout_file": "data/layouts/haymanote-abew.json",
+      "page_anchors": [],
+      "notes": "Scanned. Ge'ez (left) and Amharic (right) parallel text from PDF page 14. The title page names ethiopianorthodox.org. OCR cannot read the printed page numbers reliably, and numbering may restart in the second half; anchors must be entered by hand. The PDF is kept out of git."
+    }
+  ]
+}

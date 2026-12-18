@@ -22,7 +22,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from app.ingestion.numerals import ethiopic_number
 from app.ingestion.ocr import OcrWord
+
+__all__ = [
+    "BookLayout",
+    "LayoutColumn",
+    "LayoutLine",
+    "PageLayout",
+    "PageProfile",
+    "ethiopic_number",
+    "find_gutter",
+    "layout_page",
+]
 
 LayoutKind = Literal["single", "two_column", "parallel"]
 
@@ -34,39 +46,8 @@ CENTRAL_BAND = 0.30
 GUTTER_SEARCH = (0.30, 0.70)
 GUTTER_BIN = 10
 
-_ETHIOPIC_NUMBER_RE = re.compile(
-    r"^(?:(?P<hundreds_tens>[፲-፺])?(?P<hundreds_ones>[፩-፱])?(?P<hundred>፻))?"
-    r"(?P<tens>[፲-፺])?(?P<ones>[፩-፱])?$"
-)
 _NUMBER_LIKE_RE = re.compile(r"^[፩-፼0-9]+$")
 _PUNCTUATION = "፡።፣፤፥፦፧፨.,:;|!?'\"«»()[]-"
-
-
-def ethiopic_number(label: str) -> int | None:
-    """Parse an Ethiopic numeral below 10,000, or return None.
-
-    Mixed scripts (``፻2``), Arabic digits, and malformed sequences such as
-    ``፳፳`` are rejected rather than repaired.
-    """
-
-    if not label:
-        return None
-    match = _ETHIOPIC_NUMBER_RE.fullmatch(label)
-    if match is None:
-        return None
-    value = 0
-    if match.group("hundred"):
-        multiplier = 0
-        if match.group("hundreds_tens"):
-            multiplier += (ord(match.group("hundreds_tens")) - 0x1371) * 10
-        if match.group("hundreds_ones"):
-            multiplier += ord(match.group("hundreds_ones")) - 0x1368
-        value += (multiplier or 1) * 100
-    if match.group("tens"):
-        value += (ord(match.group("tens")) - 0x1371) * 10
-    if match.group("ones"):
-        value += ord(match.group("ones")) - 0x1368
-    return value or None
 
 
 @dataclass(frozen=True)
