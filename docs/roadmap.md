@@ -42,17 +42,24 @@ before/after numbers → keep, revise, or revert.
 | M1a Column-aware OCR | Done | branch `m1-ingestion` |
 | M1b Source registry, provenance tests | Done; printed-page anchors need a person | `data/sources/documents.json` |
 | M1c Book OCR + Ge'ez/Amharic pairing | Done; full-book run and review pending | `scripts/extract_book.py`, `scripts/pair_book.py` |
-| M1d Passages → chunks → candidate index | Code done; candidate build and evaluation pending | `scripts/build_book_units.py`, `scripts/build_candidate_index.py` |
+| M1d Passages → chunks → candidate index | Built: 2,545 units (197 live + 2,348 new); evaluated; not live yet | `scripts/build_book_units.py`, `scripts/build_candidate_index.py` |
 | Three text layers (corrections, search text) | Not started | moves to M3 |
 | M2 Gold evaluation v4 | Schema, merge, quote checks done; human review of drafts pending | `data/evaluation/gold-v4.json`, `gold-v4-quote-issues.md` |
 | M5 (part) Clickable PDF citations | Endpoints and links done; PDF.js highlight and Amharic UI pending | `GET /documents`, `GET /documents/{id}/file` |
 | M6 (part) GPU embedding route | Export/import with spot check done | `docs/gpu-embedding.md` |
 
+Candidate index (2026-12-18), `data/vectorstore/bge-m3-candidate`:
+- Existing 14 approved questions: Recall@1/3/5 12/14/14, MRR@5 0.917, no rank changes; nDCG@5 0.817 → 0.801.
+- New book, 7 draft questions with one labelled passage each: 2/7 in the top 5. Reading the misses shows other passages that answer the same question (the book repeats its teaching), so one label per question undercounts. Proper labels need pooled judging: `data/evaluation/haymanote-abew-pooled-review.md`.
+- To try it live: set `TEWAHEDO_VECTOR_STORE=data/vectorstore/bge-m3-candidate` before starting the API. The default is unchanged.
+
 Waiting on the project lead:
 1. Read `data/extracted/samples/haymanote-abew.layout-sample-review.md` and `.pairing-review.md` next to the PDF; confirm columns and pairs.
 2. Enter printed page anchors for ሃይማኖተ አበው in `data/sources/documents.json` (a few pages where the printed number is clearly readable, including where numbering restarts).
 3. Review `data/evaluation/gold-v4-quote-issues.md` and the draft questions in `gold-v4.json` (set-20 and `hab-draft-*`); mark each verified, corrected, or rejected.
-4. Optional: run the GPU notebook in `docs/gpu-embedding.md` to finish embedding the book in minutes.
+4. Mark the pooled review (`haymanote-abew-pooled-review.md`): yes / partly / no for each passage.
+5. Decide whether the candidate index becomes the live index.
+6. Optional: run the GPU notebook in `docs/gpu-embedding.md` to finish embedding the book in minutes.
 
 Lessons from M1 that change later milestones:
 - Tesseract `amh` misreads Ethiopic numerals («፳፰» → «፳፳»). Printed page numbers and paragraph numbers cannot come from OCR; page numbers come from human-entered anchors, and pairing uses row position instead of numbers.
