@@ -21,7 +21,7 @@ if str(BACKEND_ROOT) not in sys.path:
 
 from app.logging_config import configure_logging  # noqa: E402
 from app.preparation.schemas import PreparedChunk, RetrievalUnitDocument  # noqa: E402
-from app.retrieval.candidate_index import copy_vectors, embed_missing  # noqa: E402
+from app.retrieval.candidate_index import copy_vectors, embed_missing, prune_document  # noqa: E402
 from app.retrieval.embeddings import BGE_M3_MODEL_NAME  # noqa: E402
 from app.retrieval.runtime import (  # noqa: E402
     DEFAULT_BGE_M3_VECTOR_STORE_PATH,
@@ -73,6 +73,9 @@ def main() -> int:
             )
             for unit in units
         ]
+        pruned = prune_document(service.vector_store, book, {chunk.chunk_id for chunk in chunks})
+        if pruned:
+            print(f"{book}: removed {pruned} units that no longer exist")
         embedded[book] = embed_missing(
             service.embedding_provider, service.vector_store, chunks, batch_size=args.batch_size
         )

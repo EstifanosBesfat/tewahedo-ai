@@ -61,3 +61,27 @@ def test_embed_missing_skips_stored_units_and_resumes(tmp_path: Path) -> None:
     assert embed_missing(provider, target, units, batch_size=2) == 3
     assert provider.embedded == [f"ቃል{i}" for i in range(1, 6)]
     assert target.count == 5
+
+
+def test_embed_missing_re_embeds_a_unit_whose_text_changed(tmp_path: Path) -> None:
+    target = store(tmp_path / "candidate")
+    provider = CountingProvider()
+    embed_missing(provider, target, [chunk("book:p0015-01:unit-01", "አጭር")], batch_size=2)
+    grown = chunk("book:p0015-01:unit-01", "አጭር ረጅም ሆነ")
+    assert embed_missing(provider, target, [grown], batch_size=2) == 1
+    assert target.search([1.0, 0.0, 0.0], 1)[0].text == "አጭር ረጅም ሆነ"
+
+
+def test_prune_removes_units_of_a_rebuilt_book_only(tmp_path: Path) -> None:
+    from app.retrieval.candidate_index import prune_document
+
+    target = store(tmp_path / "candidate")
+    provider = CountingProvider()
+    embed_missing(
+        provider,
+        target,
+        [chunk("book:p0015-01:unit-01"), chunk("book:p0015-01:unit-02"), chunk("other:chunk-0001:unit-01")],
+    )
+    removed = prune_document(target, "book", keep={"book:p0015-01:unit-01"})
+    assert removed == 1
+    assert target.stored_ids() == {"book:p0015-01:unit-01", "other:chunk-0001:unit-01"}

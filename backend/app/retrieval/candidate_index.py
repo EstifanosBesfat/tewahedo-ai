@@ -53,13 +53,28 @@ def embed_missing(
     units: Sequence[PreparedChunk],
     batch_size: int = 16,
 ) -> int:
-    """Embed units whose ids are not stored yet, saving after each batch."""
+    """Embed units that are new or whose text changed, saving after each batch."""
 
-    stored = target.stored_ids()
-    missing = [unit for unit in units if unit.chunk_id not in stored]
+    stored = stored_texts(target)
+    missing = [unit for unit in units if stored.get(unit.chunk_id) != unit.text]
     for start in range(0, len(missing), batch_size):
         batch = missing[start : start + batch_size]
         vectors = provider.embed_documents([unit.text for unit in batch]).vectors
         target.upsert(batch, vectors)
         logger.info("embedded %d/%d new units", start + len(batch), len(missing))
     return len(missing)
+
+
+def stored_texts(store: ChromaVectorStore) -> dict[str, str]:
+    data = store._collection.get(include=["documents"])
+    return dict(zip(data["ids"], data["documents"], strict=True))
+
+
+def prune_document(store: ChromaVectorStore, document_id: str, keep: set[str]) -> int:
+    """Delete this document's vectors whose ids are not in ``keep``."""
+
+    data = store._collection.get(where={"document_id": document_id}, include=[])
+    stale = [chunk_id for chunk_id in data["ids"] if chunk_id not in keep]
+    if stale:
+        store._collection.delete(ids=stale)
+    return len(stale)
