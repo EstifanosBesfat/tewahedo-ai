@@ -24,3 +24,6 @@ backend/data/raw/*.pdf
 
 # Full-book OCR output is large; it is rebuilt from the PDF with scripts/extract_book.py.
 backend/data/extracted/books/
+
+# Chunks and units for books rebuilt from git-ignored OCR output.
+backend/data/processed/books/

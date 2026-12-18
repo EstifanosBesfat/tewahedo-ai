@@ -146,6 +146,7 @@ def _new_passage(document_id: str, page: int, number: int, section: str | None, 
         "aligned": True,
         "gez_lines": [],
         "amh_lines": [],
+        "amh_confidences": [],
         "gez_boxes": [],
         "amh_boxes": [],
         "dropped_lines": [],
@@ -213,6 +214,7 @@ def pair_book(document_id: str, pages: Sequence[dict]) -> list[dict]:
         for line in amh["text"]:
             passage = target(segment(_top(line), ROW_TOLERANCE))
             passage["amh_lines"].append(line["text"])
+            passage["amh_confidences"].append(float(line["confidence"]))
             passage["amh_boxes"].append(_box(number, line))
         for line in gez["noise"] + amh["noise"]:
             tolerance = 0 if line in gez["noise"] else ROW_TOLERANCE
@@ -222,4 +224,8 @@ def pair_book(document_id: str, pages: Sequence[dict]) -> list[dict]:
     for passage in passages:
         passage["gez_text"] = "\n".join(passage.pop("gez_lines"))
         passage["amh_text"] = "\n".join(passage.pop("amh_lines"))
+        confidences = passage.pop("amh_confidences")
+        passage["amh_confidence"] = (
+            round(sum(confidences) / len(confidences), 2) if confidences else None
+        )
     return passages

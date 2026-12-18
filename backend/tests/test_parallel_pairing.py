@@ -179,3 +179,10 @@ def test_start_number_forms_seen_in_the_scan() -> None:
     assert _start_number("፣፤ መስፍነ ፤ መንግሥት") == ""
     assert _start_number("ወጳውሎስ ንዋይ ኅሩይ") is None
     assert _start_number(".. አሙታን ፡ አመ ሣልስት") is None
+
+
+def test_passages_carry_the_mean_ocr_confidence_of_their_amharic_lines() -> None:
+    gez = [line("፩ ፤ ቃል", 300, 500), line("ቃል", 380, 560), line("ቃል", 380, 620)]
+    amh = [line("ቃል", 1416, 500, confidence=80), line("ቃል", 1416, 560, confidence=60)]
+    passage = pair_book("book", [page(40, gez, amh)])[0]
+    assert passage["amh_confidence"] == 70.0
