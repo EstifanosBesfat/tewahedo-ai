@@ -21,3 +21,6 @@ backend/scripts/diagnose_paraphrased_02_retrieval.py
 # Source PDFs live outside git; track them with a manifest (roadmap M1).
 # The three PDFs committed before this rule stay tracked.
 backend/data/raw/*.pdf
+
+# Full-book OCR output is large; it is rebuilt from the PDF with scripts/extract_book.py.
+backend/data/extracted/books/
