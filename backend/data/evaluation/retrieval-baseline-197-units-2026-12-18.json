@@ -1,0 +1,2741 @@
+{
+  "status": "completed",
+  "date": "2026-12-18",
+  "benchmark": "ground-truth-v3",
+  "search_path": "RetrievalService.search (production): dense BGE-M3, URL-only pages dropped",
+  "search_top_k_units": 20,
+  "parent_width": 5,
+  "model_path": "C:\\Users\\estifanos besfat\\.cache\\huggingface\\tewahedo-bge-m3",
+  "vector_store": "data\\vectorstore\\bge-m3-units",
+  "index_unit_count": 197,
+  "hashes": {
+    "ground_truth": "bda6d33207865c63120ade41297742573d1b0401271a03e4dad9df5d45d7bf9f",
+    "10commandments.retrieval-units.json": "a19600ed5f58f998b7c26caa84f104a7ec65114c5de73376c20fea5cfab21f32",
+    "meron.retrieval-units.json": "1f2ab7bb9d54e6f444f3b064c76c2d0804badf1c9dffb26e5eb610321cc34ec9",
+    "halewotegziabher.retrieval-units.json": "24a1360609ca03e7fbbc8d740e1e9833925994a4770fc05dd184829d400f812c"
+  },
+  "model_load_seconds": 43.7,
+  "eligible": 14,
+  "excluded_question_ids": [
+    "direct-01"
+  ],
+  "recall_at_1": 12,
+  "recall_at_3": 14,
+  "recall_at_5": 14,
+  "mrr_at_5": 0.9167,
+  "ndcg_at_5": 0.8174,
+  "by_question_type": {
+    "conceptual": {
+      "questions": 5,
+      "recall_at_1": 5,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.8766
+    },
+    "direct": {
+      "questions": 4,
+      "recall_at_1": 3,
+      "mrr_at_5": 0.875,
+      "ndcg_at_5": 0.8467
+    },
+    "paraphrased": {
+      "questions": 5,
+      "recall_at_1": 4,
+      "mrr_at_5": 0.8667,
+      "ndcg_at_5": 0.7348
+    }
+  },
+  "rank_changes_vs_182_unit_baseline": [],
+  "other_book_units_in_eligible_top20": [
+    "halewotegziabher:chunk-0003:unit-01",
+    "halewotegziabher:chunk-0003:unit-02",
+    "meron:chunk-0003:unit-02",
+    "meron:chunk-0004:unit-01"
+  ],
+  "questions": [
+    {
+      "question_id": "direct-01",
+      "question": "የመጀመሪያው ትእዛዝ ምንድን ነው?",
+      "question_type": "direct",
+      "metric_eligible": false,
+      "search_seconds": 3.458,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0007:unit-01",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.625933
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.606672
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0008:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.581555
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0005:unit-01",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 3,
+          "similarity_score": 0.58116
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0001:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.558366
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0002:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.546785
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0005:unit-02",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.535124
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.534486
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.531486
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.53113
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0013:unit-02",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.530737
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0076:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.526499
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0002:unit-02",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.521068
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0045:unit-01",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.518404
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0113:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 47,
+          "similarity_score": 0.513253
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0112:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.497238
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0051:unit-01",
+          "document_id": "10commandments",
+          "page_start": 18,
+          "page_end": 18,
+          "similarity_score": 0.49616
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0074:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.492712
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0045:unit-02",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.492523
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0105:unit-01",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 43,
+          "similarity_score": 0.491165
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0007",
+        "10commandments:chunk-0040",
+        "10commandments:chunk-0008",
+        "10commandments:chunk-0005",
+        "10commandments:chunk-0001"
+      ],
+      "reciprocal_rank_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "first_relevant_parent_rank": null
+    },
+    {
+      "question_id": "direct-02",
+      "question": "ሰንበትን የማክበር ትእዛዝ መቼ ተሰጠ?",
+      "question_type": "direct",
+      "metric_eligible": true,
+      "search_seconds": 0.822,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.737603
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0031:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.674251
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0037:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.640396
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0035:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.628798
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0033:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.623851
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0034:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.592956
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0034:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.591103
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0038:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.572439
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0032:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.56908
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0036:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.556119
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0039:unit-02",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.54915
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0006:unit-03",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.544666
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0036:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.527989
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0045:unit-01",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.515145
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.506096
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0001:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.488297
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0039:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.486984
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0004:unit-02",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.486179
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.486028
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0076:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.480465
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0032",
+        "10commandments:chunk-0031",
+        "10commandments:chunk-0037",
+        "10commandments:chunk-0035",
+        "10commandments:chunk-0033"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "direct-03",
+      "question": "አባትና እናትን ስለማክበር ትእዛዙ ምን ይላል?",
+      "question_type": "direct",
+      "metric_eligible": true,
+      "search_seconds": 0.5307,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.715009
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0044:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.681908
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0041:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.650055
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0013:unit-02",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.574882
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.574802
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0063:unit-01",
+          "document_id": "10commandments",
+          "page_start": 24,
+          "page_end": 24,
+          "similarity_score": 0.563477
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0005:unit-01",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 3,
+          "similarity_score": 0.555435
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.554163
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0015:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.546312
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0043:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.545225
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0031:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.540248
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0042:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.53971
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0014:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.535738
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0112:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.535537
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0045:unit-01",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.535221
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0001:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.534934
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0113:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 47,
+          "similarity_score": 0.533663
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0043:unit-02",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.532845
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.520722
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0002:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.51274
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0040",
+        "10commandments:chunk-0044",
+        "10commandments:chunk-0041",
+        "10commandments:chunk-0013",
+        "10commandments:chunk-0032"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "direct-04",
+      "question": "“አትግደል” የሚለው ትእዛዝ ምን ያስተምራል?",
+      "question_type": "direct",
+      "metric_eligible": true,
+      "search_seconds": 0.7031,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0045:unit-01",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.715472
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0047:unit-01",
+          "document_id": "10commandments",
+          "page_start": 16,
+          "page_end": 16,
+          "similarity_score": 0.665868
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0055:unit-01",
+          "document_id": "10commandments",
+          "page_start": 20,
+          "page_end": 21,
+          "similarity_score": 0.6472
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0051:unit-01",
+          "document_id": "10commandments",
+          "page_start": 18,
+          "page_end": 18,
+          "similarity_score": 0.633009
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0054:unit-01",
+          "document_id": "10commandments",
+          "page_start": 20,
+          "page_end": 20,
+          "similarity_score": 0.607202
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.592581
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0052:unit-01",
+          "document_id": "10commandments",
+          "page_start": 19,
+          "page_end": 19,
+          "similarity_score": 0.591069
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0076:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.585386
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0058:unit-02",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 22,
+          "similarity_score": 0.577546
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0047:unit-02",
+          "document_id": "10commandments",
+          "page_start": 16,
+          "page_end": 16,
+          "similarity_score": 0.571243
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0054:unit-02",
+          "document_id": "10commandments",
+          "page_start": 20,
+          "page_end": 20,
+          "similarity_score": 0.569641
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0067:unit-01",
+          "document_id": "10commandments",
+          "page_start": 26,
+          "page_end": 26,
+          "similarity_score": 0.565165
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0069:unit-01",
+          "document_id": "10commandments",
+          "page_start": 28,
+          "page_end": 28,
+          "similarity_score": 0.561375
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0013:unit-02",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.559481
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.555327
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0057:unit-01",
+          "document_id": "10commandments",
+          "page_start": 21,
+          "page_end": 21,
+          "similarity_score": 0.553967
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0046:unit-01",
+          "document_id": "10commandments",
+          "page_start": 16,
+          "page_end": 16,
+          "similarity_score": 0.551361
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0050:unit-01",
+          "document_id": "10commandments",
+          "page_start": 18,
+          "page_end": 18,
+          "similarity_score": 0.550914
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0045:unit-02",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.550228
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.547233
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0045",
+        "10commandments:chunk-0047",
+        "10commandments:chunk-0055",
+        "10commandments:chunk-0051",
+        "10commandments:chunk-0054"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "direct-05",
+      "question": "በባልንጀራ ላይ ሐሰት ምስክር ስለመሆን ትእዛዙ ምን ይላል?",
+      "question_type": "direct",
+      "metric_eligible": true,
+      "search_seconds": 0.4062,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.530499
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0089:unit-02",
+          "document_id": "10commandments",
+          "page_start": 36,
+          "page_end": 36,
+          "similarity_score": 0.530033
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0089:unit-01",
+          "document_id": "10commandments",
+          "page_start": 36,
+          "page_end": 36,
+          "similarity_score": 0.523951
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0088:unit-01",
+          "document_id": "10commandments",
+          "page_start": 36,
+          "page_end": 36,
+          "similarity_score": 0.523543
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0045:unit-02",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.522459
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0107:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 44,
+          "similarity_score": 0.516619
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0085:unit-01",
+          "document_id": "10commandments",
+          "page_start": 34,
+          "page_end": 34,
+          "similarity_score": 0.510679
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0109:unit-02",
+          "document_id": "10commandments",
+          "page_start": 45,
+          "page_end": 45,
+          "similarity_score": 0.510234
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0076:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.508343
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0087:unit-01",
+          "document_id": "10commandments",
+          "page_start": 35,
+          "page_end": 35,
+          "similarity_score": 0.505962
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.503797
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0045:unit-01",
+          "document_id": "10commandments",
+          "page_start": 15,
+          "page_end": 15,
+          "similarity_score": 0.500794
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.500261
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0085:unit-02",
+          "document_id": "10commandments",
+          "page_start": 34,
+          "page_end": 34,
+          "similarity_score": 0.492695
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0046:unit-01",
+          "document_id": "10commandments",
+          "page_start": 16,
+          "page_end": 16,
+          "similarity_score": 0.487995
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0110:unit-01",
+          "document_id": "10commandments",
+          "page_start": 45,
+          "page_end": 45,
+          "similarity_score": 0.483316
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0087:unit-02",
+          "document_id": "10commandments",
+          "page_start": 35,
+          "page_end": 35,
+          "similarity_score": 0.481167
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0078:unit-01",
+          "document_id": "10commandments",
+          "page_start": 31,
+          "page_end": 31,
+          "similarity_score": 0.479792
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0004:unit-02",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.479779
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0096:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.474663
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0013",
+        "10commandments:chunk-0089",
+        "10commandments:chunk-0088",
+        "10commandments:chunk-0045",
+        "10commandments:chunk-0107"
+      ],
+      "reciprocal_rank_at_5": 0.5,
+      "ndcg_at_5": 0.386853,
+      "first_relevant_parent_rank": 2
+    },
+    {
+      "question_id": "paraphrased-01",
+      "question": "ሰው ገንዘብንና እግዚአብሔርን በአንድ ጊዜ ለምን ማገልገል አይችልም?",
+      "question_type": "paraphrased",
+      "metric_eligible": true,
+      "search_seconds": 0.41,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0009:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.654832
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0010:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.619503
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.546275
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.544343
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0018:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 7,
+          "similarity_score": 0.543364
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0066:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 26,
+          "similarity_score": 0.540826
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.538493
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0034:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.522093
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0084:unit-01",
+          "document_id": "10commandments",
+          "page_start": 33,
+          "page_end": 33,
+          "similarity_score": 0.521337
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0013:unit-02",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.520411
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0020:unit-02",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.518792
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0030:unit-01",
+          "document_id": "10commandments",
+          "page_start": 10,
+          "page_end": 11,
+          "similarity_score": 0.517209
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0083:unit-01",
+          "document_id": "10commandments",
+          "page_start": 33,
+          "page_end": 33,
+          "similarity_score": 0.515678
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0017:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.514368
+        },
+        {
+          "rank": 15,
+          "unit_id": "halewotegziabher:chunk-0003:unit-01",
+          "document_id": "halewotegziabher",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.510306
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0097:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.50981
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0082:unit-02",
+          "document_id": "10commandments",
+          "page_start": 32,
+          "page_end": 33,
+          "similarity_score": 0.509056
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0047:unit-02",
+          "document_id": "10commandments",
+          "page_start": 16,
+          "page_end": 16,
+          "similarity_score": 0.50861
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0016:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.50613
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0110:unit-01",
+          "document_id": "10commandments",
+          "page_start": 45,
+          "page_end": 45,
+          "similarity_score": 0.505506
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0009",
+        "10commandments:chunk-0010",
+        "10commandments:chunk-0013",
+        "10commandments:chunk-0111",
+        "10commandments:chunk-0018"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "paraphrased-02",
+      "question": "የዕረፍት ቀን ለሰው የተሰጠ ስጦታ እንጂ ሸክም አለመሆኑ እንዴት ይገለጻል?",
+      "question_type": "paraphrased",
+      "metric_eligible": true,
+      "search_seconds": 0.455,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0034:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.704363
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0036:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.608616
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0035:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.603852
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0033:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.589708
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0034:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.575189
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0031:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.559328
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0038:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.554269
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.546707
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0039:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.546303
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0039:unit-02",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.542089
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0037:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.540545
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0018:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 7,
+          "similarity_score": 0.536539
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0036:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.527777
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0065:unit-02",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.520972
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0068:unit-01",
+          "document_id": "10commandments",
+          "page_start": 27,
+          "page_end": 27,
+          "similarity_score": 0.518387
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0001:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.514923
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0032:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.505021
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0074:unit-03",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.50175
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.496475
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.495879
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0034",
+        "10commandments:chunk-0036",
+        "10commandments:chunk-0035",
+        "10commandments:chunk-0033",
+        "10commandments:chunk-0031"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.877215,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "paraphrased-03",
+      "question": "አንድን ሰው ከእግዚአብሔር ማራቅ ነፍሱን ከመግደል ጋር የሚመሳሰለው ለምንድን ነው?",
+      "question_type": "paraphrased",
+      "metric_eligible": true,
+      "search_seconds": 0.4799,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0057:unit-02",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 22,
+          "similarity_score": 0.68798
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0066:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 26,
+          "similarity_score": 0.672388
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0058:unit-01",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 22,
+          "similarity_score": 0.651506
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0065:unit-02",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.644699
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0058:unit-02",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 22,
+          "similarity_score": 0.643067
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0068:unit-02",
+          "document_id": "10commandments",
+          "page_start": 27,
+          "page_end": 27,
+          "similarity_score": 0.637249
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0052:unit-01",
+          "document_id": "10commandments",
+          "page_start": 19,
+          "page_end": 19,
+          "similarity_score": 0.612987
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0050:unit-01",
+          "document_id": "10commandments",
+          "page_start": 18,
+          "page_end": 18,
+          "similarity_score": 0.6104
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0049:unit-01",
+          "document_id": "10commandments",
+          "page_start": 17,
+          "page_end": 17,
+          "similarity_score": 0.609833
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0105:unit-01",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 43,
+          "similarity_score": 0.60944
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0048:unit-01",
+          "document_id": "10commandments",
+          "page_start": 17,
+          "page_end": 17,
+          "similarity_score": 0.609417
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0069:unit-01",
+          "document_id": "10commandments",
+          "page_start": 28,
+          "page_end": 28,
+          "similarity_score": 0.607278
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0065:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.60547
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0068:unit-01",
+          "document_id": "10commandments",
+          "page_start": 27,
+          "page_end": 27,
+          "similarity_score": 0.595246
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0067:unit-01",
+          "document_id": "10commandments",
+          "page_start": 26,
+          "page_end": 26,
+          "similarity_score": 0.587632
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0066:unit-02",
+          "document_id": "10commandments",
+          "page_start": 26,
+          "page_end": 26,
+          "similarity_score": 0.583537
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0104:unit-03",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 42,
+          "similarity_score": 0.583389
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0077:unit-01",
+          "document_id": "10commandments",
+          "page_start": 31,
+          "page_end": 31,
+          "similarity_score": 0.578925
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.575184
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0059:unit-01",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 23,
+          "similarity_score": 0.571338
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0057",
+        "10commandments:chunk-0066",
+        "10commandments:chunk-0058",
+        "10commandments:chunk-0065",
+        "10commandments:chunk-0068"
+      ],
+      "reciprocal_rank_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.306574,
+      "first_relevant_parent_rank": 3
+    },
+    {
+      "question_id": "paraphrased-04",
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "question_type": "paraphrased",
+      "metric_eligible": true,
+      "search_seconds": 0.4187,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0063:unit-01",
+          "document_id": "10commandments",
+          "page_start": 24,
+          "page_end": 24,
+          "similarity_score": 0.703441
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0015:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.620205
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0044:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.590732
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0064:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.584439
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0065:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.579431
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0062:unit-01",
+          "document_id": "10commandments",
+          "page_start": 24,
+          "page_end": 24,
+          "similarity_score": 0.573185
+        },
+        {
+          "rank": 7,
+          "unit_id": "meron:chunk-0003:unit-02",
+          "document_id": "meron",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.562731
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0043:unit-02",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.552951
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.54921
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0043:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.534195
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0060:unit-01",
+          "document_id": "10commandments",
+          "page_start": 23,
+          "page_end": 23,
+          "similarity_score": 0.527639
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0014:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.523905
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0042:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.522812
+        },
+        {
+          "rank": 14,
+          "unit_id": "meron:chunk-0004:unit-01",
+          "document_id": "meron",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.518863
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0061:unit-01",
+          "document_id": "10commandments",
+          "page_start": 23,
+          "page_end": 23,
+          "similarity_score": 0.517424
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0041:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.512395
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0065:unit-02",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.505661
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0059:unit-01",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 23,
+          "similarity_score": 0.505307
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0114:unit-01",
+          "document_id": "10commandments",
+          "page_start": 47,
+          "page_end": 47,
+          "similarity_score": 0.504135
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0036:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.502548
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0063",
+        "10commandments:chunk-0015",
+        "10commandments:chunk-0044",
+        "10commandments:chunk-0064",
+        "10commandments:chunk-0065"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.877215,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "paraphrased-05",
+      "question": "የተመኙትን ነገር ማግኘት ምኞትን ከማጥፋት ይልቅ የሚጨምረው እንዴት ነው?",
+      "question_type": "paraphrased",
+      "metric_eligible": true,
+      "search_seconds": 0.3888,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0102:unit-01",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.701743
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0099:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 41,
+          "similarity_score": 0.645149
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0098:unit-02",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.617814
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0105:unit-01",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 43,
+          "similarity_score": 0.600059
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0096:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.59953
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0097:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.594993
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0101:unit-01",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.58997
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0103:unit-01",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.582236
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0104:unit-02",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 42,
+          "similarity_score": 0.57926
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0073:unit-01",
+          "document_id": "10commandments",
+          "page_start": 29,
+          "page_end": 30,
+          "similarity_score": 0.565481
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.563187
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0102:unit-03",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.556823
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0096:unit-02",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.555848
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0018:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 7,
+          "similarity_score": 0.548196
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.543818
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0104:unit-01",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.538712
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.532568
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0016:unit-02",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.529339
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0100:unit-02",
+          "document_id": "10commandments",
+          "page_start": 41,
+          "page_end": 41,
+          "similarity_score": 0.526568
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.525428
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0102",
+        "10commandments:chunk-0099",
+        "10commandments:chunk-0098",
+        "10commandments:chunk-0105",
+        "10commandments:chunk-0096"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.613147,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "conceptual-01",
+      "question": "አሠርቱ ትእዛዛት በእግዚአብሔርና በሰው መካከል ያለ ቃል ኪዳን የሚሆኑት እንዴት ነው?",
+      "question_type": "conceptual",
+      "metric_eligible": true,
+      "search_seconds": 0.4113,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0002:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.771494
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0001:unit-01",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.666364
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0005:unit-01",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 3,
+          "similarity_score": 0.653704
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0007:unit-01",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.647422
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.635558
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0005:unit-02",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.625987
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0040:unit-01",
+          "document_id": "10commandments",
+          "page_start": 14,
+          "page_end": 14,
+          "similarity_score": 0.607774
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0002:unit-02",
+          "document_id": "10commandments",
+          "page_start": 1,
+          "page_end": 1,
+          "similarity_score": 0.607395
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0003:unit-01",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.579563
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0112:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.564901
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0113:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 47,
+          "similarity_score": 0.562043
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0006:unit-03",
+          "document_id": "10commandments",
+          "page_start": 3,
+          "page_end": 3,
+          "similarity_score": 0.557643
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.557213
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0004:unit-02",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.556485
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0076:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.540396
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0008:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.539701
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0013:unit-02",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.538044
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0098:unit-01",
+          "document_id": "10commandments",
+          "page_start": 40,
+          "page_end": 40,
+          "similarity_score": 0.537743
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0115:unit-01",
+          "document_id": "10commandments",
+          "page_start": 47,
+          "page_end": 47,
+          "similarity_score": 0.536284
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.533527
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0002",
+        "10commandments:chunk-0001",
+        "10commandments:chunk-0005",
+        "10commandments:chunk-0007",
+        "10commandments:chunk-0106"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "conceptual-02",
+      "question": "እግዚአብሔርን መውደድና ባልንጀራን መውደድ ከሁለቱ ጽላት ጋር ምን ግንኙነት አላቸው?",
+      "question_type": "conceptual",
+      "metric_eligible": true,
+      "search_seconds": 0.4126,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0106:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.657892
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0113:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 47,
+          "similarity_score": 0.608903
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.607083
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0114:unit-02",
+          "document_id": "10commandments",
+          "page_start": 47,
+          "page_end": 47,
+          "similarity_score": 0.59649
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0110:unit-01",
+          "document_id": "10commandments",
+          "page_start": 45,
+          "page_end": 45,
+          "similarity_score": 0.592577
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0107:unit-02",
+          "document_id": "10commandments",
+          "page_start": 44,
+          "page_end": 44,
+          "similarity_score": 0.592305
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0106:unit-02",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 43,
+          "similarity_score": 0.590236
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0108:unit-01",
+          "document_id": "10commandments",
+          "page_start": 44,
+          "page_end": 44,
+          "similarity_score": 0.580362
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0107:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 44,
+          "similarity_score": 0.568096
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0109:unit-02",
+          "document_id": "10commandments",
+          "page_start": 45,
+          "page_end": 45,
+          "similarity_score": 0.564937
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0114:unit-01",
+          "document_id": "10commandments",
+          "page_start": 47,
+          "page_end": 47,
+          "similarity_score": 0.557433
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0112:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.55422
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0005:unit-01",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 3,
+          "similarity_score": 0.55372
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.550617
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0115:unit-01",
+          "document_id": "10commandments",
+          "page_start": 47,
+          "page_end": 47,
+          "similarity_score": 0.534921
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0109:unit-01",
+          "document_id": "10commandments",
+          "page_start": 44,
+          "page_end": 45,
+          "similarity_score": 0.53244
+        },
+        {
+          "rank": 17,
+          "unit_id": "halewotegziabher:chunk-0003:unit-02",
+          "document_id": "halewotegziabher",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.498285
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0009:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.488726
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0075:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.484138
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0105:unit-01",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 43,
+          "similarity_score": 0.483461
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0106",
+        "10commandments:chunk-0113",
+        "10commandments:chunk-0111",
+        "10commandments:chunk-0114",
+        "10commandments:chunk-0110"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.613147,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "conceptual-03",
+      "question": "ሰንበት የሥጋ ዕረፍትና የነፍስ ዕረፍት ምልክት የሚሆነው እንዴት ነው?",
+      "question_type": "conceptual",
+      "metric_eligible": true,
+      "search_seconds": 0.3419,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0035:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.770385
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0037:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.662265
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0034:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.65594
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0034:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.619958
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0033:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.60978
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0038:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.600719
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0031:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.595706
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0032:unit-01",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.582759
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0039:unit-02",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.582113
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0036:unit-02",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.564585
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.561475
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0039:unit-01",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.554139
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0036:unit-01",
+          "document_id": "10commandments",
+          "page_start": 12,
+          "page_end": 12,
+          "similarity_score": 0.541065
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0068:unit-01",
+          "document_id": "10commandments",
+          "page_start": 27,
+          "page_end": 27,
+          "similarity_score": 0.538764
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0032:unit-02",
+          "document_id": "10commandments",
+          "page_start": 11,
+          "page_end": 11,
+          "similarity_score": 0.531438
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0058:unit-02",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 22,
+          "similarity_score": 0.49893
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0077:unit-01",
+          "document_id": "10commandments",
+          "page_start": 31,
+          "page_end": 31,
+          "similarity_score": 0.498426
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0004:unit-02",
+          "document_id": "10commandments",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.496144
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0107:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 44,
+          "similarity_score": 0.489828
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0075:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.486669
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0035",
+        "10commandments:chunk-0037",
+        "10commandments:chunk-0034",
+        "10commandments:chunk-0033",
+        "10commandments:chunk-0038"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.919721,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "conceptual-04",
+      "question": "የሰውን ዝና ለመጠበቅ እውነትን መሥዋዕት ማድረግ ለምን እንደ ጣዖት አምልኮ ይቆጠራል?",
+      "question_type": "conceptual",
+      "metric_eligible": true,
+      "search_seconds": 0.4852,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0013:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.633047
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0018:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 7,
+          "similarity_score": 0.580321
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0019:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.575063
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.571979
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0012:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.570513
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0010:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.563299
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.554468
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0091:unit-02",
+          "document_id": "10commandments",
+          "page_start": 37,
+          "page_end": 37,
+          "similarity_score": 0.544659
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0107:unit-01",
+          "document_id": "10commandments",
+          "page_start": 43,
+          "page_end": 44,
+          "similarity_score": 0.541418
+        },
+        {
+          "rank": 10,
+          "unit_id": "halewotegziabher:chunk-0003:unit-01",
+          "document_id": "halewotegziabher",
+          "page_start": 2,
+          "page_end": 2,
+          "similarity_score": 0.522317
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0092:unit-02",
+          "document_id": "10commandments",
+          "page_start": 38,
+          "page_end": 38,
+          "similarity_score": 0.522297
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0094:unit-01",
+          "document_id": "10commandments",
+          "page_start": 39,
+          "page_end": 39,
+          "similarity_score": 0.521346
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0016:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.520616
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0066:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 26,
+          "similarity_score": 0.519363
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0092:unit-01",
+          "document_id": "10commandments",
+          "page_start": 37,
+          "page_end": 38,
+          "similarity_score": 0.518907
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0009:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.517791
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0037:unit-02",
+          "document_id": "10commandments",
+          "page_start": 13,
+          "page_end": 13,
+          "similarity_score": 0.516881
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0075:unit-01",
+          "document_id": "10commandments",
+          "page_start": 30,
+          "page_end": 30,
+          "similarity_score": 0.516129
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0059:unit-01",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 23,
+          "similarity_score": 0.516075
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0093:unit-01",
+          "document_id": "10commandments",
+          "page_start": 38,
+          "page_end": 38,
+          "similarity_score": 0.512903
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0013",
+        "10commandments:chunk-0018",
+        "10commandments:chunk-0019",
+        "10commandments:chunk-0021",
+        "10commandments:chunk-0012"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 0.850345,
+      "first_relevant_parent_rank": 1
+    },
+    {
+      "question_id": "conceptual-05",
+      "question": "ራስን ማምለክ ከሌሎች ጣዖታት ሁሉ የበለጠ አደገኛ የሆነው ለምንድን ነው?",
+      "question_type": "conceptual",
+      "metric_eligible": true,
+      "search_seconds": 0.4921,
+      "unit_ranking": [
+        {
+          "rank": 1,
+          "unit_id": "10commandments:chunk-0019:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.722051
+        },
+        {
+          "rank": 2,
+          "unit_id": "10commandments:chunk-0021:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.530313
+        },
+        {
+          "rank": 3,
+          "unit_id": "10commandments:chunk-0066:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 26,
+          "similarity_score": 0.526972
+        },
+        {
+          "rank": 4,
+          "unit_id": "10commandments:chunk-0010:unit-01",
+          "document_id": "10commandments",
+          "page_start": 4,
+          "page_end": 4,
+          "similarity_score": 0.516475
+        },
+        {
+          "rank": 5,
+          "unit_id": "10commandments:chunk-0020:unit-01",
+          "document_id": "10commandments",
+          "page_start": 7,
+          "page_end": 7,
+          "similarity_score": 0.516149
+        },
+        {
+          "rank": 6,
+          "unit_id": "10commandments:chunk-0065:unit-02",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.512794
+        },
+        {
+          "rank": 7,
+          "unit_id": "10commandments:chunk-0018:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 7,
+          "similarity_score": 0.498413
+        },
+        {
+          "rank": 8,
+          "unit_id": "10commandments:chunk-0050:unit-01",
+          "document_id": "10commandments",
+          "page_start": 18,
+          "page_end": 18,
+          "similarity_score": 0.493884
+        },
+        {
+          "rank": 9,
+          "unit_id": "10commandments:chunk-0066:unit-02",
+          "document_id": "10commandments",
+          "page_start": 26,
+          "page_end": 26,
+          "similarity_score": 0.48867
+        },
+        {
+          "rank": 10,
+          "unit_id": "10commandments:chunk-0048:unit-01",
+          "document_id": "10commandments",
+          "page_start": 17,
+          "page_end": 17,
+          "similarity_score": 0.487433
+        },
+        {
+          "rank": 11,
+          "unit_id": "10commandments:chunk-0091:unit-02",
+          "document_id": "10commandments",
+          "page_start": 37,
+          "page_end": 37,
+          "similarity_score": 0.485235
+        },
+        {
+          "rank": 12,
+          "unit_id": "10commandments:chunk-0104:unit-03",
+          "document_id": "10commandments",
+          "page_start": 42,
+          "page_end": 42,
+          "similarity_score": 0.478831
+        },
+        {
+          "rank": 13,
+          "unit_id": "10commandments:chunk-0059:unit-01",
+          "document_id": "10commandments",
+          "page_start": 22,
+          "page_end": 23,
+          "similarity_score": 0.478705
+        },
+        {
+          "rank": 14,
+          "unit_id": "10commandments:chunk-0065:unit-01",
+          "document_id": "10commandments",
+          "page_start": 25,
+          "page_end": 25,
+          "similarity_score": 0.476828
+        },
+        {
+          "rank": 15,
+          "unit_id": "10commandments:chunk-0016:unit-01",
+          "document_id": "10commandments",
+          "page_start": 6,
+          "page_end": 6,
+          "similarity_score": 0.475324
+        },
+        {
+          "rank": 16,
+          "unit_id": "10commandments:chunk-0012:unit-01",
+          "document_id": "10commandments",
+          "page_start": 5,
+          "page_end": 5,
+          "similarity_score": 0.474908
+        },
+        {
+          "rank": 17,
+          "unit_id": "10commandments:chunk-0068:unit-02",
+          "document_id": "10commandments",
+          "page_start": 27,
+          "page_end": 27,
+          "similarity_score": 0.474202
+        },
+        {
+          "rank": 18,
+          "unit_id": "10commandments:chunk-0067:unit-01",
+          "document_id": "10commandments",
+          "page_start": 26,
+          "page_end": 26,
+          "similarity_score": 0.474196
+        },
+        {
+          "rank": 19,
+          "unit_id": "10commandments:chunk-0111:unit-01",
+          "document_id": "10commandments",
+          "page_start": 46,
+          "page_end": 46,
+          "similarity_score": 0.470889
+        },
+        {
+          "rank": 20,
+          "unit_id": "10commandments:chunk-0061:unit-01",
+          "document_id": "10commandments",
+          "page_start": 23,
+          "page_end": 23,
+          "similarity_score": 0.468861
+        }
+      ],
+      "parent_ranking": [
+        "10commandments:chunk-0019",
+        "10commandments:chunk-0021",
+        "10commandments:chunk-0066",
+        "10commandments:chunk-0010",
+        "10commandments:chunk-0020"
+      ],
+      "reciprocal_rank_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "first_relevant_parent_rank": 1
+    }
+  ]
+}

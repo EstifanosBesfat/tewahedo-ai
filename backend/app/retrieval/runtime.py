@@ -19,6 +19,16 @@ DEFAULT_VECTOR_STORE_PATH = (
 DEFAULT_BGE_M3_VECTOR_STORE_PATH = (
     BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-units"
 )
+# The pinned BGE-M3 copy that built the index and the frozen baseline.
+DEFAULT_BGE_M3_MODEL_DIR = Path.home() / ".cache" / "huggingface" / "tewahedo-bge-m3"
+
+
+def default_bge_m3_model_path() -> Path | None:
+    """Use the pinned local model when present, so startup stays offline."""
+
+    if (DEFAULT_BGE_M3_MODEL_DIR / "config.json").is_file():
+        return DEFAULT_BGE_M3_MODEL_DIR
+    return None
 
 
 def create_e5_service(
@@ -62,6 +72,8 @@ def create_bge_m3_service(
         raise ValueError("BGE-M3 cannot use an E5 vector-store directory")
     if BGE_M3_COLLECTION_NAME == E5_COLLECTION_NAME:
         raise ValueError("BGE-M3 cannot use the E5 collection name")
+    if model_path is None:
+        model_path = default_bge_m3_model_path()
     provider = BgeM3DenseProvider(
         device=device,
         batch_size=batch_size,

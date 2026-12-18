@@ -210,3 +210,40 @@ def score_parent_recall(
             if row["metric_eligible"] and not row["top_5"]
         ],
     }
+
+
+def reciprocal_rank(
+    parent_ids: Sequence[str],
+    relevant_parent_ids: Sequence[str],
+    k: int = 5,
+) -> float:
+    """1 / rank of the first relevant parent within the top k, else 0."""
+    relevant = set(relevant_parent_ids)
+    for index, parent_id in enumerate(parent_ids[:k], start=1):
+        if parent_id in relevant:
+            return 1.0 / index
+    return 0.0
+
+
+def ndcg_at_k(
+    parent_ids: Sequence[str],
+    relevant_parent_ids: Sequence[str],
+    k: int = 5,
+) -> float:
+    """Binary-relevance nDCG@k over the collapsed parent list.
+
+    Every approved parent counts as equally relevant (gain 1). The ideal
+    ranking puts min(len(relevant), k) relevant parents first.
+    """
+    import math
+
+    relevant = set(relevant_parent_ids)
+    if not relevant:
+        return 0.0
+    dcg = sum(
+        1.0 / math.log2(index + 1)
+        for index, parent_id in enumerate(parent_ids[:k], start=1)
+        if parent_id in relevant
+    )
+    ideal = sum(1.0 / math.log2(index + 1) for index in range(1, min(len(relevant), k) + 1))
+    return dcg / ideal
