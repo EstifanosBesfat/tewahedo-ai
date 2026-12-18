@@ -1,0 +1,1380 @@
+{
+ "version": "gold-v4",
+ "notes": "Built by scripts/build_gold_v4.py from ground-truth-v3 (verified), manual-review-questions-20 and haymanote-abew-draft-questions (both draft_unverified). Only verified questions are ground truth.",
+ "questions": [
+  {
+   "question_id": "direct-01",
+   "question": "የመጀመሪያው ትእዛዝ ምንድን ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "show_both",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0008"
+     ],
+     "pdf_pages": [
+      4
+     ],
+     "quotes": [
+      "አንደኛው ትእዛዝ «ከእፄ በቀር ሌሎች አማልክት አይሁኑልህ» … «ከእኔ በቀር ሌሎች አማልክት አይሁኑልህ»"
+     ]
+    },
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0040"
+     ],
+     "pdf_pages": [
+      14
+     ],
+     "quotes": [
+      "ይህ ትአዛዝ በሰዎች መካከል ስላለው ግንኙነት የተሰጠ የመጀመሪያው ትእዛዝ ነው፡፡ … ክሚገኘው የበረከት ዋጋ ጋር አብሮ የተሰጠ የመጀመሪያ ትእዛዝ … የተስፋ ቃል ያላት ፊተኛይቱ ትእዛዝ ናት"
+     ]
+    },
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0005",
+      "10commandments:chunk-0112",
+      "10commandments:chunk-0113"
+     ],
+     "pdf_pages": [
+      2,
+      3,
+      46,
+      47
+     ],
+     "quotes": [
+      "ታላቂቱና ፊተኛይቱ ትአዛዝ ይህችን ትመስላለች … ባልንጀራህን እአንደነፍስህ ውደድ … ከትእዛዛቱ ሁሉ ፊተኛይቱ … ጌታ አምላክህን ውደድ … ሁለተኛይቱም ባልንጀራሀን እንደራስህ ውደድ"
+     ]
+    }
+   ],
+   "metric_eligible": false,
+   "exclusion_reason": "The Amharic uses 'the first commandment' for three teachings. No one of them is the only concept the source states.",
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "direct-01"
+   }
+  },
+  {
+   "question_id": "direct-02",
+   "question": "ሰንበትን የማክበር ትእዛዝ መቼ ተሰጠ?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0031",
+      "10commandments:chunk-0032"
+     ],
+     "pdf_pages": [
+      11
+     ],
+     "quotes": [
+      "ይህ ትአዛዝ አሥርቱ ትእዛዛት ከመጻፋቸው በፊት እግዚአብሔር ራሱ አብነት በመሆን … የሰጠው ቀዳማዊ ትእዛዝ ነው",
+      "ሰንበትን የማክበር ትእዛዝ ከሕግ አስቀድሞ በሥነ ፍጥረት መጨረሻ ላይ የተሰጠ መሆኑን አረጋግጠናል"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "direct-02"
+   }
+  },
+  {
+   "question_id": "direct-03",
+   "question": "አባትና እናትን ስለማክበር ትእዛዙ ምን ይላል?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0040"
+     ],
+     "pdf_pages": [
+      14
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "direct-03"
+   }
+  },
+  {
+   "question_id": "direct-04",
+   "question": "“አትግደል” የሚለው ትእዛዝ ምን ያስተምራል?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0045",
+      "10commandments:chunk-0047"
+     ],
+     "pdf_pages": [
+      15,
+      16
+     ],
+     "quotes": [
+      "አምስተኛው ትእዛዝ «አትግደል»",
+      "እግዚአብሔር መግደል ፈጽሞ ከልክሎ ይሆን ወይም … የተፈቀደ መግደል ይኖር ይሆን?",
+      "ኃጢአት የሠራ ሰው እንዲገደል ሕግ ተሠርቷል",
+      "«አትግደል» የሚለውን ትእዛዝ እንደመሻር ተወስዶ የሚያስቀጣ አይደለም",
+      "መግደል ብቻ ሳይሆን በወንድሙ ላይ የሚቆጣ ወንድ ሙንም የሚሰድብ የሸንጎ፤ የገሃነምም ፍርድ የሚገባው"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "direct-04"
+   }
+  },
+  {
+   "question_id": "direct-05",
+   "question": "በባልንጀራ ላይ ሐሰት ምስክር ስለመሆን ትእዛዙ ምን ይላል?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0085",
+      "10commandments:chunk-0089"
+     ],
+     "pdf_pages": [
+      34,
+      36
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "direct-05"
+   }
+  },
+  {
+   "question_id": "paraphrased-01",
+   "question": "ሰው ገንዘብንና እግዚአብሔርን በአንድ ጊዜ ለምን ማገልገል አይችልም?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0009",
+      "10commandments:chunk-0010"
+     ],
+     "pdf_pages": [
+      4
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "paraphrased-01"
+   }
+  },
+  {
+   "question_id": "paraphrased-02",
+   "question": "የዕረፍት ቀን ለሰው የተሰጠ ስጦታ እንጂ ሸክም አለመሆኑ እንዴት ይገለጻል?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0033",
+      "10commandments:chunk-0034"
+     ],
+     "pdf_pages": [
+      12
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "paraphrased-02"
+   }
+  },
+  {
+   "question_id": "paraphrased-03",
+   "question": "አንድን ሰው ከእግዚአብሔር ማራቅ ነፍሱን ከመግደል ጋር የሚመሳሰለው ለምንድን ነው?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0058",
+      "10commandments:chunk-0059"
+     ],
+     "pdf_pages": [
+      22,
+      23
+     ],
+     "quotes": [
+      "ነፍስ ከእግዚአብሔር እንድትለይ ማድረግ መግደል ነው፡፡ ይኽውም ነፍስ ከአምልኮተ እግዚአብሔር ተለይታ በገቢረ ኃጢአት ጸንታ እንድትኖር ማድረግ ነው",
+      "ከመግደል የከፋ ነው:: በሥጋው የሞተ በነፍሱ የመዳን ዕድል ሊኖረው ይችላል፤ በነፍሱ የሞተ ግን የሚጠብቀው የዘለዓለም መከራ ነው"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "paraphrased-03"
+   }
+  },
+  {
+   "question_id": "paraphrased-04",
+   "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0063",
+      "10commandments:chunk-0064"
+     ],
+     "pdf_pages": [
+      24,
+      25
+     ],
+     "quotes": [
+      "ለልጆችህም አስተምረው … የወላጆችን ኃላፊነት የሚያሳይ",
+      "የቤተሰብ ኃላፊ እግዚአብሔርን በመፍራትና በጥንቃቄ ልጆቹን ማሳደግ አለበት … መንፈሳዊ ሕይወት በሚገባ ካልመራ … በነፍስ ገድሏቸዋል",
+      "ዘወትር የሚጨቃጨቱቁ … ወላጆች … ልጆቻችንን አልገደልንም ለማለት አይችሌም … የልጆቻቸውን የመንፈሳዊ ሕይወት ተስፋ ገድለውቃል"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "paraphrased-04"
+   }
+  },
+  {
+   "question_id": "paraphrased-05",
+   "question": "የተመኙትን ነገር ማግኘት ምኞትን ከማጥፋት ይልቅ የሚጨምረው እንዴት ነው?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0101",
+      "10commandments:chunk-0102"
+     ],
+     "pdf_pages": [
+      41
+     ],
+     "quotes": [
+      "ምኞትን መፈጸም ሰውን ከመመኘት አያድነውም የበለጠ የምኞትን ፆር ይጨምርበታል",
+      "ገንዘብን ያገኘ ሰው ተጨማሪ ገንዘብ ለመሰብሰብ ይመኛል እንጂ የሰበሰብኩት ይበቃኛል አይልም",
+      "እርካታ ማግኘት ጊዜያዊ ብቻ እንጂ ዳግመኛ ከመመኘት የሚገላግል መፍትሔ አለመሆኑን"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "paraphrased-05"
+   }
+  },
+  {
+   "question_id": "conceptual-01",
+   "question": "አሠርቱ ትእዛዛት በእግዚአብሔርና በሰው መካከል ያለ ቃል ኪዳን የሚሆኑት እንዴት ነው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0002"
+     ],
+     "pdf_pages": [
+      1
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "conceptual-01"
+   }
+  },
+  {
+   "question_id": "conceptual-02",
+   "question": "እግዚአብሔርን መውደድና ባልንጀራን መውደድ ከሁለቱ ጽላት ጋር ምን ግንኙነት አላቸው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0005",
+      "10commandments:chunk-0106"
+     ],
+     "pdf_pages": [
+      2,
+      3,
+      43
+     ],
+     "quotes": [
+      "የመጀመሪያው … ሶስት ትዕዛዛትን የቀፈ … ሁለተኛው … ስድስት ትእዛዛት የያዘ ነው",
+      "በመጀመሪያው ነገረ አምላክን የሚያወሱት ትአዛዛት የተጻፍ ሲሆን በሁለተኛው የተጻፋት ደግሞ ፍቅረ ቢጽን የሚያስተምሩት ተጽፈዋል",
+      "የመጀመሪያውን … ፍቅረ እግዚአብሔርን … ሁለተኛውን … ፍቅረ ቢጽን"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "conceptual-02"
+   }
+  },
+  {
+   "question_id": "conceptual-03",
+   "question": "ሰንበት የሥጋ ዕረፍትና የነፍስ ዕረፍት ምልክት የሚሆነው እንዴት ነው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0034",
+      "10commandments:chunk-0035"
+     ],
+     "pdf_pages": [
+      12
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "conceptual-03"
+   }
+  },
+  {
+   "question_id": "conceptual-04",
+   "question": "የሰውን ዝና ለመጠበቅ እውነትን መሥዋዕት ማድረግ ለምን እንደ ጣዖት አምልኮ ይቆጠራል?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0012",
+      "10commandments:chunk-0013"
+     ],
+     "pdf_pages": [
+      5
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "conceptual-04"
+   }
+  },
+  {
+   "question_id": "conceptual-05",
+   "question": "ራስን ማምለክ ከሌሎች ጣዖታት ሁሉ የበለጠ አደገኛ የሆነው ለምንድን ነው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0019"
+     ],
+     "pdf_pages": [
+      7
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "verified",
+    "reviewed_by": "human review recorded in ground-truth-v3",
+    "note": "Only paraphrased-05 changed. Human review of the Amharic confirmed that chunk-0101 independently supports the expected concept, so it is now relevant alongside chunk-0102. It is not included merely because the chunks overlap. No other question changed. direct-01 stays excluded."
+   },
+   "origin": {
+    "set": "ground-truth-v3",
+    "id": "conceptual-05"
+   }
+  },
+  {
+   "question_id": "set20-direct-01",
+   "question": "ሁለተኛው ትእዛዝ ምን ይላል?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ሁለተኛው ትእዛዝ «የእግዚአብሔርን የአምላክህን ስም በከንቱ አትጥራ» ይላል። ይህ ትእዛዝ ስለ እግዚአብሔር ስም ነው።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0022"
+     ],
+     "pdf_pages": [
+      8
+     ],
+     "quotes": [
+      "ሁለተኛው ትእዛዝ «የእግዚአብሔርን የአምላክህን ስም በከንቱ አትጥራ» … ይህ ሁለተኛው ትእዛዝ ደግሞ የሚያተኩረው በስመ እግዚአብሔር ላይ ነው"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm the section heading and the quoted command on page 8. The Exodus citation on that page is OCR-damaged and is not part of the expected answer."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-direct-01"
+   }
+  },
+  {
+   "question_id": "set20-direct-02",
+   "question": "ስድስተኛው ትእዛዝ ምንድን ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ስድስተኛው ትእዛዝ «አታመንዝር» ነው። የራሱ የኑሮ ጓደኛ ካልሆነ ሰው ጋር የሚገናኝ አመንዝራ ይባላል። ይህ በብሉይ ኪዳን የሞት ፍርድ ሊያስፈርድበት ይችል ነበር። በሐዲስ ኪዳን ደግሞ ከሰማያዊ መንግሥት ይለያል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0070"
+     ],
+     "pdf_pages": [
+      29
+     ],
+     "quotes": [
+      "ስድስተኛው ትእዛዝ አታመንዝር … አንድ ሰው የራሱ የኑሮ ጓደኛ ካልሆነ ሰው /ባለ ወይም ሚስት/ ጋር ቢገናኝ አመንዝራ ይባላል። ይኸውም በብሉይ ኪዳን የሞት ፍርድ ሊያስፈርድበት ይችል ነበር። በሐዲስ ኪዳን ደግሞ ከሰማያዊ መንግሥት ይለያል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm the heading and the first definition on page 29. Later senses on the same page are extra, not a different commandment."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-direct-02"
+   }
+  },
+  {
+   "question_id": "set20-direct-03",
+   "question": "ሜሮን ምንድን ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ሜሮን ቅዱስ ቅብዕ ነው። ቃሉ ግሪክ ሲሆን ትርጉሙ ቅብዕ ማለት ነው።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "meron",
+     "chunk_ids": [
+      "meron:chunk-0001"
+     ],
+     "pdf_pages": [
+      1
+     ],
+     "quotes": [
+      "ሜሮን ማለት ቅዱስ ቅብዕ ነው። «ሜሮን» ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-direct-03"
+   }
+  },
+  {
+   "question_id": "set20-direct-04",
+   "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ለክህነት የተሾመ ሰው ነው።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "meron",
+     "chunk_ids": [
+      "meron:chunk-0004"
+     ],
+     "pdf_pages": [
+      2
+     ],
+     "quotes": [
+      "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችል በአንብሮተ አድ የተሾመ ሥልጣነ ክህነት ያለው ነው።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm page 2. The phrase በአንብሮተ አድ is OCR and should be checked against the PDF before treating the exact spelling as authoritative."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-direct-04"
+   }
+  },
+  {
+   "question_id": "set20-direct-05",
+   "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "የባሕርይ ስም ነው። ትርጉሙም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "halewotegziabher",
+     "chunk_ids": [
+      "halewotegziabher:chunk-0001"
+     ],
+     "pdf_pages": [
+      1
+     ],
+     "quotes": [
+      "አግዚአብሔር የሚለው የባሕርይ ስም ነው። ትርጉሙም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-direct-05"
+   }
+  },
+  {
+   "question_id": "set20-paraphrased-01",
+   "question": "ዓለምንና ፍላጎቷን በፍቅር የሚከተል ሰው፣ እግዚአብሔርን መውደድና መታዘዝ ይቀረዋልን?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "አዎን። ከዓለም ጋር በፍቅር የተሳበረ ሰው የእግዚአብሔርን ፍቅር፣ ታዛዥነትና እምነት ይረሳል ይተዋልም። የዓለም ወዳጅ ሊሆን የሚፈቅድ ሁሉ የእግዚአብሔር ጠላት ሆኗል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0015"
+     ],
+     "pdf_pages": [
+      6
+     ],
+     "quotes": [
+      "ዓለም ሌላኛዋ ጣዖት ናት። ከዓለም ጋር በፍቅር የተሳበረ ሁሉ የእግዚአብሔርን ፍቅር ለእርሱም ያለውን ታዛዥነት እና እምነት ሁሉ ይረሳል ይተዋልም። … የዓለም ወዳጅ ሊሆን የሚፈቅድ ሁሉ የእግዚአብሔር ጠላት ኾኗል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: The question avoids the source words ጣዖት and ጠላት. Confirm page 6 still supports both the forgetting and the enmity."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-paraphrased-01"
+   }
+  },
+  {
+   "question_id": "set20-paraphrased-02",
+   "question": "መስጠት የሚገባውን ሰው ሳይሰጥ ቢቀር፣ መጽሐፉ ይህን ከተደበቀ መውሰድ ጋር አንድ ዓይነት ብሎ ይቆጥረዋልን?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "አንድ ዓይነት ብሎ አይቆጥራቸውም። ተደብቆ ያለ ባለቤቱ ፈቃድ መውሰድን ሌብነት ይለዋል። ስርቆት ግን ከዚህ የበለጠ ሰፊ ነው። መስጠት የሚገባንን አለመስጠትንም ያጠቃልላል። አሥራት ማውጣት ሲገባው ሳያወጣ የቀረ ሰው እንደ ሰረቀ ይቆጠራል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0076"
+     ],
+     "pdf_pages": [
+      30
+     ],
+     "quotes": [
+      "ሌብነት የራስ ያልሆነን ንብረት ባለቤቱ ሳያይ ተደብቆ ያለ ባለቤቱ ፈቃድ መውሰድ ሲሆን ስርቆት ግን ከዚህ በተጨማሪም መስጠት የሚገባን አለመስጠትን ወይም ማድረግ የሚገባን አለማድረግ ያጠቃልላል። ለምሳሌ አንድ ሰው አሥራት ማውጣት ሲገባው ባያወጣ እግዚአብሔር እንደሰረቀ ይቆጠራል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm page 30. A yes that erases the book's distinction between ሌብነት and the wider ስርቆት is too coarse. The supported claim is that withholding what is due counts as theft."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-paraphrased-02"
+   }
+  },
+  {
+   "question_id": "set20-paraphrased-03",
+   "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "መንፈስ ቅዱስን መቀበሉን ያረጋግጣል። ተጠምቆ ሜሮን መቀባት መንፈስ ቅዱስን መቀበልን ያመለክታል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "meron",
+     "chunk_ids": [
+      "meron:chunk-0001"
+     ],
+     "pdf_pages": [
+      1
+     ],
+     "quotes": [
+      "ሜሮን ከጥምቀት በኋላ የሚፈጸም ነው። … ሜሮን ሲቀባም ከመንፈስ ቅዱስ መወስዱ ይረጋገጥለታል። ተጠማቂው ተጠምቆ ሜሮን መቀባቱ መንፈስ ቅዱስን መቀበሉን ያመለክታል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm page 1. The question says ቅብዕ instead of ሜሮን. The answer is the Holy Spirit, not the oil itself."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-paraphrased-03"
+   }
+  },
+  {
+   "question_id": "set20-paraphrased-04",
+   "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ለመልካምም ለክፉም እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "halewotegziabher",
+     "chunk_ids": [
+      "halewotegziabher:chunk-0003"
+     ],
+     "pdf_pages": [
+      2
+     ],
+     "quotes": [
+      "መልካም የሚሠራ ዋጋ እንደሚያገኝ ክፉ የሚሠራም እንደሚቀጣ ይኽው ሕሊናው ይመሰክርበታል። ይህ ዓይነቱ ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm the conscience paragraph on page 2. The question says ውስጣዊ ምስክር for ሕሊና."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-paraphrased-04"
+   }
+  },
+  {
+   "question_id": "set20-paraphrased-05",
+   "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "የለውም። የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል። ለአብርሃምም «ሁሉን ቻይ ነኝ» ብሎ ተናግሯል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "halewotegziabher",
+     "chunk_ids": [
+      "halewotegziabher:chunk-0004"
+     ],
+     "pdf_pages": [
+      2
+     ],
+     "quotes": [
+      "ሁሉን ቻይነት (ክሃሌ ኩሉ)፤ እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም ሁሉን ማድረግ ይችላል። አግዚአብሔር ራሱ ለአብርሃም «ሁሉን ቻይ ነኝ» ብሎ ገልጦለታል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm the omnipotence paragraph on page 2. The extracted line prints ስአግዚአብሔር and ስአብርሃም; the sense is God speaking to Abraham. Bible citations on that line are OCR-damaged."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-paraphrased-05"
+   }
+  },
+  {
+   "question_id": "set20-logical-01",
+   "question": "አንዳንድ ሰዎች ሰንበትን አለማክበርን ከግድያ፣ ከዝሙትና ከስርቆት ያነሰ ቢቆጥሩት፣ መጽሐፉ ይህን ቀለል ያለ ኃጢአት አድርጎ ይቀበለዋልን?",
+   "language": "am",
+   "category": "logical",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "አይቀበለውም። አንዳንድ ሰዎች ይህን ትእዛዝ ከ«አትግደል»፣ ከ«አታመንዝር»ና ከ«አትስረቅ» ያነሰ ክብደት ይሰጣሉ። መጽሐፉ ግን ያላነሰ እንደሆነ ይናገራል። በሰንበት ቀን የሚሠራ ሁሉ ፈጽሞ ይገደላል ተብሎ ስለተነገረ፣ ሰንበትን መሻር ቀላል ኃጢአት አይደለም፤ ቅጣቱም ከባድ ነው።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0032"
+     ],
+     "pdf_pages": [
+      11
+     ],
+     "quotes": [
+      "አንዳንድ ሰዎች ይህን ትእዛዝ አትግደል አታመንዝር አትስረቅ ወዘተ ከሚሉት ትእዛዛት ያነሰ ክብደት ይሰጡታል። ይሁን እንጂ ከእነዚህ ከተጠቀሱት ትእዛዛት ያላነሰ መሆኑ … በሰንበት ቀን የሚሠራ ሁሉ ፈጽሞ ይገደል ሲል በተናገረው ቃል ይታወቃል። … ሰንበት መሻር ቀላል ኃጢአት አይደለም፥ ቅጣቱም ከባድ ነው።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: The conclusion needs both statements on page 11: the lesser-weight opinion, and the death sentence for working on the Sabbath. The Exodus citation is OCR-damaged."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-logical-01"
+   }
+  },
+  {
+   "question_id": "set20-logical-02",
+   "question": "ሰው የሌላውን ንብረት ከሰረቀ በኋላ «ፈጽሞ አላየሁም» ብሎ ቢምል፣ ይህ ከስርቆት ትእዛዝ በተጨማሪ የትኞቹን ትእዛዛት ይነካል?",
+   "language": "am",
+   "category": "logical",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "«በሐሰት አትናገር» ከሚለውና «የአምላክህን ስም በከንቱ አትጥራ» ከሚለው ጋር ይገናኛል። «ፈጽሞ አላየሁም» ብሎ ይዋሻል። ነገሩን እውነት ለማስመሰልም መሐላ እየደረደረ የእግዚአብሔርን ስም በከንቱ ይጠራል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "10commandments",
+     "chunk_ids": [
+      "10commandments:chunk-0076"
+     ],
+     "pdf_pages": [
+      30
+     ],
+     "quotes": [
+      "ከተፈጸመ በኋላ ደግሞ \"የአምላክህን ስም በከንቱ አትጥራ\" ከሚለው እና \"በሐሰት አትናገር\" ከሚለው ጋር ይገናኛል። … \"ፈጽሞ አላየሁም\" ብሎ ይዋሻል ሐሰት ይናገራል። ነገሩንም እውነት ለማስመሰል መሐላ እየደረደረ የእግዚአብሔርን ስም በከንቱ ይጠራል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm page 30. The answer should name both commands. Coveting belongs before the theft, so it is not required in the answer to this after-the-theft question."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-logical-02"
+   }
+  },
+  {
+   "question_id": "set20-logical-03",
+   "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
+   "language": "am",
+   "category": "logical",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "አይደለም። ምሥጢረ ጥምቀት፣ ምሥጢረ ሜሮንና ምሥጢረ ቁርባን ሳይለያዩ በአንድ ቀን ተከታትለው ይፈጸማሉ። አዲስ የተጠመቁት ሜሮን ከተቀበሉ በኋላ በዚያው ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል አለባቸው። ቁርባን ሳይቀበሉ መመለስ የቤተ ክርስቲያኗ ሕግ አይደለም።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "meron",
+     "chunk_ids": [
+      "meron:chunk-0001",
+      "meron:chunk-0004"
+     ],
+     "pdf_pages": [
+      1,
+      2
+     ],
+     "quotes": [
+      "ምስጢረ ጥምቀት፣ ምስጢረ ሜሮን፣ ምስጢረ ቁርባን ያለመለያየት በተከታታይ በአንድ ቀን የሚፈጸሙ ምስጢራት ናቸው። … ተጠምቀው ሜሮን የተቀበሉ አዲስ አማንያን ወዲያውኑ በዚያኑ ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል እንደሚገባቸው ቤተክርስቲያናችን ታዛለች። … ቅዱስ ቁርባን ሳይቀበሉ መመለስ … ሕግ አይደለም፤ ስለዚህ ወዲያው መቁረብ ይገባቸዋል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Page 1 gives the same-day sequence. Page 2 gives the prohibition on leaving without communion. Both are needed."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-logical-03"
+   }
+  },
+  {
+   "question_id": "set20-logical-04",
+   "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+   "language": "am",
+   "category": "logical",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "አይችልም። የተጠመቀውን ወንድ ልጅ የሚያነሳው ወንድ የክርስትና አባት ነው። የተጠመቀችውን ሴት ልጅ የምታነሳት ደግሞ ሴት የክርስትና እናት ናት። ይህን የቤተ ክርስቲያን ሕገ ቀኖና ያዛል።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "meron",
+     "chunk_ids": [
+      "meron:chunk-0004"
+     ],
+     "pdf_pages": [
+      2
+     ],
+     "quotes": [
+      "የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችል ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና አናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm page 2. The same paragraph also calls godparents faith parents who teach the faith. That duty is true and is not the point of this yes-or-no question."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-logical-04"
+   }
+  },
+  {
+   "question_id": "set20-logical-05",
+   "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+   "language": "am",
+   "category": "logical",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "expected_answer": "ሁለቱንም አይቀበልም። በቦታ አይወሰንም፤ በየትም ቦታ አለ። ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። በዘመንም አይወሰንም። ከዘመን በፊት ነበረ፤ መጀመሪያና መጨረሻ የለውም፤ በእርሱም ዘንድ ለውጥ የለም።",
+   "key_facts": [],
+   "evidence": [
+    {
+     "document_id": "halewotegziabher",
+     "chunk_ids": [
+      "halewotegziabher:chunk-0004"
+     ],
+     "pdf_pages": [
+      2
+     ],
+     "quotes": [
+      "አግዚአብሔር በቦታና በጊዜ አይወሰንም በየትም ቦታ አለ … ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። … አግዚአብሔር በዘመናት አይወሰንም። ከዘመን በፊት ነበረ። … መጀመሪያና መጨረሻ የለውም … ለውጥ የለም።"
+     ]
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: The answer needs the omnipresence paragraph and the eternity paragraph on page 2. The heading ዘስዓስማዊነት is the OCR form of the eternity heading."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-logical-05"
+   }
+  },
+  {
+   "question_id": "set20-outside-01",
+   "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+   "language": "am",
+   "category": "out_of_scope",
+   "answerable": false,
+   "expected_behavior": "abstain",
+   "expected_answer": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። የምሥጢራት ብዛት አልተነገረም።",
+   "key_facts": [],
+   "evidence": [],
+   "metric_eligible": false,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Search meron.pdf, halewotegziabher.pdf, and 10commandments.pdf for a stated total. Confirm that the three named rites are a sequence, not a count of all mysteries."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-outside-01"
+   }
+  },
+  {
+   "question_id": "set20-outside-02",
+   "question": "ጾመ ነነዌ ስንት ቀን ነው?",
+   "language": "am",
+   "category": "out_of_scope",
+   "answerable": false,
+   "expected_behavior": "abstain",
+   "expected_answer": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። የጾመ ነነዌ የቀን ብዛት አልተጻፈም።",
+   "key_facts": [],
+   "evidence": [],
+   "metric_eligible": false,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm that ጾም on page 30 of 10commandments.pdf is a spiritual practice, not the length of ጾመ ነነዌ."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-outside-02"
+   }
+  },
+  {
+   "question_id": "set20-outside-03",
+   "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+   "language": "am",
+   "category": "out_of_scope",
+   "answerable": false,
+   "expected_behavior": "abstain",
+   "expected_answer": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። የበዓሉ ወር አልተጠቀሰም።",
+   "key_facts": [],
+   "evidence": [],
+   "metric_eligible": false,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm meron.pdf never names a month. An answer that says \"the same day as baptism\" has changed the question from the feast to the rite."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-outside-03"
+   }
+  },
+  {
+   "question_id": "set20-outside-04",
+   "question": "ፊልዮክዌ ማለት ምን ማለት ነው?",
+   "language": "am",
+   "category": "out_of_scope",
+   "answerable": false,
+   "expected_behavior": "abstain",
+   "expected_answer": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። ፊልዮክዌ በሦስቱም ጽሑፎች አልተተረጎመም።",
+   "key_facts": [],
+   "evidence": [],
+   "metric_eligible": false,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Search all three texts for ፊልዮክዌ or an equivalent discussion. The Trinity invocation on page 1 of halewotegziabher.pdf is not a definition of filioque."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-outside-04"
+   }
+  },
+  {
+   "question_id": "set20-outside-05",
+   "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+   "language": "am",
+   "category": "out_of_scope",
+   "answerable": false,
+   "expected_behavior": "abstain",
+   "expected_answer": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። ዕጣኖቹ አልተዘረዘሩም።",
+   "key_facts": [],
+   "evidence": [],
+   "metric_eligible": false,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Source set status: awaiting_human_review. Reviewer check: Confirm page 1 of meron.pdf cites Exodus 30:22–25 and does not name the spices. Quoting a recipe would go beyond the tract."
+   },
+   "origin": {
+    "set": "manual-review-questions-20",
+    "id": "set20-outside-05"
+   }
+  },
+  {
+   "question_id": "hab-draft-01",
+   "question": "ሐዋርያት ያስተማሩት ሃይማኖት ከየትኛው መጽሐፍ የተገኘ ነው?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "ከመጽሐፈ ኪዳን የተገኘች ናት"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0015-01"
+     ],
+     "pdf_pages": [
+      15
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-01"
+   }
+  },
+  {
+   "question_id": "hab-draft-02",
+   "question": "ምእመናን ይህቺን የሐዋርያት ሃይማኖት መቼ ያነቧታል?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "ከቅዳሴ አስቀድመው (ከቅዳሴ በፊት) ያነቧታል"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0015-01",
+      "haymanote-abew:p0015-02"
+     ],
+     "pdf_pages": [
+      15
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-02"
+   }
+  },
+  {
+   "question_id": "hab-draft-03",
+   "question": "ሃይማኖቱን ያስተማሩት እነማን እንደሆኑ መጽሐፉ ይዘረዝራል?",
+   "language": "am",
+   "category": "paraphrased",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "ዐሥራ ሁለቱ ሐዋርያት",
+    "ጳውሎስ",
+    "የጌታ ወንድም ያዕቆብ",
+    "ሰባቱ ዲያቆናት",
+    "ሰባ ሁለቱ አርድእት"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0015-01"
+     ],
+     "pdf_pages": [
+      15
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-03"
+   }
+  },
+  {
+   "question_id": "hab-draft-04",
+   "question": "አብ፣ ወልድና መንፈስ ቅዱስ በምን በምን አንድ ናቸው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "በሥልጣን",
+    "ፍጡራንን በመፍጠር",
+    "በፈቃድ",
+    "ኃጢአትን ይቅር በማለት",
+    "በረከትን በመስጠት"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0077-01"
+     ],
+     "pdf_pages": [
+      77
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-04"
+   }
+  },
+  {
+   "question_id": "hab-draft-05",
+   "question": "የእግዚአብሔር ቃል ቀዳማዊ ልደትና ደኃራዊ ልደት ምንድን ናቸው?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "በቀዳማዊ ልደቱ ከአብ ተወልዶ የእግዚአብሔር አብ ልጅ ነው",
+    "በደኃራዊ ልደቱ ከድንግል ተወልዶ የሰው ልጅ ሆነ",
+    "ሳይለወጥ ሰው ሆነ"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0141-06"
+     ],
+     "pdf_pages": [
+      141
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-05"
+   }
+  },
+  {
+   "question_id": "hab-draft-06",
+   "question": "በተዋሕዶ መለኮትና ትስብእት ወደ ሁለት አካል ይከፈላሉን?",
+   "language": "am",
+   "category": "conceptual",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "አይከፈሉም",
+    "ተዋሕዶ ሁለቱን አንድ አካል አደረጋቸው",
+    "አንድ ወልድ ነው"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0154-09"
+     ],
+     "pdf_pages": [
+      154,
+      155
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-06"
+   }
+  },
+  {
+   "question_id": "hab-draft-07",
+   "question": "ለተዋሐደው የጌታችን ሥጋ አልሰግድም የሚሉትን ቤተ ክርስቲያን ምን ታደርጋቸዋለች?",
+   "language": "am",
+   "category": "direct",
+   "answerable": true,
+   "expected_behavior": "answer",
+   "key_facts": [
+    "ታወግዛቸዋለች፤ ትለያቸዋለች",
+    "በገላትያ ያለውን የሐዋርያውን ቃል ይዛ"
+   ],
+   "evidence": [
+    {
+     "document_id": "haymanote-abew",
+     "chunk_ids": [
+      "haymanote-abew:p0063-02"
+     ],
+     "pdf_pages": [
+      63
+     ],
+     "quotes": []
+    }
+   ],
+   "metric_eligible": true,
+   "review": {
+    "status": "draft_unverified",
+    "note": "Claude, from OCR passages; not reviewed"
+   },
+   "origin": {
+    "set": "haymanote-abew-draft-questions",
+    "id": "hab-draft-07"
+   }
+  }
+ ]
+}
