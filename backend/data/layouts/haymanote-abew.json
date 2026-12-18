@@ -2,12 +2,58 @@
   "document_id": "haymanote-abew",
   "title": "ሃይማኖተ አበው",
   "source_filename": "ሙሉው ሃይማኖተ አበው.pdf",
-  "source": {"channel": "Telegram", "url": null, "author": null, "publisher": null},
-  "notes": "Ranges set 2026-12-18 from page thumbnails; confirm during sample review. Pages 10-13 are the contents and errata tables and are not indexed.",
+  "source": {
+    "channel": "Telegram",
+    "url": null,
+    "author": null,
+    "publisher": null
+  },
+  "notes": "Ranges set 2026-12-18 from page thumbnails and OCR output. Pages 10-13 are the contents and errata tables; page 14 is the parallel heading index (መክሥተ አርእስት). None of these are indexed.",
   "page_ranges": [
-    {"first": 1, "last": 3, "kind": "single", "languages": ["amh"], "index": false},
-    {"first": 4, "last": 9, "kind": "two_column", "languages": ["amh"]},
-    {"first": 10, "last": 13, "kind": "single", "languages": ["amh"], "index": false},
-    {"first": 14, "last": 598, "kind": "parallel", "languages": ["gez", "amh"]}
+    {
+      "first": 1,
+      "last": 3,
+      "kind": "single",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 4,
+      "last": 9,
+      "kind": "two_column",
+      "languages": [
+        "amh"
+      ]
+    },
+    {
+      "first": 10,
+      "last": 13,
+      "kind": "single",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 14,
+      "last": 14,
+      "kind": "parallel",
+      "languages": [
+        "gez",
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 15,
+      "last": 598,
+      "kind": "parallel",
+      "languages": [
+        "gez",
+        "amh"
+      ]
+    }
   ]
 }
