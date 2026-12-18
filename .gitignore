@@ -27,3 +27,6 @@ backend/data/extracted/books/
 
 # Chunks and units for books rebuilt from git-ignored OCR output.
 backend/data/processed/books/
+
+# Unit exports and GPU vectors for books.
+backend/data/exports/
