@@ -1,0 +1,72 @@
+{
+  "status": "draft_unverified",
+  "created": "2026-12-18",
+  "created_by": "Claude, from OCR passages; not reviewed",
+  "purpose": "Smoke test that the new book can be retrieved. Not ground truth: the project lead must read each source page in the PDF, then confirm, correct, or delete each question before it joins the gold set (M2).",
+  "spelling_note": "Questions use standard spelling (for example «እግዚአብሔር»), not the OCR spelling, so they test what a real user would type.",
+  "questions": [
+    {
+      "question_id": "hab-draft-01",
+      "question": "ሐዋርያት ያስተማሩት ሃይማኖት ከየትኛው መጽሐፍ የተገኘ ነው?",
+      "category": "direct",
+      "relevant_chunk_ids": ["haymanote-abew:p0015-01"],
+      "pdf_pages": [15],
+      "expected_key_facts": ["ከመጽሐፈ ኪዳን የተገኘች ናት"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-02",
+      "question": "ምእመናን ይህቺን የሐዋርያት ሃይማኖት መቼ ያነቧታል?",
+      "category": "direct",
+      "relevant_chunk_ids": ["haymanote-abew:p0015-01", "haymanote-abew:p0015-02"],
+      "pdf_pages": [15],
+      "expected_key_facts": ["ከቅዳሴ አስቀድመው (ከቅዳሴ በፊት) ያነቧታል"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-03",
+      "question": "ሃይማኖቱን ያስተማሩት እነማን እንደሆኑ መጽሐፉ ይዘረዝራል?",
+      "category": "paraphrased",
+      "relevant_chunk_ids": ["haymanote-abew:p0015-01"],
+      "pdf_pages": [15],
+      "expected_key_facts": ["ዐሥራ ሁለቱ ሐዋርያት", "ጳውሎስ", "የጌታ ወንድም ያዕቆብ", "ሰባቱ ዲያቆናት", "ሰባ ሁለቱ አርድእት"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-04",
+      "question": "አብ፣ ወልድና መንፈስ ቅዱስ በምን በምን አንድ ናቸው?",
+      "category": "conceptual",
+      "relevant_chunk_ids": ["haymanote-abew:p0077-01"],
+      "pdf_pages": [77],
+      "expected_key_facts": ["በሥልጣን", "ፍጡራንን በመፍጠር", "በፈቃድ", "ኃጢአትን ይቅር በማለት", "በረከትን በመስጠት"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-05",
+      "question": "የእግዚአብሔር ቃል ቀዳማዊ ልደትና ደኃራዊ ልደት ምንድን ናቸው?",
+      "category": "conceptual",
+      "relevant_chunk_ids": ["haymanote-abew:p0141-06"],
+      "pdf_pages": [141],
+      "expected_key_facts": ["በቀዳማዊ ልደቱ ከአብ ተወልዶ የእግዚአብሔር አብ ልጅ ነው", "በደኃራዊ ልደቱ ከድንግል ተወልዶ የሰው ልጅ ሆነ", "ሳይለወጥ ሰው ሆነ"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-06",
+      "question": "በተዋሕዶ መለኮትና ትስብእት ወደ ሁለት አካል ይከፈላሉን?",
+      "category": "conceptual",
+      "relevant_chunk_ids": ["haymanote-abew:p0154-09"],
+      "pdf_pages": [154, 155],
+      "expected_key_facts": ["አይከፈሉም", "ተዋሕዶ ሁለቱን አንድ አካል አደረጋቸው", "አንድ ወልድ ነው"],
+      "review": null
+    },
+    {
+      "question_id": "hab-draft-07",
+      "question": "ለተዋሐደው የጌታችን ሥጋ አልሰግድም የሚሉትን ቤተ ክርስቲያን ምን ታደርጋቸዋለች?",
+      "category": "direct",
+      "relevant_chunk_ids": ["haymanote-abew:p0063-02"],
+      "pdf_pages": [63],
+      "expected_key_facts": ["ታወግዛቸዋለች፤ ትለያቸዋለች", "በገላትያ ያለውን የሐዋርያውን ቃል ይዛ"],
+      "review": null
+    }
+  ]
+}

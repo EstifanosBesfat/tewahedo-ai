@@ -34,6 +34,24 @@ before/after numbers → keep, revise, or revert.
 
 ## Milestones
 
+## Status (2026-12-18)
+
+| Milestone | State | Where |
+|---|---|---|
+| M0 Stabilize | Done | branch `m0-stabilize` |
+| M1a Column-aware OCR | Done | branch `m1-ingestion` |
+| M1b Source registry, provenance tests | Done; printed-page anchors need a person | `data/sources/documents.json` |
+| M1c Book OCR + Ge'ez/Amharic pairing | Done; full-book run and review pending | `scripts/extract_book.py`, `scripts/pair_book.py` |
+| M1d Passages → chunks → candidate index | Code done; candidate build and evaluation pending | `scripts/build_book_units.py`, `scripts/build_candidate_index.py` |
+| Three text layers (corrections, search text) | Not started | moves to M3 |
+
+Lessons from M1 that change later milestones:
+- Tesseract `amh` misreads Ethiopic numerals («፳፰» → «፳፳»). Printed page numbers and paragraph numbers cannot come from OCR; page numbers come from human-entered anchors, and pairing uses row position instead of numbers.
+- Scans are tilted; layout rules must use a local margin, not one per page.
+- The chunker adds a space where it rejoins sentences. Quote checks (M4) and PDF highlighting (M5) must compare text with whitespace removed.
+- Amharic lines in the scan often break mid-word. Joining lines blindly merges real word pairs, so wrap repair needs its own measured experiment.
+- Large per-book outputs (OCR pages, passages, chunks, units) are git-ignored and rebuilt from the PDF; the registry, layout file, code, and review packets are tracked.
+
 ### M0 — Stabilize
 - Commit the uncommitted API, live-answer module, frontend, and route tests.
 - Keep new raw PDFs out of git; track them with a manifest instead (M1).
