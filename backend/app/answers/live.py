@@ -10,6 +10,7 @@ never logs question text: incognito questions must leave no trace.
 from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 from pathlib import Path
@@ -18,17 +19,44 @@ from typing import Literal
 from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
 from app.answers.passages import ParentCorpus, passages_from_search_results
 from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer
-from app.retrieval.runtime import create_bge_m3_service
+from app.retrieval.runtime import DEFAULT_BGE_M3_VECTOR_STORE_PATH, create_bge_m3_service
 from app.retrieval.service import RetrievalService
+from app.sources.registry import SourceRegistry
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = BACKEND_ROOT / "data" / "processed"
-CORPUS_PATHS = [
-    PROCESSED / "10commandments.chunks.json",
-    PROCESSED / "meron.chunks.json",
-    PROCESSED / "halewotegziabher.chunks.json",
-]
+REGISTRY_PATH = BACKEND_ROOT / "data" / "sources" / "documents.json"
 SEARCH_TOP_K = 20
+
+
+def corpus_paths(registry: SourceRegistry) -> list[Path]:
+    """Parent-chunk files for every registered document that has been built.
+
+    Small documents keep ``processed/<id>.chunks.json`` in git; large books
+    are rebuilt into ``processed/books/<id>/chunks.json``.
+    """
+
+    paths: list[Path] = []
+    for record in registry.documents:
+        for candidate in (
+            PROCESSED / f"{record.document_id}.chunks.json",
+            PROCESSED / "books" / record.document_id / "chunks.json",
+        ):
+            if candidate.is_file():
+                paths.append(candidate)
+                break
+    return paths
+
+
+def vector_store_path() -> Path:
+    """The live index unless TEWAHEDO_VECTOR_STORE names another one."""
+
+    configured = os.environ.get("TEWAHEDO_VECTOR_STORE", "").strip()
+    if not configured:
+        return DEFAULT_BGE_M3_VECTOR_STORE_PATH
+    path = Path(configured)
+    return path if path.is_absolute() else BACKEND_ROOT / path
+
 
 ResourceState = Literal["idle", "loading", "ready", "failed"]
 
@@ -109,9 +137,11 @@ def _retrieval_resources() -> tuple[ParentCorpus, RetrievalService]:
             _state = "loading"
             try:
                 if _corpus is None:
-                    _corpus = ParentCorpus.load_many(CORPUS_PATHS)
+                    _corpus = ParentCorpus.load_many(
+                        corpus_paths(SourceRegistry.load(REGISTRY_PATH))
+                    )
                 if _service is None:
-                    _service = create_bge_m3_service()
+                    _service = create_bge_m3_service(persist_path=vector_store_path())
             except Exception:
                 _state = "failed"
                 raise

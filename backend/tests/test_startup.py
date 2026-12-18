@@ -52,7 +52,7 @@ def test_warm_up_marks_ready_without_building_the_llm_provider(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(live.ParentCorpus, "load_many", lambda paths: object())
-    monkeypatch.setattr(live, "create_bge_m3_service", lambda: object())
+    monkeypatch.setattr(live, "create_bge_m3_service", lambda **kwargs: object())
 
     def no_provider() -> None:
         raise AssertionError("warm-up must not need a Gemini key")
@@ -68,7 +68,7 @@ def test_warm_up_failure_is_reported_not_raised(
 ) -> None:
     monkeypatch.setattr(live.ParentCorpus, "load_many", lambda paths: object())
 
-    def broken_service() -> None:
+    def broken_service(**kwargs) -> None:
         raise RuntimeError("model files missing")
 
     monkeypatch.setattr(live, "create_bge_m3_service", broken_service)
@@ -111,3 +111,47 @@ def test_answer_logs_outcome_but_never_the_question(
     assert answer.abstention_code == "missing_evidence"
     assert "missing_evidence" in caplog.text
     assert question not in caplog.text
+
+
+def test_corpus_paths_come_from_the_registry(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import json
+
+    from app.sources.registry import SourceRegistry
+
+    processed = tmp_path / "processed"
+    (processed / "books" / "big").mkdir(parents=True)
+    (processed / "small.chunks.json").write_text("{}", encoding="utf-8")
+    (processed / "books" / "big" / "chunks.json").write_text("{}", encoding="utf-8")
+    record = {
+        "title": "t",
+        "title_status": "working",
+        "sha256": "0" * 64,
+        "page_count": 1,
+        "authority_category": "book",
+        "source": {},
+    }
+    registry_path = tmp_path / "documents.json"
+    registry_path.write_text(
+        json.dumps(
+            {
+                "documents": [
+                    {**record, "document_id": "small", "source_filename": "small.pdf"},
+                    {**record, "document_id": "big", "source_filename": "big.pdf"},
+                    {**record, "document_id": "unbuilt", "source_filename": "unbuilt.pdf"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(live, "PROCESSED", processed)
+    paths = live.corpus_paths(SourceRegistry.load(registry_path))
+    assert paths == [processed / "small.chunks.json", processed / "books" / "big" / "chunks.json"]
+
+
+def test_index_path_defaults_to_live_and_can_be_overridden(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.retrieval.runtime import DEFAULT_BGE_M3_VECTOR_STORE_PATH
+
+    monkeypatch.delenv("TEWAHEDO_VECTOR_STORE", raising=False)
+    assert live.vector_store_path() == DEFAULT_BGE_M3_VECTOR_STORE_PATH
+    monkeypatch.setenv("TEWAHEDO_VECTOR_STORE", "data/vectorstore/bge-m3-candidate")
+    assert live.vector_store_path() == live.BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-candidate"
