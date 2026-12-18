@@ -1,9 +1,12 @@
 export type Citation = {
   document_id: string;
+  document_title: string | null;
   source_filename: string;
   parent_chunk_id: string;
   page_start: number;
   page_end: number;
+  printed_page_label: string | null;
+  pdf_url: string;
   role: string;
   excerpt: string;
 };
@@ -23,7 +26,7 @@ type ErrorBody = {
   };
 };
 
-const API_URL = "http://127.0.0.1:8000";
+export const API_URL = "http://127.0.0.1:8000";
 
 export async function askQuestion(question: string): Promise<AnswerPayload> {
   let response: Response;

@@ -46,10 +46,13 @@ def test_create_answer_returns_text_and_citations(monkeypatch) -> None:
     assert body["citations"] == [
         {
             "document_id": "meron",
+            "document_title": "ምስጢረ ሜሮን",
             "source_filename": "meron.pdf",
             "parent_chunk_id": "meron:chunk-0001",
             "page_start": 1,
             "page_end": 1,
+            "printed_page_label": None,
+            "pdf_url": "/documents/meron/file#page=1",
             "role": "supports_answer",
             "excerpt": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
         }
