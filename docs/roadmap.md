@@ -44,6 +44,15 @@ before/after numbers → keep, revise, or revert.
 | M1c Book OCR + Ge'ez/Amharic pairing | Done; full-book run and review pending | `scripts/extract_book.py`, `scripts/pair_book.py` |
 | M1d Passages → chunks → candidate index | Code done; candidate build and evaluation pending | `scripts/build_book_units.py`, `scripts/build_candidate_index.py` |
 | Three text layers (corrections, search text) | Not started | moves to M3 |
+| M2 Gold evaluation v4 | Schema, merge, quote checks done; human review of drafts pending | `data/evaluation/gold-v4.json`, `gold-v4-quote-issues.md` |
+| M5 (part) Clickable PDF citations | Endpoints and links done; PDF.js highlight and Amharic UI pending | `GET /documents`, `GET /documents/{id}/file` |
+| M6 (part) GPU embedding route | Export/import with spot check done | `docs/gpu-embedding.md` |
+
+Waiting on the project lead:
+1. Read `data/extracted/samples/haymanote-abew.layout-sample-review.md` and `.pairing-review.md` next to the PDF; confirm columns and pairs.
+2. Enter printed page anchors for ሃይማኖተ አበው in `data/sources/documents.json` (a few pages where the printed number is clearly readable, including where numbering restarts).
+3. Review `data/evaluation/gold-v4-quote-issues.md` and the draft questions in `gold-v4.json` (set-20 and `hab-draft-*`); mark each verified, corrected, or rejected.
+4. Optional: run the GPU notebook in `docs/gpu-embedding.md` to finish embedding the book in minutes.
 
 Lessons from M1 that change later milestones:
 - Tesseract `amh` misreads Ethiopic numerals («፳፰» → «፳፳»). Printed page numbers and paragraph numbers cannot come from OCR; page numbers come from human-entered anchors, and pairing uses row position instead of numbers.
