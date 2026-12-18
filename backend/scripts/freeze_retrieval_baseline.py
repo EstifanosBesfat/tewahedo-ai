@@ -10,10 +10,13 @@ date and the script refuses to overwrite them.
 
 Usage, from backend/:
     .\\.venv\\Scripts\\python.exe scripts\\freeze_retrieval_baseline.py
+    .\\.venv\\Scripts\\python.exe scripts\\freeze_retrieval_baseline.py \\
+        --store data\\vectorstore\\bge-m3-candidate --books haymanote-abew --label candidate
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -55,9 +58,18 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--store", type=Path, default=DEFAULT_BGE_M3_VECTOR_STORE_PATH)
+    parser.add_argument("--books", nargs="*", default=[])
+    parser.add_argument("--label", default="197-units")
+    args = parser.parse_args()
+    store_path = args.store if args.store.is_absolute() else BACKEND_ROOT / args.store
+    unit_files = UNIT_FILES + [
+        PROCESSED / "books" / book / "retrieval-units.json" for book in args.books
+    ]
     stamp = date.today().isoformat()
-    out_json = EVALUATION / f"retrieval-baseline-197-units-{stamp}.json"
-    out_md = EVALUATION / f"retrieval-baseline-197-units-{stamp}-report.md"
+    out_json = EVALUATION / f"retrieval-baseline-{args.label}-{stamp}.json"
+    out_md = EVALUATION / f"retrieval-baseline-{args.label}-{stamp}-report.md"
     for path in (out_json, out_md):
         if path.exists():
             print(f"Refusing to overwrite {path.name}.")
@@ -69,12 +81,12 @@ def main() -> int:
         return 1
 
     expected_ids: set[str] = set()
-    for path in UNIT_FILES:
+    for path in unit_files:
         units = json.loads(path.read_text(encoding="utf-8"))["units"]
         expected_ids.update(unit["chunk_id"] for unit in units)
 
     started = time.perf_counter()
-    service = create_bge_m3_service(model_path=model_path)
+    service = create_bge_m3_service(persist_path=store_path, model_path=model_path)
     load_seconds = time.perf_counter() - started
     stored_ids = service.vector_store.stored_ids()
     if stored_ids != expected_ids:
@@ -172,11 +184,12 @@ def main() -> int:
         "search_top_k_units": SEARCH_TOP_K,
         "parent_width": PARENT_WIDTH,
         "model_path": str(model_path),
-        "vector_store": str(DEFAULT_BGE_M3_VECTOR_STORE_PATH.relative_to(BACKEND_ROOT)),
+        "vector_store": str(store_path.relative_to(BACKEND_ROOT)),
+        "books": ["10commandments", "meron", "halewotegziabher", *args.books],
         "index_unit_count": len(stored_ids),
         "hashes": {
             "ground_truth": sha256(GROUND_TRUTH),
-            **{path.name: sha256(path) for path in UNIT_FILES},
+            **{str(path.relative_to(PROCESSED)): sha256(path) for path in unit_files},
         },
         "model_load_seconds": round(load_seconds, 1),
         "eligible": n,
@@ -194,13 +207,15 @@ def main() -> int:
     out_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        f"# Retrieval baseline on the 197-unit index ({stamp})",
+        f"# Retrieval baseline: {args.label} ({stamp})",
         "",
         "Read-only run of the production search path on `ground-truth-v3` "
         f"({n} eligible questions; excluded: {', '.join(result['excluded_question_ids'])}). "
         "Only the questions were embedded. The index, units, and earlier results were not modified.",
         "",
-        "| Metric | 182 units (frozen) | 197 units (this run) |",
+        f"Index: `{result['vector_store']}`, {len(stored_ids)} units, books: {', '.join(result['books'])}.",
+        "",
+        f"| Metric | 182 units (frozen) | {args.label} (this run) |",
         "| --- | --- | --- |",
         f"| Recall@1 | {frozen['score']['hits']['1']}/{n} | {scored['hits'][1]}/{n} |",
         f"| Recall@3 | {frozen['score']['hits']['3']}/{n} | {scored['hits'][3]}/{n} |",
@@ -227,7 +242,7 @@ def main() -> int:
             or ["None. Every eligible question keeps its first relevant parent rank."]
         ),
         "",
-        "## Units from meron or halewotegziabher in the eligible top 20",
+        "## Units from other books in the eligible top 20",
         "",
         *([f"- `{unit}`" for unit in foreign] or ["None."]),
         "",
