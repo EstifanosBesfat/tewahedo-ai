@@ -35,6 +35,21 @@ class OcrLine:
 
 
 @dataclass(frozen=True)
+class OcrWord:
+    """One recognized word with its box and Tesseract block/paragraph/line ids."""
+
+    text: str
+    confidence: float
+    left: int
+    top: int
+    right: int
+    bottom: int
+    block: int
+    paragraph: int
+    line: int
+
+
+@dataclass(frozen=True)
 class OcrResult:
     raw_text: str
     lines: tuple[OcrLine, ...]
@@ -45,6 +60,7 @@ class OcrResult:
     image_width: int
     image_height: int
     mean_confidence: float | None
+    words: tuple[OcrWord, ...] = ()
 
 
 def _configure_tesseract() -> None:
@@ -132,6 +148,30 @@ def _lines_from_data(data: dict[str, list]) -> tuple[OcrLine, ...]:
     return tuple(sorted(lines, key=lambda line: (line.top, line.left)))
 
 
+def _words_from_data(data: dict[str, list]) -> tuple[OcrWord, ...]:
+    words: list[OcrWord] = []
+    for index, text in enumerate(data["text"]):
+        cleaned = str(text).strip()
+        if not cleaned:
+            continue
+        left = int(data["left"][index])
+        top = int(data["top"][index])
+        words.append(
+            OcrWord(
+                text=cleaned,
+                confidence=float(data["conf"][index]),
+                left=left,
+                top=top,
+                right=left + int(data["width"][index]),
+                bottom=top + int(data["height"][index]),
+                block=int(data["block_num"][index]),
+                paragraph=int(data["par_num"][index]),
+                line=int(data["line_num"][index]),
+            )
+        )
+    return tuple(words)
+
+
 def _raw_text(lines: tuple[OcrLine, ...]) -> str:
     return "\n".join(line.text for line in lines).strip() + ("\n" if lines else "")
 
@@ -163,6 +203,7 @@ def ocr_page(page: pymupdf.Page) -> OcrResult:
             mean_confidence=(
                 statistics.fmean(confidences) if confidences else None
             ),
+            words=_words_from_data(data),
         )
     except pytesseract.TesseractError as exc:
         raise OcrError(f"Tesseract OCR failed: {exc}") from exc
