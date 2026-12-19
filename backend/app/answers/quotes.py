@@ -29,13 +29,17 @@ def find_letters(needle: str, haystack: str) -> tuple[int, int] | None:
 
 
 def find_span(needle: str, haystack: str) -> tuple[int, int] | None:
-    """Offsets of ``needle`` in ``haystack``, with closing punctuation kept."""
+    """Offsets of ``needle`` in ``haystack``, as whole words with closing punctuation."""
 
     letters, offsets = letters_with_offsets(haystack)
     span = find_letters(letters_with_offsets(needle)[0], letters)
     if span is None:
         return None
     start, end = offsets[span[0]], offsets[span[1] - 1] + 1
+    while start > 0 and haystack[start - 1].isalnum():
+        start -= 1
+    while end < len(haystack) and haystack[end].isalnum():
+        end += 1
     while end < len(haystack) and not haystack[end].isalnum() and not haystack[end].isspace():
         end += 1
     return start, end

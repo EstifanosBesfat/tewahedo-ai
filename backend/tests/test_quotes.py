@@ -26,3 +26,8 @@ def test_invented_or_tiny_quotes_are_refused() -> None:
     assert found("ጥምቀት ለድኅነት አስፈላጊ መሆኑን ያስተምራል") is None
     assert found("ሜሮን") is None
     assert found("") is None
+
+
+def test_the_marked_text_never_stops_inside_a_word() -> None:
+    assert found("ሜሮን ማለት ቅዱስ ቅብዕ ነው") == "ሜሮን ማለት ቅዱስ ቅብዕ ነዉ።"
+    assert found("ሮን ማለት ቅዱስ ቅብዕ") == "ሜሮን ማለት ቅዱስ ቅብዕ"
