@@ -20,7 +20,7 @@ import statistics
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from app.ingestion.numerals import ethiopic_number
 from app.ingestion.ocr import OcrWord
@@ -36,17 +36,21 @@ __all__ = [
     "layout_page",
 ]
 
-LayoutKind = Literal["single", "two_column", "parallel"]
+LayoutKind = Literal["single", "two_column", "parallel", "spread", "page"]
 
 GUTTER_MIN_CONFIDENCE = 30.0
 BODY_MIN_CONFIDENCE = 10.0
 HEADER_BAND = 0.13
+FOOTER_BAND = 0.14
+DEBRIS_LINE_LETTERS = 8
 PAGE_NUMBER_EDGE = 0.20
 CENTRAL_BAND = 0.30
 GUTTER_SEARCH = (0.30, 0.70)
 GUTTER_BIN = 10
 
 _NUMBER_LIKE_RE = re.compile(r"^[፩-፼0-9]+$")
+_ETHIOPIC_LETTER_RE = re.compile(r"[\u1200-\u135A]")
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
 _PUNCTUATION = "፡።፣፤፥፦፧፨.,:;|!?'\"«»()[]-"
 
 
@@ -65,6 +69,7 @@ class LayoutLine:
     top: int
     right: int
     bottom: int
+    words: tuple[OcrWord, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -151,9 +156,84 @@ def _lines(words: Sequence[OcrWord]) -> tuple[LayoutLine, ...]:
                 top=min(w.top for w in members),
                 right=max(w.right for w in members),
                 bottom=max(w.bottom for w in members),
+                words=tuple(members),
             )
         )
     return tuple(sorted(lines, key=lambda line: (line.top, line.left)))
+
+
+def _book_page_lines(
+    words: Sequence[OcrWord], image_height: int
+) -> tuple[tuple[LayoutLine, ...], list[str]]:
+    """Lines of one book page without page numbers, site stamps and debris."""
+
+    kept: list[OcrWord] = []
+    dropped: list[str] = []
+    for line in _lines(words):
+        in_margin = (
+            line.top < image_height * HEADER_BAND
+            or line.bottom > image_height * (1 - FOOTER_BAND)
+        )
+        letters = len(_ETHIOPIC_LETTER_RE.findall(line.text))
+        if in_margin and letters == 0:
+            dropped += [w.text for w in line.words]
+            continue
+        for w in line.words:
+            is_latin = _LATIN_LETTER_RE.search(w.text) and not _ETHIOPIC_LETTER_RE.search(w.text)
+            if is_latin and letters >= DEBRIS_LINE_LETTERS:
+                dropped.append(w.text)
+            else:
+                kept.append(w)
+    return _lines(kept), dropped
+
+
+def _layout_whole_pages(
+    words: Sequence[OcrWord],
+    image_width: int,
+    image_height: int,
+    profile: PageProfile,
+) -> PageLayout:
+    """One full page (``page``), or two book pages in one scan (``spread``).
+
+    Unlike ``two_column``, each half of a spread is a page of its own: text
+    near the fold is body text, and each half has its own page number.
+    """
+
+    readable = [w for w in words if w.confidence >= BODY_MIN_CONFIDENCE]
+    dropped = [w.text for w in words if w.confidence < BODY_MIN_CONFIDENCE]
+    flags: list[str] = []
+    gutter = None
+    halves = [readable]
+    if profile.kind == "spread":
+        low, high = image_height * HEADER_BAND, image_height * (1 - FOOTER_BAND)
+        body = [
+            w
+            for w in readable
+            if (w.top >= low and w.bottom <= high) or _ETHIOPIC_LETTER_RE.search(w.text)
+        ]
+        gutter = find_gutter(body, image_width)
+        if gutter is None:
+            flags.append("gutter_not_found")
+        else:
+            halves = [
+                [w for w in readable if (w.left + w.right) / 2 < gutter],
+                [w for w in readable if (w.left + w.right) / 2 >= gutter],
+            ]
+    columns = []
+    for index, half in enumerate(halves):
+        lines, removed = _book_page_lines(half, image_height)
+        dropped += removed
+        columns.append(LayoutColumn(index, profile.languages[0], lines))
+    return PageLayout(
+        kind=profile.kind,
+        gutter=gutter,
+        columns=tuple(columns),
+        header_text="",
+        printed_page_label=None,
+        printed_page_number=None,
+        dropped_words=tuple(dropped),
+        flags=tuple(flags),
+    )
 
 
 def layout_page(
@@ -162,6 +242,8 @@ def layout_page(
     image_height: int,
     profile: PageProfile,
 ) -> PageLayout:
+    if profile.kind in ("spread", "page"):
+        return _layout_whole_pages(words, image_width, image_height, profile)
     flags: list[str] = []
     dropped: list[str] = []
     header: list[OcrWord] = []
@@ -254,7 +336,7 @@ class BookLayout:
         for item in data["page_ranges"]:
             kind = item["kind"]
             languages = tuple(item["languages"])
-            if kind not in ("single", "two_column", "parallel"):
+            if kind not in get_args(LayoutKind):
                 raise ValueError(f"unknown layout kind {kind}")
             if kind == "parallel" and len(languages) != 2:
                 raise ValueError("a parallel range needs two languages")

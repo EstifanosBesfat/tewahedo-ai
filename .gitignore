@@ -30,3 +30,6 @@ backend/data/processed/books/
 
 # Unit exports and GPU vectors for books.
 backend/data/exports/
+
+# Highlight positions for books rebuilt from the PDF.
+backend/data/positions/books/

@@ -69,7 +69,9 @@ class PositionStore:
         return located
 
     def _read(self, document_id: str) -> dict[str, Any] | None:
-        path = self._directory / f"{document_id}.json"
-        if not path.is_file():
-            return None
-        return json.loads(path.read_text(encoding="utf-8"))
+        # Large books are rebuilt from the PDF and kept out of git in books/.
+        for folder in (self._directory, self._directory / "books"):
+            path = folder / f"{document_id}.json"
+            if path.is_file():
+                return json.loads(path.read_text(encoding="utf-8"))
+        return None

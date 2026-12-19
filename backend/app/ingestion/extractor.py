@@ -11,6 +11,7 @@ from typing import Callable
 import pymupdf
 
 from app.ingestion.ocr import OcrError, OcrResult, ocr_page
+from app.ingestion.page_reader import has_real_text
 from app.ingestion.processing import (
     assess_quality,
     clean_ocr_result,
@@ -156,6 +157,7 @@ def extract_pdf(
                 )
 
             pending: list[tuple[int, str, str | OcrResult]] = []
+            text_pages: set[int] = set()
             for index, page in enumerate(document, start=1):
                 try:
                     pymupdf_text = page.get_text("text")
@@ -168,8 +170,9 @@ def extract_pdf(
                         f"Page {index} of '{filename}' did not return text."
                     )
 
-                if is_text_usable(pymupdf_text):
+                if has_real_text(page, pymupdf_text):
                     pending.append((index, pymupdf_text, pymupdf_text))
+                    text_pages.add(index)
                 else:
                     try:
                         ocr_output = run_ocr(page)
@@ -223,7 +226,7 @@ def extract_pdf(
                     continue
 
                 quality = assess_quality(output, None, 0)
-                method = "pymupdf" if is_text_usable(pymupdf_text) else "ocr"
+                method = "pymupdf" if index in text_pages else "ocr"
                 pages.append(
                     PageText(
                         page_number=index,

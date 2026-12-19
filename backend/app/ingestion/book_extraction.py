@@ -18,6 +18,7 @@ import pymupdf
 
 from app.ingestion.layout import BookLayout, PageLayout, layout_page
 from app.ingestion.ocr import OcrResult, ocr_page
+from app.ingestion.page_reader import read_page
 
 logger = logging.getLogger("tewahedo.ingestion")
 
@@ -30,11 +31,13 @@ def page_record(
     layout: PageLayout,
     index: bool,
     seconds: float,
+    method: str = "ocr",
 ) -> dict[str, Any]:
     return {
         "pdf_page": pdf_page,
         "kind": layout.kind,
         "index": index,
+        "method": method,
         "image_size": [result.image_width, result.image_height],
         "ocr": {
             "language": result.language,
@@ -58,6 +61,7 @@ def page_record(
                         "text": line.text,
                         "confidence": line.confidence,
                         "box": [line.left, line.top, line.right, line.bottom],
+                        "words": [[w.text, w.left, w.top, w.right, w.bottom] for w in line.words],
                     }
                     for line in column.lines
                 ],
@@ -90,14 +94,14 @@ def extract_book_pages(
             profile = book.profile_for(pdf_page)
             started = time.perf_counter()
             try:
-                result = run_ocr(document[pdf_page - 1])
+                result, method = read_page(document[pdf_page - 1], ocr=run_ocr)
             except Exception as exc:  # one bad page must not stop the book
                 failed[pdf_page] = type(exc).__name__
                 logger.exception("OCR failed on page %d", pdf_page)
                 continue
             layout = layout_page(result.words, result.image_width, result.image_height, profile)
             record = page_record(
-                pdf_page, result, layout, profile.index, time.perf_counter() - started
+                pdf_page, result, layout, profile.index, time.perf_counter() - started, method
             )
             temporary = target.with_suffix(".json.tmp")
             temporary.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
