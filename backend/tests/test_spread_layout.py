@@ -181,3 +181,21 @@ def test_rule_line_noise_and_misread_page_numbers_are_dropped() -> None:
     layout = layout_page(words, WIDTH, HEIGHT, PageProfile(kind="page", languages=("amh",)))
     # A long doubtful line in the body stays: losing Church text is worse than a typo.
     assert layout.text == "የመለሰውንየወኅኒ\nጠባቂስንመለከት\nነው።"
+
+
+def test_marks_along_the_fold_neither_block_the_split_nor_stay_in_the_text() -> None:
+    words = []
+    for i in range(20):
+        top = 250 + 40 * i
+        words.append(word(f"ግራገጽ{i}", 100, top, 930, i))
+        words.append(word("|" if i % 2 else "1.", 985, top, 1020, i))
+        words.append(word(f"ቀኝገጽ{i}", 1070, top, 1900, i))
+    layout = layout_page(words, WIDTH, HEIGHT, SPREAD)
+    assert layout.flags == ()
+    assert layout.columns[0].text == "\n".join(f"ግራገጽ{i}" for i in range(20))
+    assert layout.columns[1].text == "\n".join(f"ቀኝገጽ{i}" for i in range(20))
+
+
+def test_a_verse_number_next_to_the_fold_is_kept() -> None:
+    words = [word("ሮሜ", 100, 300, 800, 1), word("፲፪፥፭።", 820, 300, 960, 1), word("ቀኝገጽ", 1070, 300, 1900, 1)]
+    assert layout_page(words, WIDTH, HEIGHT, SPREAD).columns[0].text == "ሮሜ ፲፪፥፭።"

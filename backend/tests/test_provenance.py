@@ -128,3 +128,47 @@ def test_index_holds_exactly_the_registered_units() -> None:
         }
     assert stored == expected
     assert documents <= {record.document_id for record in REGISTRY.documents}
+
+
+REBUILT_BOOKS = ["tselot-slides", "yeniseha-hiywet", "semaetinet-ayamlitachu"]
+
+
+def rebuilt(document_id: str) -> tuple[dict, dict, list[dict]]:
+    """Chunks, positions and page records, or skip where the book is not built."""
+
+    from app.ingestion.book_extraction import load_book_pages
+
+    chunks = DATA / "processed" / "books" / document_id / "chunks.json"
+    positions = DATA / "positions" / "books" / f"{document_id}.json"
+    if not chunks.is_file() or not positions.is_file():
+        pytest.skip(f"{document_id} is not built on this machine")
+    return load(chunks), load(positions), load_book_pages(DATA / "extracted" / "books" / document_id)
+
+
+@pytest.mark.parametrize("document_id", REBUILT_BOOKS)
+def test_rebuilt_book_passages_are_on_their_pages(document_id: str) -> None:
+    from app.preparation.book_document import page_texts
+
+    chunks, positions, records = rebuilt(document_id)
+    record = REGISTRY.get(document_id)
+    assert len(records) == record.page_count
+    assert positions["sha256"] == record.sha256
+    texts = page_texts(records)
+    for chunk in chunks["chunks"]:
+        pages = range(chunk["page_start"], chunk["page_end"] + 1)
+        haystack = squeeze(" ".join(texts.get(page, "") for page in pages))
+        for paragraph in chunk["text"].split("\n\n"):
+            assert squeeze(paragraph) in haystack, chunk["chunk_id"]
+
+
+@pytest.mark.parametrize("document_id", REBUILT_BOOKS)
+def test_rebuilt_book_quotes_can_be_highlighted(document_id: str) -> None:
+    from app.sources.positions import PositionStore
+
+    chunks, _positions, _records = rebuilt(document_id)
+    store = PositionStore(DATA / "positions")
+    sha256 = REGISTRY.get(document_id).sha256
+    for chunk in chunks["chunks"][::10]:
+        quote = max(chunk["text"].split("\n\n"), key=len)[:80]
+        pages = (chunk["page_start"], chunk["page_end"])
+        assert store.locate(document_id, sha256, pages, quote), chunk["chunk_id"]

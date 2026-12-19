@@ -46,6 +46,8 @@ DEBRIS_LINE_LETTERS = 8
 NOISE_CONFIDENCE = 45.0
 NOISE_LETTERS = 6
 PAGE_NUMBER_CONFIDENCE = 70.0
+FOLD_MARGIN = 0.03
+MAX_FOLD_CROSSINGS = 0.10
 PAGE_NUMBER_EDGE = 0.20
 CENTRAL_BAND = 0.30
 GUTTER_SEARCH = (0.30, 0.70)
@@ -53,6 +55,8 @@ GUTTER_BIN = 10
 
 _NUMBER_LIKE_RE = re.compile(r"^[፩-፼0-9]+$")
 _ETHIOPIC_LETTER_RE = re.compile(r"[\u1200-\u135A]")
+# A fold shadow reads as «|», «1.», «]»: only ASCII marks and digits.
+_FOLD_DEBRIS_RE = re.compile(r"[\x21-\x40\x5b-\x60\x7b-\x7e–—]+")
 _LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
 _PUNCTUATION = "፡።፣፤፥፦፧፨.,:;|!?'\"«»()[]-"
 
@@ -237,10 +241,20 @@ def _layout_whole_pages(
             for w in readable
             if (w.top >= low and w.bottom <= high) or _ETHIOPIC_LETTER_RE.search(w.text)
         ]
-        gutter = find_gutter(body, image_width)
-        if gutter is None:
+        gutter = estimate_fold(body, image_width)
+        crossing = sum(gutter is not None and w.left < gutter < w.right for w in body)
+        if gutter is None or crossing > max(2, len(body) * MAX_FOLD_CROSSINGS):
+            gutter = None
             flags.append("gutter_not_found")
         else:
+            near = image_width * FOLD_MARGIN
+            debris = [
+                w
+                for w in readable
+                if _FOLD_DEBRIS_RE.fullmatch(w.text) and w.right > gutter - near and w.left < gutter + near
+            ]
+            dropped += [w.text for w in debris]
+            readable = [w for w in readable if w not in debris]
             halves = [
                 [w for w in readable if (w.left + w.right) / 2 < gutter],
                 [w for w in readable if (w.left + w.right) / 2 >= gutter],
