@@ -124,7 +124,7 @@ function markQuotes(text: string, quotes: string[]): ReactNode {
     .filter((span) => span.start >= 0)
     .sort((a, b) => a.start - b.start);
   if (spans.length === 0) {
-    return text;
+    return tidy(text);
   }
   const from = wordStart(text, spans[0].start - CONTEXT);
   const to = wordEnd(text, Math.max(...spans.map((span) => span.end)) + CONTEXT);
@@ -135,16 +135,21 @@ function markQuotes(text: string, quotes: string[]): ReactNode {
     if (span.end <= start) {
       continue;
     }
-    parts.push(text.slice(position, start));
+    parts.push(tidy(text.slice(position, start)));
     parts.push(
       <mark key={start} className="rounded-sm bg-yellow-200 px-0.5 text-ink">
-        {text.slice(start, span.end)}
+        {tidy(text.slice(start, span.end))}
       </mark>,
     );
     position = span.end;
   }
-  parts.push(text.slice(position, to), to < text.length ? " …" : "");
+  parts.push(tidy(text.slice(position, to)), to < text.length ? " …" : "");
   return parts;
+}
+
+/** Blank lines between paragraphs take too much room in a card. */
+function tidy(text: string): string {
+  return text.replace(/\n+/g, "\n");
 }
 
 function wordStart(text: string, index: number): number {

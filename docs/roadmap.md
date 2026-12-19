@@ -10,7 +10,7 @@ before/after numbers → keep, revise, or revert.
 |---|---|
 | Conflicting sources | Show every position, each labeled with its source. The system never picks a winner. |
 | Partial evidence | Answer what the sources support, with citations, then state clearly what the sources do not say. |
-| Citations | "Used" list: one entry per claim, with a verified quote and a PDF link. "Related" list: retrieved but unused passages, ranked by a reranker. Relevance is shown as levels (high/medium), not percentages, until calibrated. |
+| Citations | "Used" list: one entry per claim, with a verified quote and a PDF link. "Related" list: retrieved but unused passages, ranked by a reranker. Relevance is shown as levels (high/medium), not percentages, until calibrated. Changed 2026-12-19: Gemini orders up to 3 used sources for now, and a source that does not directly help answer the question is left out. |
 | Source rights | Sources are public on Ethiopian websites and Telegram. Store the source URL and publisher for every document. Ask publishers before a public launch. |
 | Reviewer | The project lead verifies gold answers now. Priests later. Every review records `reviewed_by` and a date. |
 | Priest answers | Collected into a dedicated "answered questions" book with numbered editions. The priest's name is shown if they agree, otherwise "anonymous clergy". |
@@ -45,7 +45,7 @@ before/after numbers → keep, revise, or revert.
 | M1d Passages → chunks → candidate index | Built: 2,545 units (197 live + 2,348 new); evaluated; not live yet | `scripts/build_book_units.py`, `scripts/build_candidate_index.py` |
 | Three text layers (corrections, search text) | Not started | moves to M3 |
 | M2 Gold evaluation v4 | Schema, merge, quote checks done; human review of drafts pending | `data/evaluation/gold-v4.json`, `gold-v4-quote-issues.md` |
-| M5 (part) Clickable PDF citations | Endpoints and links done; PDF.js highlight and Amharic UI pending | `GET /documents`, `GET /documents/{id}/file` |
+| M4/M5 (part) Highlighted, ranked sources | Verified quotes, up to 3 sources, highlighted page pictures done; claim-level citations, full PDF viewer and the rest of the Amharic UI pending | `docs/superpowers/specs/2026-12-19-highlighted-sources-design.md`, `scripts/record_positions.py` |
 | M6 (part) GPU embedding route | Export/import with spot check done | `docs/gpu-embedding.md` |
 
 Candidate index (2026-12-18), `data/vectorstore/bge-m3-candidate`:
