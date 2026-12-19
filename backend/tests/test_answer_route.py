@@ -55,6 +55,11 @@ def test_create_answer_returns_text_and_citations(monkeypatch) -> None:
             "pdf_url": "/documents/meron/file#page=1",
             "role": "supports_answer",
             "excerpt": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
+            "relevance": None,
+            "quotes": [],
+            "page_views": [
+                {"page": 1, "image_url": "/documents/meron/pages/1/image", "boxes": []}
+            ],
         }
     ]
 

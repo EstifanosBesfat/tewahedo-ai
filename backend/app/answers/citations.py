@@ -5,13 +5,66 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Literal
 
+from app.answers.quotes import find_span
 from app.answers.schemas import (
     AutomaticChecks,
     Citation,
+    DraftSource,
     EvidenceAssessment,
     GeneratedAnswer,
     SourcePassage,
 )
+
+MAX_SOURCES = 3
+
+
+def resolve_sources(
+    sources: Sequence[DraftSource],
+    passages: Sequence[SourcePassage],
+    role: Literal["supports_answer", "unresolved_evidence"],
+) -> tuple[list[Citation], list[str]]:
+    """Keep the model's order, but only sources whose quotes are in the book.
+
+    A source marked low, without a quote found in its passage, or whose
+    quotes an earlier source already shows is left out. Ids that were not
+    retrieved are returned as rejected. Quotes are the stored wording.
+    """
+
+    by_id = {passage.parent_chunk_id: passage for passage in passages}
+    rejected = [s.parent_chunk_id for s in sources if s.parent_chunk_id not in by_id]
+    citations: list[Citation] = []
+    shown: list[tuple[str, str]] = []
+    # sorted() is stable, so the model's order holds inside each level.
+    for source in sorted(sources, key=lambda item: item.relevance != "high"):
+        passage = by_id.get(source.parent_chunk_id)
+        if passage is None or source.relevance == "low":
+            continue
+        if any(item.parent_chunk_id == source.parent_chunk_id for item in citations):
+            continue
+        spans = {find_span(quote, passage.text) for quote in source.quotes} - {None}
+        quotes = [passage.text[start:end] for start, end in sorted(spans)]
+        new = [
+            quote
+            for quote in quotes
+            if not any(doc == passage.document_id and quote in old for doc, old in shown)
+        ]
+        if not new:
+            continue
+        shown.extend((passage.document_id, quote) for quote in new)
+        citations.append(
+            Citation(
+                document_id=passage.document_id,
+                source_filename=passage.source_filename,
+                parent_chunk_id=passage.parent_chunk_id,
+                page_start=passage.page_start,
+                page_end=passage.page_end,
+                excerpt=passage.text,
+                role=role,
+                relevance=source.relevance,
+                quotes=new,
+            )
+        )
+    return citations[:MAX_SOURCES], rejected
 
 
 def resolve_citations(

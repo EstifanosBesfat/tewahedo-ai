@@ -7,9 +7,10 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import pymupdf
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
 from app.answers.gemini import GeminiAnswerError, GeminiConfigError
@@ -18,6 +19,7 @@ from app.answers.schemas import GeneratedAnswer
 from app.ingestion.extractor import IngestionError, ingest_pdf
 from app.ingestion.schemas import ExtractedDocument, IngestRequest
 from app.logging_config import configure_logging
+from app.sources.positions import Box, PositionStore
 from app.sources.registry import SourceRegistry
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +27,10 @@ RAW_DIR = BACKEND_ROOT / "data" / "raw"
 REGISTRY = SourceRegistry.load(BACKEND_ROOT / "data" / "sources" / "documents.json")
 _verified_files: dict[str, bool] = {}
 _verify_lock = threading.Lock()
+POSITIONS = PositionStore(BACKEND_ROOT / "data" / "positions")
+PAGE_IMAGE_DPI = 130
+# PyMuPDF must not render from two request threads at once.
+_render_lock = threading.Lock()
 
 MAX_QUESTION_LENGTH = 500
 LOCAL_FRONTEND_ORIGINS = [
@@ -77,6 +83,17 @@ class AnswerRequest(BaseModel):
         return cleaned
 
 
+class PageView(BaseModel):
+    """A page picture and where the quote sits on it, as page fractions.
+
+    ``boxes`` is empty when the quoted lines could not be located.
+    """
+
+    page: int
+    image_url: str
+    boxes: list[Box]
+
+
 class CitationResponse(BaseModel):
     document_id: str
     document_title: str | None
@@ -88,6 +105,9 @@ class CitationResponse(BaseModel):
     pdf_url: str
     role: str
     excerpt: str
+    relevance: str | None
+    quotes: list[str]
+    page_views: list[PageView]
 
 
 class DocumentSummary(BaseModel):
@@ -118,6 +138,24 @@ def _answer_response(answer: GeneratedAnswer) -> AnswerResponse:
     )
 
 
+def _page_views(citation, sha256: str) -> list[PageView]:
+    boxes: dict[int, list[Box]] = {}
+    for quote in citation.quotes:
+        located = POSITIONS.locate(
+            citation.document_id, sha256, (citation.page_start, citation.page_end), quote
+        )
+        for page, page_boxes in located.items():
+            boxes.setdefault(page, []).extend(page_boxes)
+    return [
+        PageView(
+            page=page,
+            image_url=f"/documents/{citation.document_id}/pages/{page}/image",
+            boxes=boxes.get(page, []),
+        )
+        for page in sorted(boxes) or [citation.page_start]
+    ]
+
+
 def _citation_response(citation) -> CitationResponse:
     """Add the registered title, printed page label, and a PDF link.
 
@@ -126,10 +164,17 @@ def _citation_response(citation) -> CitationResponse:
 
     title = None
     printed = None
+    sha256 = ""
     try:
         record = REGISTRY.get(citation.document_id)
         title = record.title
-        printed = REGISTRY.page_label(citation.document_id, citation.page_start).printed_label
+        sha256 = record.sha256
+    except (KeyError, ValueError):
+        pass
+    page_views = _page_views(citation, sha256)
+    page = page_views[0].page
+    try:
+        printed = REGISTRY.page_label(citation.document_id, page).printed_label
     except (KeyError, ValueError):
         pass
     return CitationResponse(
@@ -140,9 +185,12 @@ def _citation_response(citation) -> CitationResponse:
         page_start=citation.page_start,
         page_end=citation.page_end,
         printed_page_label=printed,
-        pdf_url=f"/documents/{citation.document_id}/file#page={citation.page_start}",
+        pdf_url=f"/documents/{citation.document_id}/file#page={page}",
         role=citation.role,
         excerpt=citation.excerpt,
+        relevance=citation.relevance,
+        quotes=citation.quotes,
+        page_views=page_views,
     )
 
 
@@ -182,9 +230,8 @@ def list_documents() -> list[DocumentSummary]:
     ]
 
 
-@app.get("/documents/{document_id}/file")
-def document_file(document_id: str) -> FileResponse:
-    """Serve a registered PDF inline, only while it matches its recorded hash."""
+def _verified_pdf(document_id: str) -> tuple[Path, str]:
+    """Path and filename of a registered PDF that still matches its hash."""
 
     try:
         record = REGISTRY.get(document_id)
@@ -202,12 +249,32 @@ def document_file(document_id: str) -> FileResponse:
             _verified_files[document_id] = digest.hexdigest() == record.sha256
     if not _verified_files[document_id]:
         raise HTTPException(status_code=409, detail="the PDF no longer matches the registry")
+    return path, record.source_filename
+
+
+@app.get("/documents/{document_id}/file")
+def document_file(document_id: str) -> FileResponse:
+    """Serve a registered PDF inline, only while it matches its recorded hash."""
+
+    path, filename = _verified_pdf(document_id)
     return FileResponse(
         path,
         media_type="application/pdf",
         content_disposition_type="inline",
-        filename=record.source_filename,
+        filename=filename,
     )
+
+
+@app.get("/documents/{document_id}/pages/{page}/image")
+def document_page_image(document_id: str, page: int) -> Response:
+    """Picture of one PDF page, without any highlight drawn on it."""
+
+    path, _filename = _verified_pdf(document_id)
+    with _render_lock, pymupdf.open(path) as document:
+        if not 1 <= page <= document.page_count:
+            raise HTTPException(status_code=404, detail="unknown page")
+        image = document[page - 1].get_pixmap(dpi=PAGE_IMAGE_DPI, alpha=False).tobytes("png")
+    return Response(image, media_type="image/png", headers={"Cache-Control": "max-age=3600"})
 
 
 @app.post("/ingest", response_model=ExtractedDocument)

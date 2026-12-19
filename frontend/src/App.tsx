@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { API_URL, askQuestion, type AnswerPayload } from "./api";
+import { askQuestion, type AnswerPayload } from "./api";
 import { books, pipeline, samples, score, scoredOn, type StageStatus } from "./progress";
+import { Sources } from "./Sources";
 
 const statusLabel: Record<StageStatus, string> = {
   done: "Done",
@@ -181,34 +182,7 @@ function AnswerCard({ answer }: { answer: AnswerPayload }) {
         <p className="text-sm font-semibold text-pine">Answer</p>
       )}
       <p className="text-lg leading-relaxed">{answer.answer_text}</p>
-      {answer.citations.length > 0 ? (
-        <ul className="flex flex-col gap-2">
-          {answer.citations.map((citation) => (
-            <li
-              key={`${citation.parent_chunk_id}-${citation.page_start}`}
-              className="rounded-xl border border-line bg-card px-3 py-2 text-sm"
-            >
-              <p className="font-semibold">
-                {citation.document_title ?? citation.document_id} · PDF ገጽ {citation.page_start}
-                {citation.page_end !== citation.page_start ? `–${citation.page_end}` : ""}
-                {citation.printed_page_label !== null
-                  ? ` (የመጽሐፉ ገጽ ${citation.printed_page_label})`
-                  : ""}
-              </p>
-              <p className="mt-1 text-ink/80">{citation.excerpt}</p>
-              <a
-                href={`${API_URL}${citation.pdf_url}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-block font-semibold text-pine underline hover:text-gold"
-              >
-                ምንጩን ክፈት (PDF ገጽ {citation.page_start})
-              </a>
-              <p className="mt-1 text-xs text-ink/60">{citation.parent_chunk_id}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <Sources citations={answer.citations} />
       {answer.model_name !== null ? (
         <p className="text-xs text-ink/60">{answer.model_name}</p>
       ) : null}

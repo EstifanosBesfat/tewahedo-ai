@@ -1,8 +1,8 @@
 """Gemini Flash provider that can cite only retrieved parent passages.
 
-The prompt, passage limit, and citation checks are the same ones the Groq
-provider uses. This module only changes the HTTP call to the Google AI Studio
-Gemini API.
+The answer rules and passage limit are the ones the Groq provider uses.
+Gemini also ranks the sources it used and quotes the sentences it relied on;
+the quotes are matched to stored text before they are shown.
 """
 
 from __future__ import annotations
@@ -36,12 +36,14 @@ from app.answers.providers import (
 from app.answers.schemas import (
     AnswerDraft,
     AnswerGenerationRequest,
+    DraftSource,
     GeneratedAnswer,
 )
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 DEFAULT_TIMEOUT_SECONDS = 60.0
-MAX_OUTPUT_TOKENS = 1024
+# Amharic quotes take several tokens per word.
+MAX_OUTPUT_TOKENS = 4096
 MAX_ATTEMPTS = 3
 MAX_RETRY_WAIT_SECONDS = 15.0
 _MODEL_ID = re.compile(r"[A-Za-z0-9._-]{1,128}")
@@ -56,18 +58,35 @@ _ANSWER_SCHEMA = {
             "type": "string",
             "enum": ["none", "missing_evidence", "contradictory_evidence"],
         },
-        "cited_parent_chunk_ids": {
+        "sources": {
             "type": "array",
-            "items": {"type": "string"},
+            "items": {
+                "type": "object",
+                "properties": {
+                    "parent_chunk_id": {"type": "string"},
+                    "relevance": {"type": "string", "enum": ["high", "medium", "low"]},
+                    "quotes": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["parent_chunk_id", "relevance", "quotes"],
+            },
         },
     },
     "required": [
         "answer_text",
         "abstained",
         "abstention_code",
-        "cited_parent_chunk_ids",
+        "sources",
     ],
 }
+_SHARED_RULES = SYSTEM_PROMPT.split("Cite a supplied parent_chunk_id", 1)[0]
+GEMINI_SYSTEM_PROMPT = _SHARED_RULES + """List in sources only the passages whose own words directly answer the question, the most useful first. Never invent a source id, page number, document name, or reference.
+relevance is high when the passage states the answer itself, medium when it adds a fact that the question asks for, and low when it only shares the topic or a word with the question. One good source is enough. Do not add a passage to make the list longer.
+quotes holds one or two short passages copied from that source letter for letter, including any spelling mistakes: the sentences that answer the question. Do not correct, shorten, join, or translate them.
+Return JSON with keys answer_text, abstained, abstention_code, sources.
+abstention_code is none, missing_evidence, or contradictory_evidence.
+When abstained is false, abstention_code is none.
+When abstained is true, answer_text must be nonempty. sources is empty for missing_evidence, and holds the disagreeing passages for contradictory_evidence.
+"""
 
 
 class GeminiConfigError(ValueError):
@@ -275,7 +294,7 @@ def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
     """Build one generateContent body. Page numbers stay out of the prompt."""
 
     return {
-        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": GEMINI_SYSTEM_PROMPT}]},
         "contents": [
             {"role": "user", "parts": [{"text": user_prompt(request)}]},
         ],
@@ -343,13 +362,20 @@ def _draft_from_payload(payload: dict[str, object]) -> AnswerDraft:
 
 
 def _parse_answer_json(content: str) -> AnswerDraft:
+    mismatch = "Gemini returned a response that did not match the answer schema."
     try:
-        return parse_model_json(content)
+        payload = json.loads(content)
+        sources = [DraftSource.model_validate(item) for item in payload["sources"]]
+        payload["cited_parent_chunk_ids"] = [item.parent_chunk_id for item in sources]
+        draft = parse_model_json(json.dumps(payload))
     except GroqAnswerError as exc:
-        raise GeminiAnswerError(
-            exc.code,
-            "Gemini returned a response that did not match the answer schema.",
-        ) from exc
+        raise GeminiAnswerError(exc.code, mismatch) from exc
+    except (KeyError, TypeError, ValueError) as exc:
+        raise GeminiAnswerError("invalid_response", mismatch) from exc
+    if draft.abstention_code == "missing_evidence":
+        # Passages that do not answer the question are not sources for it.
+        sources = []
+    return draft.model_copy(update={"sources": sources})
 
 
 def _visible_text(payload: dict[str, object]) -> tuple[str, str | None]:

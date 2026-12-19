@@ -77,12 +77,25 @@ def _request(
     )
 
 
+def _source(
+    parent_chunk_id: str = "10commandments:chunk-0032",
+    relevance: str = "high",
+    quotes: list[str] | None = None,
+) -> dict[str, object]:
+    default = ["ሰንበትን የማክበር ትእዛዝ ከሕግ አስቀድሞ ተሰጠ"]
+    return {
+        "parent_chunk_id": parent_chunk_id,
+        "relevance": relevance,
+        "quotes": default if quotes is None else quotes,
+    }
+
+
 def _model_json(**overrides: object) -> str:
     payload: dict[str, object] = {
         "answer_text": "ከተመለሰው ምንጭ የሰንበት ትእዛዝ ከሕግ አስቀድሞ ተሰጥቷል።",
         "abstained": False,
         "abstention_code": "none",
-        "cited_parent_chunk_ids": ["10commandments:chunk-0032"],
+        "sources": [_source()],
     }
     payload.update(overrides)
     return json.dumps(payload, ensure_ascii=False)
@@ -202,7 +215,7 @@ def test_mocked_completion_copies_citation_metadata_and_hides_pages() -> None:
 
 def test_unknown_chunk_id_abstains_without_keeping_the_invented_citation() -> None:
     client = FakeGemini(
-        _gemini_payload(_model_json(cited_parent_chunk_ids=["10commandments:chunk-9999"]))
+        _gemini_payload(_model_json(sources=[_source("10commandments:chunk-9999")]))
     )
     provider = GeminiAnswerProvider(
         api_key=FAKE_KEY,
@@ -338,3 +351,87 @@ def test_model_id_with_a_slash_is_rejected_before_a_request() -> None:
         GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini/flash")
 
     assert caught.value.code == "invalid_model"
+
+
+def _three_passages() -> list[SourcePassage]:
+    texts = {
+        "a": "ሜሮን ማለት ቅዱስ ቅብዕ ነዉ። ሌላ ዐረፍተ ነገር።",
+        "b": "ተጠማቂዉ ከጥምቀት በሁዋላ ሜሮን ይቀባል።",
+        "c": "ጾም ከምግብ መከልከል ማለት ነዉ።",
+    }
+    return [
+        _passage().model_copy(
+            update={"rank": rank, "parent_chunk_id": key, "document_id": "meron", "text": text}
+        )
+        for rank, (key, text) in enumerate(texts.items(), start=1)
+    ]
+
+
+def _answer_with(*sources: dict[str, object], **overrides: object):
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=FakeGemini(_gemini_payload(_model_json(sources=list(sources), **overrides))),
+    )
+    return provider.generate(_request(_three_passages()))
+
+
+def test_sources_keep_the_models_order_and_the_books_wording() -> None:
+    answer = _answer_with(
+        _source("b", "high", ["ተጠማቂው ከጥምቀት በኋላ ሜሮን ይቀባል"]),
+        _source("a", "medium", ["ሜሮን ማለት ቅዱስ ቅብዕ ነዉ።"]),
+    )
+    assert [(c.parent_chunk_id, c.relevance) for c in answer.citations] == [
+        ("b", "high"),
+        ("a", "medium"),
+    ]
+    assert answer.citations[0].quotes == ["ተጠማቂዉ ከጥምቀት በሁዋላ ሜሮን ይቀባል።"]
+
+
+def test_unrelated_and_unproven_sources_are_left_out() -> None:
+    answer = _answer_with(
+        _source("a", "high", ["ሜሮን ማለት ቅዱስ ቅብዕ ነዉ።"]),
+        _source("c", "low", ["ጾም ከምግብ መከልከል ማለት ነዉ።"]),
+        _source("b", "medium", ["ይህ ቃል በመጽሐፉ ውስጥ ፈጽሞ አይገኝም"]),
+    )
+    assert answer.abstained is False
+    assert [c.parent_chunk_id for c in answer.citations] == ["a"]
+
+
+def test_an_answer_without_any_proven_source_abstains() -> None:
+    answer = _answer_with(_source("a", "high", ["ይህ ቃል በመጽሐፉ ውስጥ ፈጽሞ አይገኝም"]))
+    assert answer.abstained is True
+    assert answer.abstention_code == "rejected_citations"
+    assert answer.citations == []
+
+
+def test_the_same_quote_from_an_overlapping_chunk_is_shown_once() -> None:
+    passages = _three_passages()[:2]
+    passages[1] = passages[1].model_copy(update={"text": passages[0].text})
+    quote = ["ሜሮን ማለት ቅዱስ ቅብዕ ነዉ።"]
+    content = _model_json(sources=[_source("a", "high", quote), _source("b", "high", quote)])
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=FakeGemini(_gemini_payload(content)),
+    )
+    assert [c.parent_chunk_id for c in provider.generate(_request(passages)).citations] == ["a"]
+
+
+def test_missing_evidence_shows_no_sources_but_a_conflict_does() -> None:
+    source = _source("a", "medium", ["ሜሮን ማለት ቅዱስ ቅብዕ ነዉ።"])
+    missing = _answer_with(source, abstained=True, abstention_code="missing_evidence")
+    conflict = _answer_with(source, abstained=True, abstention_code="contradictory_evidence")
+    assert missing.abstention_code == "missing_evidence"
+    assert missing.citations == []
+    assert [c.role for c in conflict.citations] == ["unresolved_evidence"]
+
+
+def test_a_response_without_sources_is_invalid() -> None:
+    with pytest.raises(GeminiAnswerError) as caught:
+        GeminiAnswerProvider(
+            api_key=FAKE_KEY,
+            model_name="gemini-3.8-flash",
+            client=FakeGemini(_gemini_payload(_model_json(sources=None))),
+        ).generate(_request())
+    assert caught.value.code == "invalid_response"

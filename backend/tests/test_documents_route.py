@@ -6,11 +6,13 @@ import hashlib
 import json
 from pathlib import Path
 
+import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main
 from app.answers.schemas import Citation, GeneratedAnswer
+from app.sources.positions import PositionStore
 from app.sources.registry import SourceRegistry
 
 PDF_BYTES = b"%PDF-1.4\n% test\n"
@@ -123,3 +125,69 @@ def test_answer_citations_link_to_the_cited_pdf_page(registry: Path, monkeypatch
     assert citation["pdf_url"] == "/documents/meron/file#page=1"
     assert citation["printed_page_label"] == "፩"
     assert citation["page_start"] == 1
+
+
+def test_citations_carry_the_quoted_lines_and_open_their_page(
+    registry: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    body = {
+        "document_id": "meron",
+        "sha256": hashlib.sha256(PDF_BYTES).hexdigest(),
+        "pages": [
+            {"pdf_page": 1, "image_size": [100, 100], "lines": [[["ርዕስ", 1, 1, 9, 9]]]},
+            {"pdf_page": 2, "image_size": [100, 100], "lines": [[["ቅዱስቅብዕነዉ", 10, 20, 50, 30]]]},
+        ],
+    }
+    (tmp_path / "meron.json").write_text(json.dumps(body), encoding="utf-8")
+    monkeypatch.setattr(main, "POSITIONS", PositionStore(tmp_path))
+    quote = "ቅዱስ ቅብዕ ነዉ።"
+    answer = GeneratedAnswer(
+        question_id="ad-hoc",
+        language="am",
+        answer_text="ሜሮን ቅዱስ ቅብዕ ነው።",
+        abstained=False,
+        abstention_code="none",
+        citations=[
+            Citation(
+                document_id="meron",
+                source_filename="meron.pdf",
+                parent_chunk_id="meron:chunk-0001",
+                page_start=1,
+                page_end=2,
+                excerpt=quote,
+                role="supports_answer",
+                relevance="high",
+                quotes=[quote],
+            )
+        ],
+        supporting_parent_chunk_ids=["meron:chunk-0001"],
+        rejected_citation_ids=[],
+        provider_name="gemini",
+    )
+    monkeypatch.setattr(main, "answer_live_question", lambda question: answer)
+    citation = TestClient(main.app).post("/answers", json={"question": "ሜሮን?"}).json()["citations"][0]
+    assert citation["relevance"] == "high"
+    assert citation["quotes"] == [quote]
+    assert citation["pdf_url"] == "/documents/meron/file#page=2"
+    assert citation["page_views"] == [
+        {
+            "page": 2,
+            "image_url": "/documents/meron/pages/2/image",
+            "boxes": [[0.1, 0.2, 0.5, 0.3]],
+        }
+    ]
+
+
+def test_page_image_is_a_png_of_an_existing_page(registry: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    with pymupdf.open() as document:
+        document.new_page()
+        document.save(registry / "meron.pdf")
+    monkeypatch.setattr(main, "_verified_files", {"meron": True})
+    client = TestClient(main.app)
+    response = client.get("/documents/meron/pages/1/image")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert response.content.startswith(b"\x89PNG")
+    assert client.get("/documents/meron/pages/0/image").status_code == 404
+    assert client.get("/documents/meron/pages/2/image").status_code == 404
+    assert client.get("/documents/changed/pages/1/image").status_code == 409

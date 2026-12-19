@@ -48,6 +48,20 @@ class Citation(BaseModel):
     page_end: int = Field(ge=1)
     excerpt: str = Field(min_length=1)
     role: Literal["supports_answer", "unresolved_evidence"]
+    relevance: Literal["high", "medium"] | None = None
+    quotes: list[str] = Field(default_factory=list)
+
+
+class DraftSource(BaseModel):
+    """One source the model says it used, most useful first.
+
+    The quotes are the model's copies. They are matched to stored text
+    before anything is shown.
+    """
+
+    parent_chunk_id: str = Field(min_length=1)
+    relevance: Literal["high", "medium", "low"]
+    quotes: list[str]
 
 
 class AnswerGenerationRequest(BaseModel):
@@ -80,6 +94,7 @@ class AnswerDraft(BaseModel):
     cited_parent_chunk_ids: list[str]
     citation_role: Literal["supports_answer", "unresolved_evidence"]
     excerpts_by_parent_chunk_id: dict[str, str] | None = None
+    sources: list[DraftSource] | None = None
 
 
 class GeneratedAnswer(BaseModel):

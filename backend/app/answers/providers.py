@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import Literal, Protocol
 
-from app.answers.citations import resolve_citations
+from app.answers.citations import resolve_citations, resolve_sources
 from app.answers.schemas import (
     AnswerDraft,
     AnswerGenerationRequest,
@@ -175,12 +175,19 @@ class ConfiguredAnswerProvider:
 
     def generate(self, request: AnswerGenerationRequest) -> GeneratedAnswer:
         draft = self._complete(request)
-        citations, rejected = resolve_citations(
-            draft.cited_parent_chunk_ids,
-            request.passages,
-            draft.citation_role,
-            draft.excerpts_by_parent_chunk_id,
-        )
+        if draft.sources is not None:
+            citations, rejected = resolve_sources(
+                draft.sources,
+                request.passages,
+                draft.citation_role,
+            )
+        else:
+            citations, rejected = resolve_citations(
+                draft.cited_parent_chunk_ids,
+                request.passages,
+                draft.citation_role,
+                draft.excerpts_by_parent_chunk_id,
+            )
         if rejected or (not draft.abstained and not citations):
             return GeneratedAnswer(
                 question_id=request.question_id,

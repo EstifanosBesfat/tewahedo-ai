@@ -1,3 +1,10 @@
+/** Boxes are [left, top, right, bottom] as fractions of the page. */
+export type PageView = {
+  page: number;
+  image_url: string;
+  boxes: [number, number, number, number][];
+};
+
 export type Citation = {
   document_id: string;
   document_title: string | null;
@@ -9,6 +16,9 @@ export type Citation = {
   pdf_url: string;
   role: string;
   excerpt: string;
+  relevance: string | null;
+  quotes: string[];
+  page_views: PageView[];
 };
 
 export type AnswerPayload = {
