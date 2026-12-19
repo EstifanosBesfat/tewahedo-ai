@@ -77,3 +77,13 @@ def test_amharic_text_over_a_background_picture_is_read_without_ocr() -> None:
     # Boxes are in the same pixel space OCR uses, so highlights line up.
     assert result.image_width == pytest.approx(400 * 300 / 72, abs=1)
     assert first.left == pytest.approx(40 * 300 / 72, abs=6)
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [("Øጌታችን", "ጌታችን"), ("vበቤተክርስቲያን", "በቤተክርስቲያን"), ("v", ""), ("Ø", ""), ("•", ""), ("ጸሎት", "ጸሎት"), ("Daily", "Daily"), ("3", "3")],
+)
+def test_bullets_from_symbol_fonts_are_not_letters(raw: str, expected: str) -> None:
+    from app.ingestion.page_reader import without_bullet
+
+    assert without_bullet(raw) == expected

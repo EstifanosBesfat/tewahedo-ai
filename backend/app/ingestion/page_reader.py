@@ -8,14 +8,20 @@ before its text layer is trusted.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
+from dataclasses import replace
 
 import pymupdf
 
+from app.ingestion.layout import estimate_fold
 from app.ingestion.ocr import OCR_DPI, OCR_LANGUAGE, OcrResult, OcrWord, ocr_page
 
 SCAN_IMAGE_SHARE = 0.5
 MIN_ETHIOPIC_LETTERS = 20
+# Word and PowerPoint bullets come out as a letter of a symbol font: «v», «Ø», «q».
+_BULLET = r"[A-Za-zØ•§·▪\uf000-\uf0ff]"
+_BULLET_RE = re.compile(rf"^{_BULLET}(?=[\u1200-\u137c]|$)")
 
 
 def _ethiopic_letters(text: str) -> int:
@@ -40,11 +46,15 @@ def has_real_text(page: pymupdf.Page, text: str) -> bool:
     return not _has_page_sized_image(page)
 
 
+def without_bullet(text: str) -> str:
+    return _BULLET_RE.sub("", text)
+
+
 def _words_from_text_layer(page: pymupdf.Page) -> OcrResult:
     scale = OCR_DPI / 72
     words = tuple(
         OcrWord(
-            text=text,
+            text=without_bullet(text),
             confidence=100.0,
             left=round(left * scale),
             top=round(top * scale),
@@ -55,6 +65,7 @@ def _words_from_text_layer(page: pymupdf.Page) -> OcrResult:
             line=line,
         )
         for left, top, right, bottom, text, block, line, _number in page.get_text("words")
+        if without_bullet(text)
     )
     return OcrResult(
         raw_text=page.get_text("text"),
@@ -67,6 +78,35 @@ def _words_from_text_layer(page: pymupdf.Page) -> OcrResult:
         image_height=round(page.rect.height * scale),
         mean_confidence=None,
         words=words,
+    )
+
+
+def ocr_spread(
+    page: pymupdf.Page, ocr: Callable[..., OcrResult] = ocr_page
+) -> OcrResult:
+    """OCR two book pages in one scan separately.
+
+    Reading the whole scan at once lets OCR join a line of the left page to
+    the line beside it. The first pass only finds the fold.
+    """
+
+    whole = ocr(page)
+    fold = estimate_fold(whole.words, whole.image_width)
+    if fold is None:
+        return whole
+    share = fold / whole.image_width
+    left, right = ocr(page, x_range=(0.0, share)), ocr(page, x_range=(share, 1.0))
+    first_block = max((word.block for word in left.words), default=0) + 1
+    words = left.words + tuple(
+        replace(word, block=word.block + first_block) for word in right.words
+    )
+    confidences = [word.confidence for word in words if word.confidence >= 0]
+    return replace(
+        whole,
+        raw_text=left.raw_text + right.raw_text,
+        lines=left.lines + right.lines,
+        words=words,
+        mean_confidence=sum(confidences) / len(confidences) if confidences else None,
     )
 
 

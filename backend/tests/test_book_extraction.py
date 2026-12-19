@@ -115,3 +115,16 @@ def test_a_failing_page_is_recorded_and_the_rest_continue(tmp_path: Path, book) 
     assert summary["failed_pages"] == {2: "RuntimeError"}
     assert not (out / "pages" / "0002.json").exists()
     assert (out / "pages" / "0003.json").exists()
+
+
+def test_workers_give_the_same_pages_as_one_at_a_time(tmp_path: Path, book) -> None:
+    pdf, layout = book
+    ocr = lambda page: fake_result(page.number + 1)  # noqa: E731
+    extract_book_pages(pdf, layout, tmp_path / "one", ocr=ocr)
+    summary = extract_book_pages(pdf, layout, tmp_path / "three", ocr=ocr, workers=3)
+    assert summary["pages_written"] == 3
+
+    def without_time(pages: list[dict]) -> list[dict]:
+        return [{**page, "ocr": {**page["ocr"], "seconds": 0}} for page in pages]
+
+    assert without_time(load_book_pages(tmp_path / "one")) == without_time(load_book_pages(tmp_path / "three"))

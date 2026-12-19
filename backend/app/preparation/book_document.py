@@ -12,7 +12,10 @@ from typing import Any
 
 from app.ingestion.processing import assess_quality
 from app.preparation.chunker import prepare_document
-from app.preparation.schemas import PreparedDocument
+from app.preparation.schemas import PreparedChunk, PreparedDocument
+
+MIN_PASSAGE_CHARS = 400
+MAX_PASSAGE_CHARS = 1200
 
 
 def _page_lines(record: dict[str, Any]) -> list[dict[str, Any]]:
@@ -25,6 +28,42 @@ def page_texts(records: Sequence[dict[str, Any]]) -> dict[int, str]:
         for record in records
         if record["index"]
     }
+
+
+def merge_short_chunks(
+    chunks: Sequence[PreparedChunk],
+    minimum: int = MIN_PASSAGE_CHARS,
+    maximum: int = MAX_PASSAGE_CHARS,
+) -> list[PreparedChunk]:
+    """Join neighbours when one is too short to stand alone as evidence.
+
+    The chunker starts a new chunk at every numbered heading, which scatters a
+    list («1. … 2. …») over many tiny passages while only a few passages reach
+    the answer model.
+    """
+
+    merged: list[PreparedChunk] = []
+    for chunk in chunks:
+        previous = merged[-1] if merged else None
+        if (
+            previous is not None
+            and min(len(previous.text), len(chunk.text)) < minimum
+            and len(previous.text) + 2 + len(chunk.text) <= maximum
+        ):
+            same_method = previous.extraction_method == chunk.extraction_method
+            merged[-1] = previous.model_copy(
+                update={
+                    "page_end": max(previous.page_end, chunk.page_end),
+                    "text": f"{previous.text}\n\n{chunk.text}",
+                    "extraction_method": previous.extraction_method if same_method else "mixed",
+                    "source_quality_score": min(
+                        previous.source_quality_score, chunk.source_quality_score
+                    ),
+                }
+            )
+        else:
+            merged.append(chunk)
+    return merged
 
 
 def book_to_document(
@@ -56,9 +95,9 @@ def book_to_document(
         chunk.model_copy(
             update={"document_id": document_id, "chunk_id": f"{document_id}:chunk-{index:04d}"}
         )
-        for index, chunk in enumerate(prepared.chunks, start=1)
+        for index, chunk in enumerate(merge_short_chunks(prepared.chunks), start=1)
     ]
-    return prepared.model_copy(update={"document_id": document_id, "chunks": chunks})
+    return prepared.model_copy(update={"document_id": document_id, "chunk_count": len(chunks), "chunks": chunks})
 
 
 def book_to_positions(

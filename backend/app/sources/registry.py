@@ -58,7 +58,7 @@ class DocumentRecord(BaseModel):
     source_filename: str = Field(min_length=1)
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     page_count: int = Field(ge=1)
-    authority_category: Literal["website_printout", "book", "clergy_answers"]
+    authority_category: Literal["website_printout", "book", "teaching_material", "clergy_answers"]
     source: SourceInfo
     layout_file: str | None = None
     page_anchors: list[PageAnchor] = Field(default_factory=list)

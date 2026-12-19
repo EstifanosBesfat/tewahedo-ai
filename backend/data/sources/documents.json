@@ -1,6 +1,6 @@
 {
   "registry_version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "notes": "Titles marked 'working' are descriptive labels chosen from the content, not titles printed on the source. Printed page anchors are entered by a person after looking at the page; none are recorded yet.",
   "documents": [
     {
@@ -11,7 +11,12 @@
       "sha256": "1098c6ecddf48f0dd46ab2dd4f1a2a1abf1844ecb810b9b03950c7cc4032af50",
       "page_count": 47,
       "authority_category": "website_printout",
-      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "source": {
+        "channel": "website",
+        "site": "ethiopianorthodox.org",
+        "author": null,
+        "publisher": null
+      },
       "page_anchors": [],
       "notes": "Every page carries the site header 'የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ሃይማኖትና ሥርዓት'. No printed page numbers seen."
     },
@@ -23,7 +28,12 @@
       "sha256": "9487ac0998b0665d1fd6ce4ad8f3ced950f69e6caafb55a6699375fc4b168fef",
       "page_count": 2,
       "authority_category": "website_printout",
-      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "source": {
+        "channel": "website",
+        "site": "ethiopianorthodox.org",
+        "author": null,
+        "publisher": null
+      },
       "page_anchors": [],
       "notes": "Title is the first line of page 1."
     },
@@ -35,7 +45,12 @@
       "sha256": "6842280aeadff5cff4fddc6a6ee8af764c898f45e30c463947fb80a85a4cedc5",
       "page_count": 3,
       "authority_category": "website_printout",
-      "source": {"channel": "website", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "source": {
+        "channel": "website",
+        "site": "ethiopianorthodox.org",
+        "author": null,
+        "publisher": null
+      },
       "page_anchors": [],
       "notes": "Working title from the file name. Page 3 holds only the site address."
     },
@@ -47,10 +62,69 @@
       "sha256": "c184b9e9a3c8f5ea926f89dc35022e6b96ec2fcf42b562f04925bf2eb5f83b82",
       "page_count": 598,
       "authority_category": "book",
-      "source": {"channel": "Telegram", "site": "ethiopianorthodox.org", "author": null, "publisher": null},
+      "source": {
+        "channel": "Telegram",
+        "site": "ethiopianorthodox.org",
+        "author": null,
+        "publisher": null
+      },
       "layout_file": "data/layouts/haymanote-abew.json",
       "page_anchors": [],
       "notes": "Scanned. Ge'ez (left) and Amharic (right) parallel text from PDF page 14. The title page names ethiopianorthodox.org. OCR cannot read the printed page numbers reliably, and numbering may restart in the second half; anchors must be entered by hand. The PDF is kept out of git."
+    },
+    {
+      "document_id": "yeniseha-hiywet",
+      "title": "የንስሐ ሕይወት",
+      "title_status": "verified",
+      "source_filename": "የንስሐ ሕይወት .pdf",
+      "sha256": "2a5d6b83e9df043b525e5cf9235a505afa79369675e2a247b2f0f4ebf45d83f9",
+      "page_count": 97,
+      "authority_category": "book",
+      "source": {
+        "channel": "website",
+        "site": "ethiopianorthodox.org",
+        "author": "ብፁዕ ወቅዱስ አቡነ ሽኖዳ ፫ኛ (ትርጉም፦ ዲያቆን እሸቱ ታደሰ ወንድም አገኘሁ)",
+        "publisher": null
+      },
+      "layout_file": "data/layouts/yeniseha-hiywet.json",
+      "page_anchors": [],
+      "notes": "Scanned, two book pages per PDF page. Title page: Addis Ababa, 1989 E.C. Marked 'All Rights Reserved'; ask permission before public launch. Pages 1-3 (cover, dedication, contents) are not indexed."
+    },
+    {
+      "document_id": "semaetinet-ayamlitachu",
+      "title": "ሰማዕትነት አያምልጣችሁ እና ሌሎች",
+      "title_status": "verified",
+      "source_filename": "ሰማዕትነት አያምልጣችሁ እና ሌሎች.pdf",
+      "sha256": "1466537041991d5786a5901be1f973038865a640d351f443063471a8b0d3317c",
+      "page_count": 102,
+      "authority_category": "book",
+      "source": {
+        "channel": null,
+        "site": null,
+        "author": "ቅዱስ ዮሐንስ አፈወርቅ (ትርጉም፦ ገብረእግዚአብሔር ኪደ)",
+        "publisher": null
+      },
+      "layout_file": "data/layouts/semaetinet-ayamlitachu.json",
+      "page_anchors": [],
+      "notes": "Scanned, two book pages per PDF page (printed page = 2 x PDF page - 6 on the left). 7th printing, 2012 E.C. Marked 'All Rights Reserved'; ask permission before public launch. The PDF is damaged: pages 69, 70 and 73-79 hold no image, so printed pages 132-135 and 140-153 are missing. Pages 1-5 and 101-102 are not indexed."
+    },
+    {
+      "document_id": "tselot-slides",
+      "title": "ጸሎት",
+      "title_status": "verified",
+      "source_filename": "ጸሎት pdf.pdf",
+      "sha256": "3f58d1e51aa37cef705dce134806cd7ac63678eba15d0df84041f6008531ccb9",
+      "page_count": 18,
+      "authority_category": "teaching_material",
+      "source": {
+        "channel": null,
+        "site": null,
+        "author": null,
+        "publisher": null
+      },
+      "layout_file": "data/layouts/tselot-slides.json",
+      "page_anchors": [],
+      "notes": "Presentation slides with digital Amharic text; the first slide shows a campus fellowship (ግቢ ጉባኤ) logo. Author unknown."
     }
   ]
 }

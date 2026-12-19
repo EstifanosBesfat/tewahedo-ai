@@ -1,0 +1,24 @@
+{
+  "document_id": "tselot-slides",
+  "title": "ጸሎት",
+  "page_ranges": [
+    {
+      "first": 1,
+      "last": 1,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 2,
+      "last": 18,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": true
+    }
+  ]
+}

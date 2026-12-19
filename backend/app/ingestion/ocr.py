@@ -176,12 +176,25 @@ def _raw_text(lines: tuple[OcrLine, ...]) -> str:
     return "\n".join(line.text for line in lines).strip() + ("\n" if lines else "")
 
 
-def ocr_page(page: pymupdf.Page) -> OcrResult:
-    """Recognize an Amharic scan and retain confidence/position metadata."""
+def ocr_page(
+    page: pymupdf.Page, x_range: tuple[float, float] | None = None
+) -> OcrResult:
+    """Recognize an Amharic scan and retain confidence/position metadata.
+
+    ``x_range`` limits OCR to a vertical strip, given as fractions of the page
+    width. Boxes and the reported image size stay those of the whole page.
+    """
     _configure_tesseract()
     tessdata_config = _tessdata_config()
     _verify_languages(tessdata_config)
     image = render_page(page)
+    full_width, full_height = image.size
+    offset = 0
+    if x_range is not None:
+        offset = round(x_range[0] * full_width)
+        strip = image.crop((offset, 0, round(x_range[1] * full_width), full_height))
+        image.close()
+        image = strip
     try:
         data = pytesseract.image_to_data(
             image,
@@ -189,6 +202,7 @@ def ocr_page(page: pymupdf.Page) -> OcrResult:
             config=f"{tessdata_config} --oem 1 --psm {OCR_PSM}".strip(),
             output_type=pytesseract.Output.DICT,
         )
+        data["left"] = [int(left) + offset for left in data["left"]]
         lines = _lines_from_data(data)
         confidences = [line.confidence for line in lines if line.confidence >= 0]
         return OcrResult(
@@ -198,8 +212,8 @@ def ocr_page(page: pymupdf.Page) -> OcrResult:
             dpi=OCR_DPI,
             psm=OCR_PSM,
             preprocessing=PREPROCESSING,
-            image_width=image.width,
-            image_height=image.height,
+            image_width=full_width,
+            image_height=full_height,
             mean_confidence=(
                 statistics.fmean(confidences) if confidences else None
             ),

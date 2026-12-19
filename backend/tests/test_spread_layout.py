@@ -99,3 +99,85 @@ def test_positions_follow_the_same_reading_order_as_the_text() -> None:
         ["ግራአንድ", "ከመሃልአጠገብ"], ["ግራሁለት"], ["ቀኝአንድ"], ["ቀኝሁለት"],
     ]
     assert page["lines"][0][0][1:] == [100, 120, 500, 150]
+
+
+def small_chunk(index: int, text: str, page: int):
+    from app.preparation.schemas import PreparedChunk
+
+    return PreparedChunk(
+        chunk_id=f"b:chunk-{index:04d}", document_id="b", page_start=page, page_end=page,
+        text=text, extraction_method="ocr" if page < 9 else "pymupdf", source_quality_score=90 - index,
+    )
+
+
+def test_short_list_items_stay_together_as_one_passage() -> None:
+    from app.preparation.book_document import merge_short_chunks
+
+    items = [small_chunk(i, f"{i}. ጸሎት " + "ሀ" * 50, page=i) for i in range(1, 8)]
+    merged = merge_short_chunks(items, minimum=400, maximum=1200)
+    assert len(merged) == 1
+    assert merged[0].text == "\n\n".join(item.text for item in items)
+    assert (merged[0].page_start, merged[0].page_end) == (1, 7)
+    assert merged[0].source_quality_score == 83
+
+
+def test_full_passages_are_not_merged_past_the_limit() -> None:
+    from app.preparation.book_document import merge_short_chunks
+
+    chunks = [small_chunk(1, "ሀ" * 1000, 1), small_chunk(2, "ለ" * 300, 2), small_chunk(3, "መ" * 1000, 3)]
+    merged = merge_short_chunks(chunks, minimum=400, maximum=1200)
+    assert [len(chunk.text) for chunk in merged] == [1000, 300, 1000]
+
+
+def ocr_result(words: list[OcrWord]) -> OcrResult:
+    return OcrResult("", (), "amh", 300, 3, "test", WIDTH, HEIGHT, 90.0, tuple(words))
+
+
+def test_a_spread_is_ocred_one_book_page_at_a_time() -> None:
+    from app.ingestion.page_reader import ocr_spread
+
+    merged = [word("ግራ", 100, 200, 940, 1), word("ቀኝ", 1060, 200, 1900, 1)]
+    calls: list[tuple[float, float] | None] = []
+
+    def ocr(_page, x_range=None) -> OcrResult:
+        calls.append(x_range)
+        if x_range is None:
+            return ocr_result(merged)
+        return ocr_result([merged[0] if x_range[0] == 0 else merged[1]])
+
+    result = ocr_spread(None, ocr)
+    assert len(calls) == 3
+    fold = calls[1][1]
+    assert calls[1] == (0.0, fold) and calls[2] == (fold, 1.0)
+    assert 0.47 < fold < 0.53
+    # The same Tesseract ids on both pages must not join into one line.
+    layout = layout_page(result.words, WIDTH, HEIGHT, SPREAD)
+    assert [column.text for column in layout.columns] == ["ግራ", "ቀኝ"]
+
+
+def test_the_fold_is_estimated_when_ocr_ran_across_it() -> None:
+    from app.ingestion.layout import estimate_fold
+
+    words = [word("ግራ", 100, 200 + 50 * i, 930, i) for i in range(20)]
+    words += [word("ቀኝ", 1070, 200 + 50 * i, 1900, i) for i in range(20)]
+    words += [word("ቆሻሻ", 900, 200 + 50 * i, 1100, i) for i in range(6)]
+    assert 930 < estimate_fold(words, WIDTH) < 1070
+
+
+def test_an_empty_scan_stays_empty() -> None:
+    from app.ingestion.page_reader import ocr_spread
+
+    assert ocr_spread(None, lambda _page, x_range=None: ocr_result([])).words == ()
+
+
+def test_rule_line_noise_and_misread_page_numbers_are_dropped() -> None:
+    words = [
+        word("ዴዴጽጻጸጸ", 100, 60, 900, 1, confidence=31),
+        word("፻፲ፀ", 1800, 60, 1860, 2, confidence=59),
+        word("የመለሰውንየወኅኒ", 100, 300, 900, 3),
+        word("ጠባቂስንመለከት", 100, 360, 900, 4, confidence=42),
+        word("ነው።", 100, 1300, 180, 5),
+    ]
+    layout = layout_page(words, WIDTH, HEIGHT, PageProfile(kind="page", languages=("amh",)))
+    # A long doubtful line in the body stays: losing Church text is worse than a typo.
+    assert layout.text == "የመለሰውንየወኅኒ\nጠባቂስንመለከት\nነው።"

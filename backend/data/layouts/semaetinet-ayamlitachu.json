@@ -1,0 +1,33 @@
+{
+  "document_id": "semaetinet-ayamlitachu",
+  "title": "ሰማዕትነት አያምልጣችሁ እና ሌሎች",
+  "page_ranges": [
+    {
+      "first": 1,
+      "last": 5,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 6,
+      "last": 100,
+      "kind": "spread",
+      "languages": [
+        "amh"
+      ],
+      "index": true
+    },
+    {
+      "first": 101,
+      "last": 102,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    }
+  ]
+}

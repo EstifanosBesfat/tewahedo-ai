@@ -1,0 +1,33 @@
+{
+  "document_id": "yeniseha-hiywet",
+  "title": "የንስሐ ሕይወት",
+  "page_ranges": [
+    {
+      "first": 1,
+      "last": 3,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": false
+    },
+    {
+      "first": 4,
+      "last": 96,
+      "kind": "spread",
+      "languages": [
+        "amh"
+      ],
+      "index": true
+    },
+    {
+      "first": 97,
+      "last": 97,
+      "kind": "page",
+      "languages": [
+        "amh"
+      ],
+      "index": true
+    }
+  ]
+}

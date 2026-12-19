@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,8 +34,12 @@ def main() -> int:
     parser.add_argument("document_id")
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=None)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     configure_logging()
+    if args.workers > 1:
+        # One Tesseract thread per page; otherwise the workers fight for the CPU.
+        os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
     registry = SourceRegistry.load(DATA / "sources" / "documents.json")
     record = registry.get(args.document_id)
@@ -50,7 +55,8 @@ def main() -> int:
     out_dir = DATA / "extracted" / "books" / args.document_id
     started = time.perf_counter()
     summary = extract_book_pages(
-        DATA / "raw" / record.source_filename, book, out_dir, first=args.first, last=args.last
+        DATA / "raw" / record.source_filename, book, out_dir, first=args.first, last=args.last,
+        workers=args.workers,
     )
     summary["seconds"] = round(time.perf_counter() - started, 1)
     summary["sha256"] = record.sha256

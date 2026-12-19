@@ -41,8 +41,11 @@ LayoutKind = Literal["single", "two_column", "parallel", "spread", "page"]
 GUTTER_MIN_CONFIDENCE = 30.0
 BODY_MIN_CONFIDENCE = 10.0
 HEADER_BAND = 0.13
-FOOTER_BAND = 0.14
+FOOTER_BAND = 0.16
 DEBRIS_LINE_LETTERS = 8
+NOISE_CONFIDENCE = 45.0
+NOISE_LETTERS = 6
+PAGE_NUMBER_CONFIDENCE = 70.0
 PAGE_NUMBER_EDGE = 0.20
 CENTRAL_BAND = 0.30
 GUTTER_SEARCH = (0.30, 0.70)
@@ -137,6 +140,26 @@ def find_gutter(words: Sequence[OcrWord], image_width: int) -> int | None:
     return int(center_bin * GUTTER_BIN)
 
 
+def estimate_fold(words: Sequence[OcrWord], image_width: int) -> int | None:
+    """Where the two book pages of a spread meet.
+
+    The clean gutter when there is one; otherwise the least crossed place near
+    the middle, for scans where OCR already ran across the fold.
+    """
+
+    gutter = find_gutter(words, image_width)
+    if gutter is not None:
+        return gutter
+    confident = [w for w in words if w.confidence >= GUTTER_MIN_CONFIDENCE]
+    if not confident:
+        return None
+    candidates = range(int(image_width * 0.40), int(image_width * 0.60), GUTTER_BIN)
+    crossings = {x: sum(w.left <= x <= w.right for w in confident) for x in candidates}
+    least = min(crossings.values())
+    best = [x for x, count in crossings.items() if count == least]
+    return best[len(best) // 2]
+
+
 def _strip_punctuation(text: str) -> str:
     return text.strip(_PUNCTUATION + " ")
 
@@ -175,7 +198,10 @@ def _book_page_lines(
             or line.bottom > image_height * (1 - FOOTER_BAND)
         )
         letters = len(_ETHIOPIC_LETTER_RE.findall(line.text))
-        if in_margin and letters == 0:
+        # Decorative rules and page numbers come out as a few doubtful letters.
+        noise = line.confidence < NOISE_CONFIDENCE and (in_margin or letters <= NOISE_LETTERS)
+        misread_number = in_margin and letters <= 2 and line.confidence < PAGE_NUMBER_CONFIDENCE
+        if noise or misread_number or (in_margin and letters == 0):
             dropped += [w.text for w in line.words]
             continue
         for w in line.words:
