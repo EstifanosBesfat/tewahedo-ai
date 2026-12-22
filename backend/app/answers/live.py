@@ -18,7 +18,14 @@ from typing import Literal
 
 from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
 from app.answers.passages import ParentCorpus, passages_from_search_results
-from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer
+from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer, SourcePassage
+from app.answers.sections import (
+    Section,
+    choose_section,
+    find_sections,
+    is_list_question,
+    section_passages,
+)
 from app.retrieval.runtime import create_bge_m3_service
 from app.retrieval.service import RetrievalService
 from app.sources.registry import SourceRegistry
@@ -69,6 +76,7 @@ _state: ResourceState = "idle"
 _provider: GeminiAnswerProvider | None = None
 _corpus: ParentCorpus | None = None
 _service: RetrievalService | None = None
+_sections: list[Section] | None = None
 
 
 def readiness() -> ResourceState:
@@ -109,6 +117,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
     started = time.perf_counter()
     hits = service.search(cleaned, top_k=SEARCH_TOP_K)
     passages = passages_from_search_results(hits, corpus)
+    section = _whole_section(cleaned, passages, corpus, service)
     searched = time.perf_counter()
     answer = provider.generate(
         AnswerGenerationRequest(
@@ -116,20 +125,39 @@ def answer_live_question(question: str) -> GeneratedAnswer:
             question=cleaned,
             language="am",
             passages=passages,
+            section=section,
         )
     )
     logger.info(
-        "answer question_chars=%d hits=%d passages=%s cited=%s abstention=%s "
+        "answer question_chars=%d hits=%d passages=%s section=%s cited=%s abstention=%s "
         "search_s=%.2f generate_s=%.2f",
         len(cleaned),
         len(hits),
         [passage.parent_chunk_id for passage in passages],
+        f"{section[0].parent_chunk_id}+{len(section)}" if section else None,
         [citation.parent_chunk_id for citation in answer.citations],
         answer.abstention_code,
         searched - started,
         time.perf_counter() - searched,
     )
     return answer
+
+
+def _whole_section(
+    question: str,
+    passages: list[SourcePassage],
+    corpus: ParentCorpus,
+    service: RetrievalService,
+) -> list[SourcePassage]:
+    global _sections
+    if not is_list_question(question):
+        return []
+    if _sections is None:
+        _sections = find_sections(corpus)
+    chosen = choose_section(
+        question, passages, _sections, service.embedding_provider.embed_query
+    )
+    return section_passages(chosen, corpus) if chosen else []
 
 
 def _retrieval_resources() -> tuple[ParentCorpus, RetrievalService]:

@@ -181,7 +181,7 @@ function AnswerCard({ answer }: { answer: AnswerPayload }) {
       ) : (
         <p className="text-sm font-semibold text-pine">Answer</p>
       )}
-      <p className="text-lg leading-relaxed">{answer.answer_text}</p>
+      <p className="text-lg leading-relaxed whitespace-pre-line">{answer.answer_text}</p>
       <Sources citations={answer.citations} />
       {answer.model_name !== null ? (
         <p className="text-xs text-ink/60">{answer.model_name}</p>

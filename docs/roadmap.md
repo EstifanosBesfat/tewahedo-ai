@@ -46,6 +46,7 @@ before/after numbers → keep, revise, or revert.
 | Three text layers (corrections, search text) | Not started | moves to M3 |
 | M2 Gold evaluation v4 | Schema, merge, quote checks done; human review of drafts pending | `data/evaluation/gold-v4.json`, `gold-v4-quote-issues.md` |
 | M4/M5 (part) Highlighted, ranked sources | Verified quotes, up to 3 sources, highlighted page pictures done; claim-level citations, full PDF viewer and the rest of the Amharic UI pending | `docs/superpowers/specs/2026-12-19-highlighted-sources-design.md`, `scripts/record_positions.py` |
+| Whole-section answers for list questions | Live; only for books with «ክፍል» part headings (today የንስሐ ሕይወት) | `app/answers/sections.py`, `docs/superpowers/specs/2026-12-22-whole-section-answers-design.md` |
 | M6 (part) GPU embedding route | Export/import with spot check done | `docs/gpu-embedding.md` |
 
 Candidate index (2026-12-18), `data/vectorstore/bge-m3-candidate`:

@@ -199,7 +199,9 @@ class GeminiAnswerProvider:
                 "missing_evidence",
                 "No whole retrieved passage fits the token budget.",
             )
-        limited = request.model_copy(update={"passages": selected})
+        kept = {passage.parent_chunk_id for passage in selected}
+        section = [item for item in request.section if item.parent_chunk_id not in kept]
+        limited = request.model_copy(update={"passages": [*selected, *section]})
         draft = self._draft_from_model(limited)
         answer = ConfiguredAnswerProvider(
             self.model_name,
@@ -290,16 +292,22 @@ class GeminiHttpClient:
         return payload
 
 
+SECTION_PROMPT = """The passages include one whole part of a book, in reading order. If that part answers the question with a list of points, name every point once, in the book's order. Put each point on its own line starting with "- ", in a few words of your own. Look for numbered headings, which scanning may have misspelled. Ignore the part if it does not answer the question.
+"""
+
+
 def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
     """Build one generateContent body. Page numbers stay out of the prompt."""
 
+    system = GEMINI_SYSTEM_PROMPT + (SECTION_PROMPT if request.section else "")
     return {
-        "systemInstruction": {"parts": [{"text": GEMINI_SYSTEM_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": system}]},
         "contents": [
             {"role": "user", "parts": [{"text": user_prompt(request)}]},
         ],
         "generationConfig": {
-            "temperature": 0.5,
+            # At 0.5 the model sometimes listed 2 of 12 points from a long part.
+            "temperature": 0 if request.section else 0.5,
             "maxOutputTokens": MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
             "responseJsonSchema": _ANSWER_SCHEMA,

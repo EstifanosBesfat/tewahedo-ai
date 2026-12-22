@@ -71,6 +71,8 @@ class AnswerGenerationRequest(BaseModel):
     question: str = Field(min_length=1)
     language: Literal["am", "en"] = "am"
     passages: list[SourcePassage]
+    # A whole book part for a list question, sent after the usual passages.
+    section: list[SourcePassage] = Field(default_factory=list)
     contradictory: bool = False
     selected_parent_chunk_ids: list[str] | None = None
 

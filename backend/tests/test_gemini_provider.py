@@ -435,3 +435,21 @@ def test_a_response_without_sources_is_invalid() -> None:
             client=FakeGemini(_gemini_payload(_model_json(sources=None))),
         ).generate(_request())
     assert caught.value.code == "invalid_response"
+
+
+def test_a_whole_section_is_sent_after_the_usual_passages() -> None:
+    section = [
+        _passage().model_copy(update={"parent_chunk_id": f"book:chunk-{n:04d}", "text": "ሀ" * 3000})
+        for n in range(1, 11)
+    ]
+    client = FakeGemini(_gemini_payload(_model_json()))
+    provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
+    provider.generate(_request().model_copy(update={"section": [_passage(), *section]}))
+    provider.generate(_request())
+    with_section, without = (call["body"] for call in client.calls)
+    prompt = with_section["contents"][0]["parts"][0]["text"]
+    assert prompt.count("parent_chunk_id: ") == 11
+    assert "name every point" in with_section["systemInstruction"]["parts"][0]["text"]
+    assert "name every point" not in without["systemInstruction"]["parts"][0]["text"]
+    assert with_section["generationConfig"]["temperature"] == 0
+    assert without["generationConfig"]["temperature"] == 0.5

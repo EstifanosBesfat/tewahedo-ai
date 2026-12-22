@@ -84,6 +84,11 @@ class ParentCorpus:
         corpus._source_by_chunk = filenames
         return corpus
 
+    def chunk_ids(self) -> list[str]:
+        """Every parent chunk id, in reading order."""
+
+        return list(self._chunks)
+
     def text(self, parent_chunk_id_value: str) -> str:
         return str(self._chunk(parent_chunk_id_value)["text"])
 
