@@ -63,6 +63,12 @@ class ChromaVectorStore:
         result = self._collection.get(include=[])
         return set(result.get("ids") or [])
 
+    def texts(self) -> list[tuple[str, str]]:
+        """Every stored unit id with its text."""
+
+        result = self._collection.get(include=["documents"])
+        return list(zip(result.get("ids") or [], result.get("documents") or [], strict=True))
+
     def upsert(
         self,
         chunks: Sequence[PreparedChunk],

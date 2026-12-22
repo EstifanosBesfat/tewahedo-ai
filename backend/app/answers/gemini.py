@@ -199,9 +199,12 @@ class GeminiAnswerProvider:
                 "missing_evidence",
                 "No whole retrieved passage fits the token budget.",
             )
-        kept = {passage.parent_chunk_id for passage in selected}
-        section = [item for item in request.section if item.parent_chunk_id not in kept]
-        limited = request.model_copy(update={"passages": [*selected, *section]})
+        # The part goes first: after other passages, the model skipped most of its points.
+        ordered = {
+            passage.parent_chunk_id: passage
+            for passage in [*request.section, *selected, *request.word_matches]
+        }
+        limited = request.model_copy(update={"passages": list(ordered.values())})
         draft = self._draft_from_model(limited)
         answer = ConfiguredAnswerProvider(
             self.model_name,
@@ -292,8 +295,17 @@ class GeminiHttpClient:
         return payload
 
 
-SECTION_PROMPT = """The passages include one whole part of a book, in reading order. If that part answers the question with a list of points, name every point once, in the book's order. Put each point on its own line starting with "- ", in a few words of your own. Look for numbered headings, which scanning may have misspelled. Ignore the part if it does not answer the question.
+SECTION_PROMPT = """The passages include one whole part of a book, in reading order. If that part answers the question with a list of points, name every point once, in the book's order. Put each point in points, in a few words of your own, and only a short opening phrase in answer_text. Look for numbered headings, which scanning may have misspelled. Ignore the part if it does not answer the question; then points is empty and answer_text holds the whole answer.
 """
+_SECTION_SCHEMA = {
+    **_ANSWER_SCHEMA,
+    # Gemini writes keys in this order. With points last, it stopped after one point.
+    "properties": {
+        "points": {"type": "array", "items": {"type": "string"}},
+        **_ANSWER_SCHEMA["properties"],
+    },
+    "required": [*_ANSWER_SCHEMA["required"], "points"],
+}
 
 
 def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
@@ -310,7 +322,7 @@ def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
             "temperature": 0 if request.section else 0.5,
             "maxOutputTokens": MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
-            "responseJsonSchema": _ANSWER_SCHEMA,
+            "responseJsonSchema": _SECTION_SCHEMA if request.section else _ANSWER_SCHEMA,
             "thinkingConfig": {"thinkingLevel": "low"},
         },
     }
@@ -374,6 +386,10 @@ def _parse_answer_json(content: str) -> AnswerDraft:
     try:
         payload = json.loads(content)
         sources = [DraftSource.model_validate(item) for item in payload["sources"]]
+        points = [str(point).strip() for point in payload.pop("points", None) or []]
+        if points and not payload.get("abstained"):
+            opening = str(payload["answer_text"]).strip()
+            payload["answer_text"] = "\n".join([opening, *(f"- {point}" for point in points)])
         payload["cited_parent_chunk_ids"] = [item.parent_chunk_id for item in sources]
         draft = parse_model_json(json.dumps(payload))
     except GroqAnswerError as exc:

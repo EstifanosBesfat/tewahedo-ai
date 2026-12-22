@@ -437,19 +437,45 @@ def test_a_response_without_sources_is_invalid() -> None:
     assert caught.value.code == "invalid_response"
 
 
-def test_a_whole_section_is_sent_after_the_usual_passages() -> None:
+def test_a_whole_section_is_sent_before_the_usual_passages() -> None:
     section = [
         _passage().model_copy(update={"parent_chunk_id": f"book:chunk-{n:04d}", "text": "ሀ" * 3000})
         for n in range(1, 11)
     ]
     client = FakeGemini(_gemini_payload(_model_json()))
     provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
-    provider.generate(_request().model_copy(update={"section": [_passage(), *section]}))
+    provider.generate(_request().model_copy(update={"section": section}))
     provider.generate(_request())
     with_section, without = (call["body"] for call in client.calls)
     prompt = with_section["contents"][0]["parts"][0]["text"]
     assert prompt.count("parent_chunk_id: ") == 11
+    assert prompt.index("book:chunk-0010") < prompt.index("10commandments:chunk-0032")
+    keys = list(with_section["generationConfig"]["responseJsonSchema"]["properties"])
+    assert keys[0] == "points"
+    assert "points" not in without["generationConfig"]["responseJsonSchema"]["properties"]
     assert "name every point" in with_section["systemInstruction"]["parts"][0]["text"]
     assert "name every point" not in without["systemInstruction"]["parts"][0]["text"]
     assert with_section["generationConfig"]["temperature"] == 0
     assert without["generationConfig"]["temperature"] == 0.5
+
+
+def test_points_become_one_line_each() -> None:
+    reply = json.loads(_model_json())
+    reply["points"] = ["አንድ - ሁለት", "ሦስት"]
+    provider = GeminiAnswerProvider(
+        api_key=FAKE_KEY,
+        model_name="gemini-3.8-flash",
+        client=FakeGemini(_gemini_payload(json.dumps(reply))),
+    )
+    answer = provider.generate(_request())
+    assert answer.answer_text.split("\n")[1:] == ["- አንድ - ሁለት", "- ሦስት"]
+
+
+def test_word_matches_are_added_once_after_the_usual_passages() -> None:
+    extra = _passage().model_copy(update={"parent_chunk_id": "book:chunk-0193"})
+    client = FakeGemini(_gemini_payload(_model_json()))
+    provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
+    provider.generate(_request().model_copy(update={"word_matches": [_passage(), extra]}))
+    prompt = client.calls[0]["body"]["contents"][0]["parts"][0]["text"]
+    assert prompt.count("parent_chunk_id: ") == 2
+    assert prompt.index("10commandments:chunk-0032") < prompt.index("book:chunk-0193")

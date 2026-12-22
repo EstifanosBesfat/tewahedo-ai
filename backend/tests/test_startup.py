@@ -76,7 +76,14 @@ def test_warm_up_failure_is_reported_not_raised(
     assert live.readiness() == "failed"
 
 
+class _FakeStore:
+    def texts(self) -> list:
+        return []
+
+
 class _FakeService:
+    vector_store = _FakeStore()
+
     def search(self, question: str, top_k: int) -> list:
         return []
 
@@ -104,6 +111,7 @@ def test_answer_logs_outcome_but_never_the_question(
     monkeypatch.setattr(live, "_corpus", object())
     monkeypatch.setattr(live, "_service", _FakeService())
     monkeypatch.setattr(live, "_provider", _FakeProvider())
+    monkeypatch.setattr(live, "_words", None)
     monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus: [])
     question = "ሜሮን ምንድን ነዉ?"
     with caplog.at_level(logging.INFO, logger="tewahedo"):
