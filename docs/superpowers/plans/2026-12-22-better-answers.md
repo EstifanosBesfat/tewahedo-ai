@@ -1,0 +1,38 @@
+# Better answers: plan (2026-12-22)
+
+The project lead asked for steps 1 and 2 ("Work on both"), then asked for the plan to continue in the
+cloud, along with other useful improvements.
+
+Only on the lead's PC (git-ignored): the live index, the text and page positions of the three new
+books, their PDFs, and the Gemini key. The cloud can write code and run tests that use fake replies
+or the three small tracked books. It cannot check live answers.
+
+| Step | Cloud | Needs the PC |
+|---|---|---|
+| 1. Right page: send Gemini the top 8 passages by meaning and the top 8 by words | code, tests | live check |
+| 2. Every reason: for "why" and benefit questions, list each reason in its own field, first in the schema, before the answer | code, tests | does Gemini really give every reason? |
+| 3. A source for every point, not only the first 3 | code, tests, page | live check on the ንስሐ list |
+| 4. Answer test: about 40 questions with required points, one command | script, draft format | the run itself; the lead reviews the questions |
+| 5. Clear Amharic messages: Google busy, daily limit, nothing found | code, tests, page | none |
+| 6. Chapters without «ክፍል» headings, then more books | only on the tracked books | the rest |
+
+## Measured on 22 December
+- Right page included, for 24 reworded questions: 16 with today's 3 + 3 passages, 20 with 8 + 8 (about
+  14 after duplicates). Unseen half: 10, then 12 of 12. All 18 older questions kept their page.
+  Questions: `backend/data/evaluation/reworded-draft-questions-2026-12-22.json` (unreviewed).
+- Adding the neighbours of each passage (about 34) found one more page, but was no clearly better in
+  the 7 questions compared with Gemini. Not chosen.
+- A sentence asking for every reason did not work: «ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?» still
+  leaves out that the priest is የእግዚአብሔር እንደራሴ (yeniseha-hiywet chunk 0193).
+- Key order in the reply schema matters. With `points` last, Gemini gave 1 point; first, all 12.
+
+## Rules
+- The Groq path and the evaluation baseline stay unchanged.
+- At most one Gemini request per question. Never log question text or the key.
+- Anything not checked live is marked "not checked live" here, and stays off `main`.
+
+## To do on the PC
+1. Pull the branch, run all tests, start the app.
+2. Ask the confession question, «ለንስሐ አባት መናዘዝ ምን ይጠቅማል?», the ንስሐ list, ሜሮን, the second
+   commandment, and one question the books cannot answer.
+3. Leave about 25 seconds between list questions: each is about 65,000 tokens.

@@ -1,0 +1,269 @@
+{
+ "status": "draft, written by Claude, not reviewed by the project lead",
+ "note": "Reworded questions. Any passage in relevant_chunk_ids counts; several are ranges covering one topic. Odd ids were used to choose a method, even ids to test it.",
+ "questions": [
+  {
+   "question_id": "reworded-01",
+   "split": "choose",
+   "question": "ለንስሐ አባት መናዘዝ ምን ይጠቅማል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0193",
+    "yeniseha-hiywet:chunk-0194"
+   ]
+  },
+  {
+   "question_id": "reworded-02",
+   "split": "test",
+   "question": "ካህን ፊት ቀርቦ ኃጢአትን መናገር ለምን ያስፈልጋል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0193",
+    "yeniseha-hiywet:chunk-0194"
+   ]
+  },
+  {
+   "question_id": "reworded-03",
+   "split": "choose",
+   "question": "ለራሴ ኃጢአት ሰበብ መፍጠር ለምን ጎጂ ነው?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0100",
+    "yeniseha-hiywet:chunk-0101",
+    "yeniseha-hiywet:chunk-0102",
+    "yeniseha-hiywet:chunk-0103"
+   ]
+  },
+  {
+   "question_id": "reworded-04",
+   "split": "test",
+   "question": "ንስሐን ለነገ ማሳደር ምን ችግር አለው?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0112",
+    "yeniseha-hiywet:chunk-0113",
+    "yeniseha-hiywet:chunk-0114",
+    "yeniseha-hiywet:chunk-0115",
+    "yeniseha-hiywet:chunk-0116",
+    "yeniseha-hiywet:chunk-0117",
+    "yeniseha-hiywet:chunk-0118"
+   ]
+  },
+  {
+   "question_id": "reworded-05",
+   "split": "choose",
+   "question": "ከንስሐ በኋላ ራሴን እንደ ጻድቅ ማየት ምን ጉዳት አለው?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0245",
+    "yeniseha-hiywet:chunk-0246"
+   ]
+  },
+  {
+   "question_id": "reworded-06",
+   "split": "test",
+   "question": "በሠራሁት በደል ማፈሬ ምን ያሳያል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0198",
+    "yeniseha-hiywet:chunk-0199"
+   ]
+  },
+  {
+   "question_id": "reworded-07",
+   "split": "choose",
+   "question": "ማልቀስና መጸጸት የእውነተኛ ንስሐ ምልክት ነው?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0200",
+    "yeniseha-hiywet:chunk-0201",
+    "yeniseha-hiywet:chunk-0202",
+    "yeniseha-hiywet:chunk-0203",
+    "yeniseha-hiywet:chunk-0204"
+   ]
+  },
+  {
+   "question_id": "reworded-08",
+   "split": "test",
+   "question": "ትዕቢት ምን ያህል መጥፎ ነው?",
+   "relevant_chunk_ids": [
+    "semaetinet-ayamlitachu:chunk-0034",
+    "semaetinet-ayamlitachu:chunk-0035",
+    "semaetinet-ayamlitachu:chunk-0036"
+   ]
+  },
+  {
+   "question_id": "reworded-09",
+   "split": "choose",
+   "question": "ፅንስ ማስወረድ ኃጢአት ነው?",
+   "relevant_chunk_ids": [
+    "semaetinet-ayamlitachu:chunk-0068",
+    "semaetinet-ayamlitachu:chunk-0069"
+   ]
+  },
+  {
+   "question_id": "reworded-10",
+   "split": "test",
+   "question": "ለሞቱ ዘመዶቼ መጸለይ ዋጋ አለው?",
+   "relevant_chunk_ids": [
+    "semaetinet-ayamlitachu:chunk-0100",
+    "semaetinet-ayamlitachu:chunk-0101"
+   ]
+  },
+  {
+   "question_id": "reworded-11",
+   "split": "choose",
+   "question": "ገንዘብ መውደድ ከአምላክ አምልኮ ጋር ለምን አይስማማም?",
+   "relevant_chunk_ids": [
+    "10commandments:chunk-0009",
+    "10commandments:chunk-0010"
+   ]
+  },
+  {
+   "question_id": "reworded-12",
+   "split": "test",
+   "question": "ለምን በሳምንት አንድ ቀን ማረፍ አለብን?",
+   "relevant_chunk_ids": [
+    "10commandments:chunk-0033",
+    "10commandments:chunk-0034",
+    "10commandments:chunk-0035"
+   ]
+  },
+  {
+   "question_id": "reworded-13",
+   "split": "choose",
+   "question": "ወላጆቼን እንዴት ላክብር?",
+   "relevant_chunk_ids": [
+    "10commandments:chunk-0040",
+    "10commandments:chunk-0041",
+    "10commandments:chunk-0042",
+    "10commandments:chunk-0043",
+    "10commandments:chunk-0044"
+   ]
+  },
+  {
+   "question_id": "reworded-14",
+   "split": "test",
+   "question": "ውሸት መመስከር ለምን ተከለከለ?",
+   "relevant_chunk_ids": [
+    "10commandments:chunk-0085",
+    "10commandments:chunk-0086",
+    "10commandments:chunk-0087",
+    "10commandments:chunk-0088",
+    "10commandments:chunk-0089",
+    "10commandments:chunk-0090",
+    "10commandments:chunk-0091",
+    "10commandments:chunk-0092",
+    "10commandments:chunk-0093",
+    "10commandments:chunk-0094",
+    "10commandments:chunk-0095"
+   ]
+  },
+  {
+   "question_id": "reworded-15",
+   "split": "choose",
+   "question": "ንስሐ ለመጀመር መጀመሪያ ምን ያስፈልጋል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0015"
+   ]
+  },
+  {
+   "question_id": "reworded-16",
+   "split": "test",
+   "question": "ከንስሐ በኋላ ተመልሶ ወደ ቀድሞው ኃጢአት መውደቅ ለምን ይከሰታል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0229",
+    "yeniseha-hiywet:chunk-0230",
+    "yeniseha-hiywet:chunk-0231",
+    "yeniseha-hiywet:chunk-0232"
+   ]
+  },
+  {
+   "question_id": "reworded-17",
+   "split": "choose",
+   "question": "ተስፋ ስቆርጥ ምን ላድርግ?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0026",
+    "yeniseha-hiywet:chunk-0027",
+    "yeniseha-hiywet:chunk-0028",
+    "yeniseha-hiywet:chunk-0029"
+   ]
+  },
+  {
+   "question_id": "reworded-18",
+   "split": "test",
+   "question": "ጸሎቴን እንዴት ላሻሽል?",
+   "relevant_chunk_ids": [
+    "tselot-slides:chunk-0004"
+   ]
+  },
+  {
+   "question_id": "reworded-19",
+   "split": "choose",
+   "question": "ይሁዳ ለምን ራሱን አጠፋ?",
+   "relevant_chunk_ids": [
+    "semaetinet-ayamlitachu:chunk-0126"
+   ]
+  },
+  {
+   "question_id": "reworded-20",
+   "split": "test",
+   "question": "ልቤ ንጹሕ መሆኑን እንዴት አውቃለሁ?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0217",
+    "yeniseha-hiywet:chunk-0218",
+    "yeniseha-hiywet:chunk-0219",
+    "yeniseha-hiywet:chunk-0220",
+    "yeniseha-hiywet:chunk-0221",
+    "yeniseha-hiywet:chunk-0222",
+    "yeniseha-hiywet:chunk-0223",
+    "yeniseha-hiywet:chunk-0224",
+    "yeniseha-hiywet:chunk-0225",
+    "yeniseha-hiywet:chunk-0226",
+    "yeniseha-hiywet:chunk-0227",
+    "yeniseha-hiywet:chunk-0228"
+   ]
+  },
+  {
+   "question_id": "reworded-21",
+   "split": "choose",
+   "question": "ስለ ዘላለም ሕይወት ማሰብ ለንስሐ እንዴት ይረዳል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0173",
+    "yeniseha-hiywet:chunk-0174",
+    "yeniseha-hiywet:chunk-0175",
+    "yeniseha-hiywet:chunk-0176"
+   ]
+  },
+  {
+   "question_id": "reworded-22",
+   "split": "test",
+   "question": "ትንሽ ኃጢአትን ችላ ማለት ምን ያስከትላል?",
+   "relevant_chunk_ids": [
+    "yeniseha-hiywet:chunk-0132",
+    "yeniseha-hiywet:chunk-0133",
+    "yeniseha-hiywet:chunk-0134",
+    "yeniseha-hiywet:chunk-0135",
+    "yeniseha-hiywet:chunk-0136",
+    "yeniseha-hiywet:chunk-0137",
+    "yeniseha-hiywet:chunk-0138",
+    "yeniseha-hiywet:chunk-0139",
+    "yeniseha-hiywet:chunk-0140",
+    "yeniseha-hiywet:chunk-0141",
+    "yeniseha-hiywet:chunk-0142",
+    "yeniseha-hiywet:chunk-0143"
+   ]
+  },
+  {
+   "question_id": "reworded-23",
+   "split": "choose",
+   "question": "ሌሊት እግዚአብሔርን ማሰብ ለምን ይጠቅማል?",
+   "relevant_chunk_ids": [
+    "semaetinet-ayamlitachu:chunk-0085"
+   ]
+  },
+  {
+   "question_id": "reworded-24",
+   "split": "test",
+   "question": "ራስን መውደድ እንዴት ጣዖት ይሆናል?",
+   "relevant_chunk_ids": [
+    "10commandments:chunk-0018",
+    "10commandments:chunk-0019",
+    "10commandments:chunk-0020"
+   ]
+  }
+ ]
+}
