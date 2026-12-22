@@ -1,0 +1,140 @@
+{
+  "status": "draft_unverified",
+  "created": "2026-12-22",
+  "created_by": "Claude, from OCR passages; not reviewed",
+  "purpose": "Smoke test that the three new books can be found. One labelled passage per question undercounts, because a book repeats its teaching. Not ground truth until the project lead reviews it.",
+  "questions": [
+    {
+      "question_id": "new-01",
+      "question": "ንስሐ ምሥጢር የሚባለው ለምንድን ነው?",
+      "category": "direct",
+      "relevant_chunk_ids": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "pdf_pages": [
+        4
+      ],
+      "evidence_quote": "ንስሐ በሚታይ አገልግሎት የማይታይ ጸጋ የሚሰጥበት ታላቅ ምሥጢር ነው",
+      "review": null
+    },
+    {
+      "question_id": "new-02",
+      "question": "የንስሐ የመጀመሪያው ደረጃ ምንድን ነው?",
+      "category": "direct",
+      "relevant_chunk_ids": [
+        "yeniseha-hiywet:chunk-0015"
+      ],
+      "pdf_pages": [
+        9
+      ],
+      "evidence_quote": "ንስሐ ለመግባት ማሰብና መፈለግ የንስሐ የመጀመሪያ ደረጃ ነው",
+      "review": null
+    },
+    {
+      "question_id": "new-03",
+      "question": "በንስሐ ሕይወት ውስጥ የቤተ ክርስቲያን ድርሻ ምንድን ነው?",
+      "category": "conceptual",
+      "relevant_chunk_ids": [
+        "yeniseha-hiywet:chunk-0042"
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "evidence_quote": "በማንኛውም ክርስቲያን የንስሐ ሕይወት ውስጥ የቤተ ክርስቲያን ድርሻ ከፍተኛ ነው",
+      "review": null
+    },
+    {
+      "question_id": "new-04",
+      "question": "ዴማስ ቅዱስ ጳውሎስን ለምን ተወው?",
+      "category": "direct",
+      "relevant_chunk_ids": [
+        "yeniseha-hiywet:chunk-0231",
+        "yeniseha-hiywet:chunk-0232"
+      ],
+      "pdf_pages": [
+        87
+      ],
+      "evidence_quote": "ዴማስ የአሁኑን ዓለም ወዶ ትቶኛልና",
+      "review": null
+    },
+    {
+      "question_id": "new-05",
+      "question": "ሰባቱ የጸሎት ጊዜያት የትኞቹ ናቸው?",
+      "category": "direct",
+      "relevant_chunk_ids": [
+        "tselot-slides:chunk-0002"
+      ],
+      "pdf_pages": [
+        6
+      ],
+      "evidence_quote": "ጸሎተ ሠለስት፦ ከነግህ በመቀጠል የምንጸልየው",
+      "review": null
+    },
+    {
+      "question_id": "new-06",
+      "question": "የጸሎት ልምዳችንን ለማሳደግ ምን ማድረግ አለብን?",
+      "category": "paraphrased",
+      "relevant_chunk_ids": [
+        "tselot-slides:chunk-0004"
+      ],
+      "pdf_pages": [
+        12
+      ],
+      "evidence_quote": "ጸሎት ከመጀመራችን በፊት በአካባቢያችን ያሉ የሚረብሹ ነገሮችን ማራቅ",
+      "review": null
+    },
+    {
+      "question_id": "new-07",
+      "question": "ለሞቱ ሰዎች መጸለይና ምጽዋት መስጠት ይጠቅማቸዋልን?",
+      "category": "paraphrased",
+      "relevant_chunk_ids": [
+        "semaetinet-ayamlitachu:chunk-0100",
+        "semaetinet-ayamlitachu:chunk-0101"
+      ],
+      "pdf_pages": [
+        60
+      ],
+      "evidence_quote": "ቤተ-ክርስቲያን ስለሙታን የምትጸልየው ጸሎት ለከንቱ አይደለም",
+      "review": null
+    },
+    {
+      "question_id": "new-08",
+      "question": "ሰይጣን ይሁዳን ተስፋ እንዲቆርጥ ያደረገው እንዴት ነው?",
+      "category": "conceptual",
+      "relevant_chunk_ids": [
+        "semaetinet-ayamlitachu:chunk-0126"
+      ],
+      "pdf_pages": [
+        84
+      ],
+      "evidence_quote": "ራሱን ከማጥፋት ውጪ ምንም አማራጭ እንደሌለው አድርጐ በማሳየት",
+      "review": null
+    },
+    {
+      "question_id": "new-09",
+      "question": "ስለ ውርጃ ምን ተብሏል?",
+      "category": "direct",
+      "relevant_chunk_ids": [
+        "semaetinet-ayamlitachu:chunk-0068"
+      ],
+      "pdf_pages": [
+        42
+      ],
+      "evidence_quote": "ውርጃን የምናካሒደው ስለ ምንድን ነው",
+      "review": null
+    },
+    {
+      "question_id": "new-10",
+      "question": "በቀን ስንት ጊዜ እንጸልያለን?",
+      "category": "paraphrased",
+      "relevant_chunk_ids": [
+        "tselot-slides:chunk-0001"
+      ],
+      "pdf_pages": [
+        2
+      ],
+      "evidence_quote": "7ት የጸሎት ጊዜያት አሉ",
+      "review": null
+    }
+  ]
+}

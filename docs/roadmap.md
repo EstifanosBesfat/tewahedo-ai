@@ -53,6 +53,14 @@ Candidate index (2026-12-18), `data/vectorstore/bge-m3-candidate`:
 - New book, 7 draft questions with one labelled passage each: 2/7 in the top 5. Reading the misses shows other passages that answer the same question (the book repeats its teaching), so one label per question undercounts. Proper labels need pooled judging: `data/evaluation/haymanote-abew-pooled-review.md`.
 - To try it live: set `TEWAHEDO_VECTOR_STORE=data/vectorstore/bge-m3-candidate` before starting the API. The default is unchanged.
 
+Test index with 7 books (2026-12-22), adding የንስሐ ሕይወት, ሰማዕትነት አያምልጣችሁ and the ጸሎት slides (3,322 units):
+- Existing 14 approved questions: Recall@1/3/5 12/14/14, MRR@5 0.917, no rank changes; nDCG@5 0.799.
+- 10 draft questions for the new books: 6/10 at rank 1, 9/10 in the top 3. The miss (abortion) is mentioned in only a few lines of a long sermon. File: `data/evaluation/new-books-draft-questions-2026-12-22.json` (unreviewed).
+- OCR median confidence: የንስሐ ሕይወት 91%, ሰማዕትነት 87%; the slides use their own digital text.
+- ሰማዕትነት's PDF has no image for 9 scans (printed pages 132-135 and 140-153); a better copy would fill the gap.
+- Both scanned books are marked 'All Rights Reserved': ask permission before a public launch.
+- The live index is unchanged.
+
 Waiting on the project lead:
 1. Read `data/extracted/samples/haymanote-abew.layout-sample-review.md` and `.pairing-review.md` next to the PDF; confirm columns and pairs.
 2. Enter printed page anchors for ሃይማኖተ አበው in `data/sources/documents.json` (a few pages where the printed number is clearly readable, including where numbering restarts).
