@@ -64,14 +64,14 @@ Test index with 7 books (2026-12-22), adding የንስሐ ሕይወት, ሰማ�
 6-book index (2026-12-22), `data/vectorstore/bge-m3-6-books`: the test index without ሃይማኖተ አበው (974 units, vectors copied, not re-embedded).
 - 14 approved questions: Recall@1/3/5 12/14/14, MRR@5 0.917, nDCG@5 0.799, no rank changes. Same as the 7-book index.
 - 10 draft questions for the three new books: Recall@1/3/5 7/10/10, identical ranks to the 7-book index. The questions were written from the passages, so these numbers are optimistic.
-- To try it: set `TEWAHEDO_VECTOR_STORE=data/vectorstore/bge-m3-6-books` before starting the API.
+- **Live since 2026-12-22** (project lead's decision). To go back, set `TEWAHEDO_VECTOR_STORE=data/vectorstore/bge-m3-units` before starting the API. Evaluation scripts still default to `bge-m3-units`.
 
 Waiting on the project lead:
 1. Read `data/extracted/samples/haymanote-abew.layout-sample-review.md` and `.pairing-review.md` next to the PDF; confirm columns and pairs.
 2. Enter printed page anchors for ሃይማኖተ አበው in `data/sources/documents.json` (a few pages where the printed number is clearly readable, including where numbering restarts).
 3. Review `data/evaluation/gold-v4-quote-issues.md` and the draft questions in `gold-v4.json` (set-20 and `hab-draft-*`); mark each verified, corrected, or rejected.
 4. Mark the pooled review (`haymanote-abew-pooled-review.md`): yes / partly / no for each passage.
-5. Decide whether the candidate index becomes the live index.
+5. Decided 2026-12-22: the 6-book index is live. ሃይማኖተ አበው stays set aside.
 6. Optional: run the GPU notebook in `docs/gpu-embedding.md` to finish embedding the book in minutes.
 
 Lessons from M1 that change later milestones:

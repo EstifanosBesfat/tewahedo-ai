@@ -16,12 +16,12 @@ export const pipeline: PipelineStage[] = [
   },
   {
     title: "Chunk",
-    detail: "Parent chunks and retrieval units are prepared for the three books.",
+    detail: "Parent chunks and retrieval units are prepared for the six books.",
     status: "done",
   },
   {
     title: "BGE-M3 index",
-    detail: "Every prepared unit is in the local index. The 1 Nov check matched exactly.",
+    detail: "974 units from six books are in the local index, live since 22 Dec 2026.",
     status: "done",
   },
   {
@@ -42,9 +42,12 @@ export const pipeline: PipelineStage[] = [
 ];
 
 export const books = [
-  { id: "10commandments", title: "10 Commandments", units: 182 },
-  { id: "meron", title: "Meron", units: 6 },
-  { id: "halewotegziabher", title: "Halewotegziabher", units: 9 },
+  { id: "yeniseha-hiywet", title: "የንስሐ ሕይወት", units: 483 },
+  { id: "semaetinet-ayamlitachu", title: "ሰማዕትነት አያምልጣችሁ እና ሌሎች", units: 278 },
+  { id: "10commandments", title: "አሠርቱ ትእዛዛት", units: 182 },
+  { id: "tselot-slides", title: "ጸሎት", units: 16 },
+  { id: "halewotegziabher", title: "ህላዌ እግዚአብሔር", units: 9 },
+  { id: "meron", title: "ምስጢረ ሜሮን", units: 6 },
 ];
 
 export const score = {

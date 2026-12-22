@@ -19,7 +19,7 @@ from typing import Literal
 from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
 from app.answers.passages import ParentCorpus, passages_from_search_results
 from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer
-from app.retrieval.runtime import DEFAULT_BGE_M3_VECTOR_STORE_PATH, create_bge_m3_service
+from app.retrieval.runtime import create_bge_m3_service
 from app.retrieval.service import RetrievalService
 from app.sources.registry import SourceRegistry
 
@@ -27,6 +27,8 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = BACKEND_ROOT / "data" / "processed"
 REGISTRY_PATH = BACKEND_ROOT / "data" / "sources" / "documents.json"
 SEARCH_TOP_K = 20
+# The three-book index in app.retrieval.runtime stays the evaluation baseline.
+LIVE_VECTOR_STORE_PATH = BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-6-books"
 
 
 def corpus_paths(registry: SourceRegistry) -> list[Path]:
@@ -53,7 +55,7 @@ def vector_store_path() -> Path:
 
     configured = os.environ.get("TEWAHEDO_VECTOR_STORE", "").strip()
     if not configured:
-        return DEFAULT_BGE_M3_VECTOR_STORE_PATH
+        return LIVE_VECTOR_STORE_PATH
     path = Path(configured)
     return path if path.is_absolute() else BACKEND_ROOT / path
 

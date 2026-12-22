@@ -42,7 +42,7 @@ export default function App() {
           </p>
           <h1 className="text-4xl font-bold text-pine-dark">Tewahedo AI</h1>
           <p className="max-w-2xl text-lg leading-relaxed">
-            A local assistant that answers from three indexed books and cites the
+            A local assistant that answers from six indexed books and cites the
             passage it used. This page is a snapshot of the work so far, plus a
             box where you can ask a question.
           </p>
@@ -55,7 +55,7 @@ export default function App() {
               {score.fullMatch}
               <span className="text-lg font-semibold"> / {score.scored}</span>
             </p>
-            <p className="mt-2 text-sm">Scored run, {scoredOn}</p>
+            <p className="mt-2 text-sm">First three books, {scoredOn}</p>
           </article>
           <article className="rounded-2xl border border-line bg-card px-5 py-4">
             <p className="text-sm text-ink/70">Meron</p>
@@ -103,7 +103,7 @@ export default function App() {
               <li key={book.id} className="rounded-2xl border border-line bg-card px-4 py-4">
                 <p className="font-semibold">{book.title}</p>
                 <p className="mt-2 text-2xl font-bold text-pine">{book.units}</p>
-                <p className="text-sm text-ink/70">retrieval units, exact match</p>
+                <p className="text-sm text-ink/70">retrieval units</p>
               </li>
             ))}
           </ul>

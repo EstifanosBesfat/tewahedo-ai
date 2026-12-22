@@ -149,9 +149,8 @@ def test_corpus_paths_come_from_the_registry(tmp_path, monkeypatch: pytest.Monke
 
 
 def test_index_path_defaults_to_live_and_can_be_overridden(monkeypatch: pytest.MonkeyPatch) -> None:
-    from app.retrieval.runtime import DEFAULT_BGE_M3_VECTOR_STORE_PATH
 
     monkeypatch.delenv("TEWAHEDO_VECTOR_STORE", raising=False)
-    assert live.vector_store_path() == DEFAULT_BGE_M3_VECTOR_STORE_PATH
+    assert live.vector_store_path() == live.BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-6-books"
     monkeypatch.setenv("TEWAHEDO_VECTOR_STORE", "data/vectorstore/bge-m3-candidate")
     assert live.vector_store_path() == live.BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-candidate"
