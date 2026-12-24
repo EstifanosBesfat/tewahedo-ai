@@ -3,7 +3,7 @@
 Model: gemini-3.5-flash-lite. 37 of 40 questions asked once each; 32-34 need ሃይማኖተ አበው, which is not in the live index.
 Points were judged by Claude reading each answer, not yet checked by a person.
 
-- Complete answers: 23 of 37
+- Complete answers: 22 of 37
 - Expected points included: 77 of 101
 - Questions outside the books correctly declined: 5 of 5
 
@@ -61,6 +61,9 @@ Wrong: says looking back at the old sin is needed, the opposite of the book.
 ### 21. ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነውን? (2 of 4)
 - Missing: አዎ፤ ጌታው ዐርፎ ሎሌው ቢሠራ አግባብ አይደለም
 - Missing: ምድርም በሰባተኛው ዓመት ታርፋለች
+
+### 26. የፈጣሪን ስም ስንጠራ ምን ዓይነት ስሜት ሊኖረን ይገባል? (2 of 2)
+Wrong word: says to call God's name with lowering; the book says with fear.
 
 ### 35. ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል? (1 of 1)
 Does not say that the books leave out the ingredients.
