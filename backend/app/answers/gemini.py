@@ -40,14 +40,11 @@ from app.answers.schemas import (
     DraftSource,
     GeneratedAnswer,
 )
-from app.answers.sections import is_reason_question
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 DEFAULT_TIMEOUT_SECONDS = 60.0
-# Amharic quotes take several tokens per word.
-MAX_OUTPUT_TOKENS = 4096
-# A long list carries a quote for every point.
-MAX_LIST_OUTPUT_TOKENS = 8192
+# Amharic takes several tokens per word, and thinking counts too.
+MAX_OUTPUT_TOKENS = 8192
 MAX_ATTEMPTS = 3
 MAX_RETRY_WAIT_SECONDS = 15.0
 _MODEL_ID = re.compile(r"[A-Za-z0-9._-]{1,128}")
@@ -206,7 +203,12 @@ class GeminiAnswerProvider:
         # The part goes first: after other passages, the model skipped most of its points.
         ordered = {
             passage.parent_chunk_id: passage
-            for passage in [*request.section, *selected, *request.more_passages]
+            for passage in [
+                *request.section,
+                *request.nearby,
+                *selected,
+                *request.more_passages,
+            ]
         }
         limited = request.model_copy(update={"passages": list(ordered.values())})
         draft = self._draft_from_model(limited)
@@ -326,50 +328,63 @@ _SECTION_SCHEMA = {
 }
 
 
-REASONS_PROMPT = """The question asks for reasons, benefits, or results. Before you answer, go through every passage in the order given and add one item to findings for each of them, with its parent_chunk_id. In reasons, list every distinct reason in that passage for exactly what is asked, or leave it empty. Passages may name the same person or act with other words, so match by meaning. A sentence that says why the thing must be so is a reason, and so is what is gained by it. Then write answer_text as clear sentences that include every distinct reason in findings once, and cite every passage they came from.
-In these books የንስሐ አባት, መምህረ ንስሐ, አበ ነፍስ and ካህን name the same role in confession.
+EXPLAIN_PROMPT = """Before you write the answer, fill these keys in order from the passages.
+direct_answer: the direct answer in one sentence. When a passage says that something must not be done, keep that "not".
+main_passage_id: the parent_chunk_id of the passage that answers most fully. Read that whole passage again, from its first sentence to its last, for the next keys.
+items: when the question asks which things, how many things, or how something happens or grows, one entry for each thing, step, or stage in the book's order, with the passage it is in. The numbered or lettered headings of a list often run on into the passages that follow, so look there for the rest. Enter the items you find even when some are missing. Never fill a missing place with a point from another list. Otherwise leave items empty.
+reasons: every separate reason, explanation, condition, or result that the passages give for the direct answer. Look before and after the answering sentence.
+examples: each person, story, comparison, or practical instance that the passages use to explain this same answer, and what it shows.
+not_covered: each part of the question that no passage answers, including items you could not find. Empty when everything is answered.
+Match by meaning, because passages may use other words than the question. In these books የንስሐ አባት, መምህረ ንስሐ, አበ ነፍስ and ካህን name the same role in confession.
+Then write answer_text for a reader who does not have the book: the direct answer, every item by name, every reason, and the examples with what they show. Say each thing once, in complete, simple sentences of your own. Do not copy scanning mistakes or broken words. Never say the opposite of a key above. Add nothing that is not in those keys. When not_covered is not empty and another part is answered, answer that part and say in the last sentence what the sources do not tell. Abstain when no part is answered.
 """
-# Findings come first and are not shown: they make the model read every passage.
-_REASONS_SCHEMA = {
-    **_ANSWER_SCHEMA,
-    "properties": {
-        "findings": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "parent_chunk_id": {"type": "string"},
-                    "reasons": {"type": "array", "items": {"type": "string"}},
-                },
-                "required": ["parent_chunk_id", "reasons"],
-            },
+_FOUND = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "parent_chunk_id": {"type": "string"},
+            "text": {"type": "string"},
         },
-        **_ANSWER_SCHEMA["properties"],
+        "required": ["parent_chunk_id", "text"],
     },
-    "required": ["findings", *_ANSWER_SCHEMA["required"]],
+}
+# Written before the answer and not shown: without them the answer stopped at
+# the first fitting sentence, with no reason, example, or full list.
+_PREPARATION = {
+    "direct_answer": {"type": "string"},
+    "main_passage_id": {"type": "string"},
+    "items": _FOUND,
+    "reasons": _FOUND,
+    "examples": _FOUND,
+    "not_covered": {"type": "string"},
+}
+_EXPLAIN_SCHEMA = {
+    **_ANSWER_SCHEMA,
+    "properties": {**_PREPARATION, **_ANSWER_SCHEMA["properties"]},
+    "required": [*_PREPARATION, *_ANSWER_SCHEMA["required"]],
 }
 
 
 def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
     """Build one generateContent body. Page numbers stay out of the prompt."""
 
-    system, schema, temperature = GEMINI_SYSTEM_PROMPT, _ANSWER_SCHEMA, 0.5
+    prompt, schema, thinking = EXPLAIN_PROMPT, _EXPLAIN_SCHEMA, "high"
     if request.section:
-        system, schema, temperature = system + SECTION_PROMPT, _SECTION_SCHEMA, 0
-    elif is_reason_question(request.question):
-        system, schema, temperature = system + REASONS_PROMPT, _REASONS_SCHEMA, 0
+        prompt, schema, thinking = SECTION_PROMPT, _SECTION_SCHEMA, "low"
     return {
-        "systemInstruction": {"parts": [{"text": system}]},
+        "systemInstruction": {"parts": [{"text": GEMINI_SYSTEM_PROMPT + prompt}]},
         "contents": [
             {"role": "user", "parts": [{"text": user_prompt(request)}]},
         ],
         "generationConfig": {
             # At 0.5 the model sometimes listed 2 of 12 points from a long part.
-            "temperature": temperature,
-            "maxOutputTokens": MAX_LIST_OUTPUT_TOKENS if request.section else MAX_OUTPUT_TOKENS,
+            "temperature": 0,
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
             "responseJsonSchema": schema,
-            "thinkingConfig": {"thinkingLevel": "low"},
+            # With low thinking, explained answers left out reasons, examples and list items.
+            "thinkingConfig": {"thinkingLevel": thinking},
         },
     }
 
@@ -432,7 +447,8 @@ def _parse_answer_json(content: str) -> AnswerDraft:
     try:
         payload = json.loads(content)
         sources = [DraftSource.model_validate(item) for item in payload["sources"]]
-        payload.pop("findings", None)
+        for key in _PREPARATION:
+            payload.pop(key, None)
         listed = payload.pop("points", None) or []
         # An abstention still fills the required list, with nothing worth showing.
         points = [] if payload.get("abstained") else [DraftPoint.model_validate(p) for p in listed]

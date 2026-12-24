@@ -143,6 +143,48 @@ def passages_from_search_results(
     return _passages_for_parents(parent_ids, _units_from_hits(hits), corpus)
 
 
+def nearby_passages(
+    passages: Sequence[SourcePassage],
+    corpus: ParentCorpus,
+    top: int = 3,
+    after_best: int = 3,
+) -> list[SourcePassage]:
+    """The best passages with their neighbours in the same book, in reading order.
+
+    An explanation or a list often runs on past the passage that matched, so
+    the best one gets ``after_best`` following passages and the others one.
+    Runs that touch are joined; the run holding the best passage comes first.
+    """
+
+    if not passages:
+        return []
+    ids = corpus.chunk_ids()
+    position = {chunk_id: index for index, chunk_id in enumerate(ids)}
+    best_rank: dict[int, int] = {}
+    for rank, passage in enumerate(passages[:top]):
+        at = position[passage.parent_chunk_id]
+        for index in range(at - 1, at + (1 if rank else after_best) + 1):
+            if (
+                0 <= index < len(ids)
+                and corpus.record(ids[index])["document_id"] == passage.document_id
+            ):
+                best_rank.setdefault(index, rank)
+    runs: list[list[int]] = []
+    for index in sorted(best_rank):
+        previous = runs[-1][-1] if runs else None
+        # Two books can sit side by side in the corpus.
+        if previous == index - 1 and (
+            corpus.record(ids[previous])["document_id"]
+            == corpus.record(ids[index])["document_id"]
+        ):
+            runs[-1].append(index)
+        else:
+            runs.append([index])
+    runs.sort(key=lambda run: min(best_rank[index] for index in run))
+    ordered = [ids[index] for run in runs for index in run]
+    return [corpus.passage(rank, item, []) for rank, item in enumerate(ordered, start=1)]
+
+
 def passages_from_frozen_ranking(
     question: Mapping[str, object],
     corpus: ParentCorpus,

@@ -24,9 +24,6 @@ _LIST_QUESTION = re.compile(
     r"ምን\s+ምን|እንዴት|የትኞቹ|እነማን|ዘርዝር|ምን\s+ማድረግ|(?:ምን|ምንድን)\s+ናቸው"
 )
 
-# Asks for reasons, benefits or results, which a passage often gives several of.
-_REASON_QUESTION = re.compile(r"ለምን|ይጠቅማ|ጥቅም|ምክንያት|ያስከትላ|ጉዳት")
-
 
 @dataclass(frozen=True)
 class Section:
@@ -53,10 +50,6 @@ def find_sections(corpus: ParentCorpus) -> list[Section]:
 
 def is_list_question(question: str) -> bool:
     return _LIST_QUESTION.search(question) is not None
-
-
-def is_reason_question(question: str) -> bool:
-    return _REASON_QUESTION.search(question) is not None
 
 
 def choose_section(

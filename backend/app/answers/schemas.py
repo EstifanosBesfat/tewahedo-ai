@@ -88,6 +88,8 @@ class AnswerGenerationRequest(BaseModel):
     passages: list[SourcePassage]
     # More of the best passages by meaning and by words, sent after the usual ones.
     more_passages: list[SourcePassage] = Field(default_factory=list)
+    # The best passages with the pages around them, in reading order, sent first.
+    nearby: list[SourcePassage] = Field(default_factory=list)
     # A whole book part for a list question, sent before the other passages.
     section: list[SourcePassage] = Field(default_factory=list)
     contradictory: bool = False

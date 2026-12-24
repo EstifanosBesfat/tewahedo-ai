@@ -202,7 +202,7 @@ def test_mocked_completion_copies_citation_metadata_and_hides_pages() -> None:
     generation = body["generationConfig"]
     assert isinstance(generation, dict)
     assert generation["responseMimeType"] == "application/json"
-    assert generation["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert generation["thinkingConfig"] == {"thinkingLevel": "high"}
     assert answer.provider_name == "gemini"
     assert answer.model_name == "gemini-3.8-flash"
     assert answer.abstained is False
@@ -458,8 +458,7 @@ def test_a_whole_section_is_sent_before_the_usual_passages() -> None:
     assert "points" not in without["generationConfig"]["responseJsonSchema"]["properties"]
     assert "Name every point" in with_section["systemInstruction"]["parts"][0]["text"]
     assert "Name every point" not in without["systemInstruction"]["parts"][0]["text"]
-    assert with_section["generationConfig"]["temperature"] == 0
-    assert without["generationConfig"]["temperature"] == 0.5
+    assert with_section["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}
 
 
 def test_each_point_gets_its_own_proven_source() -> None:
@@ -496,16 +495,22 @@ def test_more_passages_are_added_once_after_the_usual_passages() -> None:
     prompt = client.calls[0]["body"]["contents"][0]["parts"][0]["text"]
     assert prompt.count("parent_chunk_id: ") == 2
     assert prompt.index("10commandments:chunk-0032") < prompt.index("book:chunk-0193")
+    provider.generate(_request().model_copy(update={"nearby": [extra]}))
+    prompt = client.calls[1]["body"]["contents"][0]["parts"][0]["text"]
+    assert prompt.index("book:chunk-0193") < prompt.index("10commandments:chunk-0032")
 
 
-def test_a_why_question_reads_every_passage_first() -> None:
+def test_the_model_collects_reasons_and_examples_before_the_answer() -> None:
     reply = json.loads(_model_json())
-    reply["findings"] = [{"parent_chunk_id": "10commandments:chunk-0032", "reasons": ["የተደበቀ"]}]
+    hidden = [{"parent_chunk_id": "10commandments:chunk-0032", "text": "የተደበቀ"}]
+    reply |= {"direct_answer": "የተደበቀ", "main_passage_id": "x", "items": [], "reasons": hidden}
+    reply |= {"examples": hidden, "not_covered": ""}
     client = FakeGemini(_gemini_payload(json.dumps(reply)))
     provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
     answer = provider.generate(_request().model_copy(update={"question": "መናዘዝ ለምን አስፈለገ?"}))
     config = client.calls[0]["body"]["generationConfig"]
-    assert list(config["responseJsonSchema"]["properties"])[0] == "findings"
+    keys = list(config["responseJsonSchema"]["properties"])
+    assert keys.index("reasons") < keys.index("examples") < keys.index("answer_text")
     assert config["temperature"] == 0
     assert "የተደበቀ" not in answer.answer_text
 

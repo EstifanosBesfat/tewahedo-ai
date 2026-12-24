@@ -17,7 +17,11 @@ from pathlib import Path
 from typing import Literal
 
 from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
-from app.answers.passages import ParentCorpus, passages_from_search_results
+from app.answers.passages import (
+    ParentCorpus,
+    nearby_passages,
+    passages_from_search_results,
+)
 from app.answers.schemas import AnswerGenerationRequest, GeneratedAnswer, SourcePassage
 from app.answers.sections import (
     Section,
@@ -137,6 +141,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
             language="am",
             passages=passages,
             section=section,
+            nearby=[] if section else nearby_passages(passages, corpus),
             more_passages=more_passages,
         )
     )
