@@ -1,0 +1,2161 @@
+{
+  "version": "answer-test-draft-2026-12-24",
+  "notes": "Drafted by Claude from the books; not reviewed by a person yet, so not ground truth. key_facts are the points a good answer must include; evidence[i] is the quote behind key_facts[i].",
+  "questions": [
+    {
+      "question_id": "answer-test-01",
+      "question": "ንስሐ ለመግባት የሚያስፈልጉ ቅድመ ዝግጅቶች ምን ምን ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ከራስ ጋር መሆን",
+        "ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ",
+        "ንስሐ ለመግባት አለመዘግየትና አጋጣሚውን መጠቀም",
+        "ልብን አለማደንደን",
+        "ወደ ኃጢአት የሚመራውን የመጀመሪያ እርምጃ ማስወገድና ከጥቃቅን ቀበሮዎች መጠንቀቅ",
+        "መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ",
+        "ለኃጢአት ጊዜ አለመስጠት",
+        "ጠባይን መመርመርና ከድብቅ ኃጢአቶች መጠንቀቅ",
+        "ከሚወዱት ኃጢአት መሸሽና ደካማ ጎንን ማረም",
+        "ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ",
+        "የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት",
+        "ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0095"
+          ],
+          "pdf_pages": [
+            39
+          ],
+          "quotes": [
+            "ከራስ ጋር መሆን ንስሐ መግባት የራስን ፈቃድ ይጠይቃል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0100"
+          ],
+          "pdf_pages": [
+            40,
+            41
+          ],
+          "quotes": [
+            "ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0112"
+          ],
+          "pdf_pages": [
+            44
+          ],
+          "quotes": [
+            "ንስሐ ለመግባት አለመዘግየት-አጋጣሚውን መጠቀም"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0119"
+          ],
+          "pdf_pages": [
+            47
+          ],
+          "quotes": [
+            "ልብን አለማደንደን"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0132"
+          ],
+          "pdf_pages": [
+            51
+          ],
+          "quotes": [
+            "የመጀመሪያውን እርምጃ ማስወገድ ከጥቃቅን. ቀበሮዎችም መጠንቀቅ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0143"
+          ],
+          "pdf_pages": [
+            55
+          ],
+          "quotes": [
+            "መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0156"
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "quotes": [
+            "ለኃጢአት ጊዜ አለመስጠት"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0163"
+          ],
+          "pdf_pages": [
+            63
+          ],
+          "quotes": [
+            "ጠባይን መመርመር:- ከድብቅ ኃጢአቶችም መጠንቀቅ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0168"
+          ],
+          "pdf_pages": [
+            65
+          ],
+          "quotes": [
+            "ከሚወዱት ኃጢአት መሸሽ ደካማ ጎንን ማረም"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0173"
+          ],
+          "pdf_pages": [
+            66
+          ],
+          "quotes": [
+            "ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0177"
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "quotes": [
+            "የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0183"
+          ],
+          "pdf_pages": [
+            70
+          ],
+          "quotes": [
+            "ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "01"
+      }
+    },
+    {
+      "question_id": "answer-test-02",
+      "question": "የንስሐ ምልክቶች ምን ምን ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ኃጢአትን መናዘዝ",
+        "ስለሠሩት ኃጢአት መጨነቅና ማፈር",
+        "መፀፀት፣ መከራን መቀበልና ዕንባ",
+        "ጥልቅ ኀዘንና ራስን ማዋረድ (ትሕትና)",
+        "የኃጢአትን ውጤት ማስተካከል",
+        "ለኃጢአተኞች ማዘን",
+        "ሌሎች ስሜቶች፦ ዝምታንና ማዳመጥን መምረጥ",
+        "መንፈሳዊ ጽናት (ጥንካሬ)",
+        "በተቀደሰ ሕይወት መኖር",
+        "ንጽሕና"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0194"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "መናዘዝ የንስሐ አንዱ ምልክት ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0198"
+          ],
+          "pdf_pages": [
+            75,
+            76
+          ],
+          "quotes": [
+            "ስለሠሩት ኃጢአት መጨነቅና ማፈር"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0200"
+          ],
+          "pdf_pages": [
+            76
+          ],
+          "quotes": [
+            "መፀፀት:- መከራን መቀበልና ዕንባ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0205"
+          ],
+          "pdf_pages": [
+            77,
+            78
+          ],
+          "quotes": [
+            "ጥልቅ ኀዘንና ራስን ማዋረድ (ትህትና)"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "የኃጢአትን ውጤት ማስተካከል የንስሐ ምልክት ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "ለኃጢአተኞች ማዘን"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0212"
+          ],
+          "pdf_pages": [
+            80
+          ],
+          "quotes": [
+            "ስሜቱ ከመናገር ይልቅ ዝምታንና ማዳመጥን ይመርጣል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0213"
+          ],
+          "pdf_pages": [
+            80
+          ],
+          "quotes": [
+            "መንፈሳዊ ጽናት (ጥንካሬ)"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0215"
+          ],
+          "pdf_pages": [
+            81
+          ],
+          "quotes": [
+            "በተቀደሰ ሕይወት መኖር"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0217"
+          ],
+          "pdf_pages": [
+            81,
+            82
+          ],
+          "quotes": [
+            "የንስሐ እንዱ ምልክት ወደሆነው የንጽሕና ደረጃ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "02"
+      }
+    },
+    {
+      "question_id": "answer-test-03",
+      "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ፤ በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ይናዘዛል",
+        "ተነሳሒው የንጽሕና ማረጋገጫና ሥጋ ወደሙን ለመቀበል ፈቃድ ያገኛል",
+        "ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚረዳው መንፈሳዊ ኃይልና በረከት ያገኛል"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0193"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ … በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ይናዘዛል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0194"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችለውን ፈቃድ ያገኛል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0194"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርገው መንፈሳዊ ኃይልና በረከት ያገኛል"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "03"
+      }
+    },
+    {
+      "question_id": "answer-test-04",
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "«ነስሐ» ከሚል የግዕዝ ግስ የወጣ ነው",
+        "ሐዘን፣ ፀፀት፣ ቁጭት፣ ቅጣት፣ የኃጢአት ካሣ ማለት ነው",
+        "በሠሩት ኃጢአት መፀፀትና ዳግመኛ ላለማድረግ መወሰን ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0005"
+          ],
+          "pdf_pages": [
+            5
+          ],
+          "quotes": [
+            "ነስሐ ከሚል የግዕዝ ግስ የወጣ ቃል ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0005"
+          ],
+          "pdf_pages": [
+            5
+          ],
+          "quotes": [
+            "ሐዘን፣ ፀፀት፣ ቁጭት … የኃጢአት ካሣ ማለት ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0005"
+          ],
+          "pdf_pages": [
+            5
+          ],
+          "quotes": [
+            "ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "04"
+      }
+    },
+    {
+      "question_id": "answer-test-05",
+      "question": "የንስሐ ሦስቱ ደረጃዎች የትኞቹ ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አንደኛ፦ ንስሐ ለመግባት ማሰብና መፈለግ",
+        "ሁለተኛ፦ ኃጢአትን መተው",
+        "ሦስተኛ፦ ኃጢአትን መጥላት"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0015"
+          ],
+          "pdf_pages": [
+            9
+          ],
+          "quotes": [
+            "ንስሐ ለመግባት ማሰብና መፈለግ የንስሐ የመጀመሪያ ደረጃ ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0015"
+          ],
+          "pdf_pages": [
+            9
+          ],
+          "quotes": [
+            "ኃጢአትን መተው የንስሐ ሁለተኛ ደረጃ ነው"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0016"
+          ],
+          "pdf_pages": [
+            9,
+            10
+          ],
+          "quotes": [
+            "የንስሐ የመጨረሻ ደረጃ ኃጢአትን መጥላት ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "05"
+      }
+    },
+    {
+      "question_id": "answer-test-06",
+      "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+      "language": "am",
+      "category": "logical",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አይባልም",
+        "ንስሐው ልቡናው ከኃጢአት እስኪነጻ ድረስ መሆን አለበት"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0015"
+          ],
+          "pdf_pages": [
+            9
+          ],
+          "quotes": [
+            "ይህ ሰው ንስሐ ገብቷል ለማለት አይቻልም"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0015"
+          ],
+          "pdf_pages": [
+            9
+          ],
+          "quotes": [
+            "ንስሐው ልቡናው ከኃጢአት እስኪነጻ ድረስ መሆን አለበት"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "06"
+      }
+    },
+    {
+      "question_id": "answer-test-07",
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "የሚታየው፦ የተነሳሒው ፀፀትና ኑዛዜ፣ የቄሱም የንስሐ ጸሎት",
+        "የማይታየው፦ ሥርየተ ኃጢአት"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0003"
+          ],
+          "pdf_pages": [
+            4
+          ],
+          "quotes": [
+            "የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ - የቄሱ የንስሐ ጸሎት"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0003"
+          ],
+          "pdf_pages": [
+            4
+          ],
+          "quotes": [
+            "የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "07"
+      }
+    },
+    {
+      "question_id": "answer-test-08",
+      "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ኃጢአትን ለራስ ኅሊና መናዘዝ",
+        "በጸሎት በደልን ለእግዚአብሔር መናዘዝ",
+        "በደልን ለካህን መናዘዝ",
+        "ኃጢአትን ለበደሉት ሰው መናዘዝ"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0192"
+          ],
+          "pdf_pages": [
+            73
+          ],
+          "quotes": [
+            "ኃጢአትን ለራስ ኅሊና መናዘዝ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0193"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "በጸሎት በደልን ለእግዚአብሔር መናዘዝ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0193"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "በደልን ለካህን መናዘዝ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0195"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "ኃጢአትን ለበደሉት ሰው መናዘዝ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "08"
+      }
+    },
+    {
+      "question_id": "answer-test-09",
+      "question": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ ይበቃዋልን?",
+      "language": "am",
+      "category": "logical",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አይበቃም",
+        "የሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት",
+        "ምሳሌው ዘኬዎስ ነው፤ አራት እጥፍ እመልሳለሁ ብሏል"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "ሰርቄአለሁ ብሎ መናዘዙ ብቻ በቂ አይደለም"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "ንብረት ለባለቤቱ መመለስ አለበት"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "ቀራጩ ዘኬዎስ ነው … አራት እጥፍ እመ ልሳለሁ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "09"
+      }
+    },
+    {
+      "question_id": "answer-test-10",
+      "question": "ለኃጢአት ጊዜ ከተሰጠው በሰው ልብ ውስጥ እንዴት ያድጋል?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ስሜቱ ወደ ልቡና ይገባል",
+        "ስሜቱ ወደ ፍላጎት ይለወጣል",
+        "ፍላጎቱ በድርጊት ይፈጸማል",
+        "ተደጋግሞ ልማድ ይሆናል፤ ሰውም የኃጢአት ባሪያ ይሆናል"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0156"
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "quotes": [
+            "ስሜቱ ወደልቡናችን መዝለቅ ይጀምራል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0156"
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "quotes": [
+            "ፍላጎት ወደመሆን ይለወጣል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0156"
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "quotes": [
+            "ኃጢአቱ በድርጊት ይፈጸማል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0156"
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "quotes": [
+            "ኃጢአትን እንደልማድ ያደርገዋል … የኃጢአት ባሪያ ይሆናል"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "10"
+      }
+    },
+    {
+      "question_id": "answer-test-11",
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ከሰዶም መውጣት ብቻ አልበቃም፤ ወደ ኋላ አለመመልከትም ያስፈልግ ነበር",
+        "ወደ ኋላ ስለተመለከተች የጨው ሐውልት ሆነች",
+        "ከንስሐ በኋላ ወደ ተውነው ኃጢአት ሳይመለሱ ወደ ፊት መግፋት ይገባል"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0233"
+          ],
+          "pdf_pages": [
+            87,
+            88
+          ],
+          "quotes": [
+            "ከሰዶም መውጣት ብቻውን በቂ አልነበረም - ወደሰዶም አለመመልከትም ጭምር እንጂ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0233"
+          ],
+          "pdf_pages": [
+            87,
+            88
+          ],
+          "quotes": [
+            "ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0233"
+          ],
+          "pdf_pages": [
+            87,
+            88
+          ],
+          "quotes": [
+            "በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "11"
+      }
+    },
+    {
+      "question_id": "answer-test-12",
+      "question": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል ይቻላልን?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አይቻልም",
+        "በምሕረቱ እውነተኛ ፈራጅ ነው፤ ፍርዱም በምሕረት ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0077"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "quotes": [
+            "የእግዚአብሔርን ምሕረትና ፍርዱን መነጣጠል አይቻልም"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0077"
+          ],
+          "pdf_pages": [
+            32
+          ],
+          "quotes": [
+            "እግዚአብሔር በምሕረቱ እውነተኛ ፈራጅ ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "12"
+      }
+    },
+    {
+      "question_id": "answer-test-13",
+      "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ኃጢአትን በተለያዩ ምክንያቶች መሸፋፈንና ማካካስ",
+        "ራስን ጻድቅ አድርጎ መመጻደቅ"
+      ],
+      "evidence": [
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0195"
+          ],
+          "pdf_pages": [
+            74
+          ],
+          "quotes": [
+            "ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0196"
+          ],
+          "pdf_pages": [
+            74,
+            75
+          ],
+          "quotes": [
+            "ራስን ጻድቅ አድርጎ መመጻደቅ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "13"
+      }
+    },
+    {
+      "question_id": "answer-test-14",
+      "question": "ሳጥናኤል ከክብሩ የወደቀው ለምንድን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በትዕቢቱ ምክንያት",
+        "ከመጀመሪያው ዲያብሎስ ሆኖ አልተፈጠረም፤ የከበረ መልአክ ነበር"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0034"
+          ],
+          "pdf_pages": [
+            22
+          ],
+          "quotes": [
+            "ከዚህ ክብሩና ሹመቱ ያዋረደው ትዕቢቱ ነው"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0034"
+          ],
+          "pdf_pages": [
+            22
+          ],
+          "quotes": [
+            "አስቀድሞ ዲያብሎስ ኾኖ ስለተፈጠረ አይደለም … ንዑድ ክቡር መልአክ ነበርና"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "14"
+      }
+    },
+    {
+      "question_id": "answer-test-15",
+      "question": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል የተባለው ለምንድን ነው?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በዝሙት የቆሸሸ ሰው ለንስሐ ቅርብ ነው፤ ትዕቢተኛ ግን እንዲህ አይደለም",
+        "በትዕቢት የሚቀርብ ምጽዋትና ጸሎት በእግዚአብሔር ዘንድ ርኩስ መሥዋዕት ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0034"
+          ],
+          "pdf_pages": [
+            22
+          ],
+          "quotes": [
+            "በዝሙት የቆሸሸ ሰው ንስሐ ቅርብ ነው … በትዕቢት የታመመ ሰው ግን"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0034"
+          ],
+          "pdf_pages": [
+            22
+          ],
+          "quotes": [
+            "በአግዚአብሔር ዘንድ ርኩስ መሥዋዕት ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "15"
+      }
+    },
+    {
+      "question_id": "answer-test-16",
+      "question": "ፆም ማለት ከምግብ መከልከል ብቻ ነው እንዴ?",
+      "language": "am",
+      "category": "spelling_variant",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አይደለም፤ ከኃጢአት ሁሉ መከልከል ነው",
+        "ከምግብ ብቻ የሚከለከል ሰው ጾምን ያቃልላል",
+        "በተግባር ይታያል፦ ለድኻ ቸርነት ማድረግና መታረቅ"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0069"
+          ],
+          "pdf_pages": [
+            42
+          ],
+          "quotes": [
+            "የጾም መሥዋዕት ማለት ከምግብ ብቻ መከልከል አይደለምና፤ ከኃጢአት ኹሉ"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0069"
+          ],
+          "pdf_pages": [
+            42
+          ],
+          "quotes": [
+            "ራሱን ከምግብ ብቻ የሚከለክል ሰው ቢኖር እርሱ ጾምን እያቃለለ"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0069"
+          ],
+          "pdf_pages": [
+            42
+          ],
+          "quotes": [
+            "ቸርነትን አድርጉለት … ታረቁ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Written with ፆ instead of ጾ on purpose, to test spelling."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "16"
+      }
+    },
+    {
+      "question_id": "answer-test-17",
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በ347 ዓ.ም. በአንጾኪያ ከተማ"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0004"
+          ],
+          "pdf_pages": [
+            7,
+            8
+          ],
+          "quotes": [
+            "በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "17"
+      }
+    },
+    {
+      "question_id": "answer-test-18",
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "language": "am",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ምግባረ ነፍስና በጎ ሥራ",
+        "በእግዚአብሔር መታመን",
+        "ጌጣ ጌጥ፣ ልብስና ሠረገላ አይደለም"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0020"
+          ],
+          "pdf_pages": [
+            15
+          ],
+          "quotes": [
+            "የእኛ ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ኹሉ ነው"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0020"
+          ],
+          "pdf_pages": [
+            15
+          ],
+          "quotes": [
+            "የአኛ ሀብት በአግዚአብሔር መታመናችን ነው"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0020"
+          ],
+          "pdf_pages": [
+            15
+          ],
+          "quotes": [
+            "ጌጣ ጌጥ፤ ሠራተኞቻችን፣ ልብሳችንና ሠረገላዎቻችን አይደሉምና"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "18"
+      }
+    },
+    {
+      "question_id": "answer-test-19",
+      "question": "ውዳሴ ከንቱን መሻት ከሌሎች ክፉ ምግባራት የሚለየው በምንድን ነው?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ሌሎቹ ሰው ሲሞት ይቆማሉ፤ ውዳሴ ከንቱ ግን ከሞት በኋላም ይቀጥላል",
+        "የገሃነመ እሳት እናት ተብሏል"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0035"
+          ],
+          "pdf_pages": [
+            23
+          ],
+          "quotes": [
+            "ሌሎች ክፉ ምግባራት ሰው ሲሞት ይቆማሉ፡፡ ውዳሴ ከንቱ ግን … የሚቀጥል ነው"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0035"
+          ],
+          "pdf_pages": [
+            23
+          ],
+          "quotes": [
+            "ውዳሴ ከንቱ የገሃነመ አሳት እናት ናት"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "19"
+      }
+    },
+    {
+      "question_id": "answer-test-20",
+      "question": "ጌታችን በሰንበት መፈወስ እንደሚገባ በምን ምሳሌ አስረዳ?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በሰንበት ጒድጓድ የወደቀን በግ ማውጣት",
+        "ሰው ከበግ ይበልጣል"
+      ],
+      "evidence": [
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0115"
+          ],
+          "pdf_pages": [
+            71
+          ],
+          "quotes": [
+            "ከእናንተ አንድ በግ ያለው በሰንበት"
+          ]
+        },
+        {
+          "document_id": "semaetinet-ayamlitachu",
+          "chunk_ids": [
+            "semaetinet-ayamlitachu:chunk-0115"
+          ],
+          "pdf_pages": [
+            71
+          ],
+          "quotes": [
+            "እንግዲያማ ከበግ ይልቅ ሰው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "20"
+      }
+    },
+    {
+      "question_id": "answer-test-21",
+      "question": "ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነውን?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አዎ፤ ጌታው ዐርፎ ሎሌው ቢሠራ አግባብ አይደለም",
+        "እንስሳትም ማረፍ አለባቸው",
+        "ምድርም በሰባተኛው ዓመት ታርፋለች"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0034"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "quotes": [
+            "ጌታው ዐርፎ ሎሌው ቢሠራ አግባብ አይደለም"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0034"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "quotes": [
+            "እንስሳትም ድካም የሚስማማው አካል አላቸውና ማረፍ አለባቸው"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0034"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "quotes": [
+            "ለግዑዙ መሬትም ጭምር ነው … ሰባተኛው ዓመት ግን ተዋት"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "21"
+      }
+    },
+    {
+      "question_id": "answer-test-22",
+      "question": "ሰው ከእግዚአብሔር የሚሰርቀው እንዴት ነው?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አሥራትና በኩራትን ለራስ በማስቀረት",
+        "ለመንፈሳዊ አገልግሎት የሚገባውን ጊዜ ለሥጋዊ ነገር በማዋል"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0077"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "quotes": [
+            "አስራቱንና በኩራቱን አውጥተን … ለራስ መስቀረት ስርቆት ነው"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0077"
+          ],
+          "pdf_pages": [
+            31
+          ],
+          "quotes": [
+            "ይህም የእግዚአብሔርን ሰዓት መስረቅ ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "22"
+      }
+    },
+    {
+      "question_id": "answer-test-23",
+      "question": "ሐሰት ምንድን ነው? ሰውስ የሚዋሸው ለምንድን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "የሆነውን አልሆነም፣ ያልሆነውን ሆነ ብሎ የተሳሳተ መረጃ መስጠት",
+        "ከፍርሃትና ከደካማ ባሕርይ ይመነጫል"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0085"
+          ],
+          "pdf_pages": [
+            34
+          ],
+          "quotes": [
+            "የሆነውን አልሆነም … የተሳሳተ መረጃ መስጠት ማለት ነው"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0085"
+          ],
+          "pdf_pages": [
+            34
+          ],
+          "quotes": [
+            "ውሸት ከፍርሃትና ከደካማ ባሕርይ የሚመነጭ ሊሆን ይችላል"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "23"
+      }
+    },
+    {
+      "question_id": "answer-test-24",
+      "question": "ሰውን መግደል ከሌሎች በደሎች ይልቅ ከባድ የሆነው ለምንድን ነው?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ሊጠገን አይችልም፤ ማንም የገደለውን ሕያው ሊያደርግ አይችልም",
+        "በእግዚአብሔር ሥልጣን ገብቶ መበደል ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0047"
+          ],
+          "pdf_pages": [
+            16
+          ],
+          "quotes": [
+            "ማንም የገደለውን ሰው ሕያው ሊያደርግ አይችልምና"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0047"
+          ],
+          "pdf_pages": [
+            16
+          ],
+          "quotes": [
+            "መግደል በእግዚአብሔር ሥልጣን ገብቶ በደል መፈጸምም ጭምር ነውና"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "24"
+      }
+    },
+    {
+      "question_id": "answer-test-25",
+      "question": "ከአንድ በላይ ማግባት ይፈቀዳልን?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አይፈቀድም፤ ሕጉ አንዲት ሚስት ለአንድ ባል ነው",
+        "ከአንድ በላይ ያገባ፣ ወንድም ሆነ ሴት፣ አመንዝራ ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0071"
+          ],
+          "pdf_pages": [
+            29
+          ],
+          "quotes": [
+            "አንዲት ሚስት ለአንድ ባል"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0071"
+          ],
+          "pdf_pages": [
+            29
+          ],
+          "quotes": [
+            "ከአንድ በላይ ያገባ ሁሉ /ወንድም ሆነ ሴት / አመንዝራ ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "25"
+      }
+    },
+    {
+      "question_id": "answer-test-26",
+      "question": "የፈጣሪን ስም ስንጠራ ምን ዓይነት ስሜት ሊኖረን ይገባል?",
+      "language": "am",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አክብሮትና ያማረ ቃል",
+        "ፍርሃትና መንቀጥቀጥ፣ ከፍቅርም የሚመነጭ"
+      ],
+      "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0022"
+          ],
+          "pdf_pages": [
+            8
+          ],
+          "quotes": [
+            "ስሙን ስንጠራ ባማረ ቃልና በአክብሮት ነው"
+          ]
+        },
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0022"
+          ],
+          "pdf_pages": [
+            8
+          ],
+          "quotes": [
+            "የፈጣሪያችንን ስም በመፍራትና በመንቀጥቀጥ መጥራት"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "26"
+      }
+    },
+    {
+      "question_id": "answer-test-27",
+      "question": "ጸሎት ማለት ምን ማለት ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "«ጸለየ» ከሚለው የግዕዝ ግስ የወጣ ሲሆን ልመና ማለት ነው",
+        "ሰውና እግዚአብሔር የሚገናኙበት መንገድ ነው",
+        "ምስጋናና ልመና ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0001"
+          ],
+          "pdf_pages": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "quotes": [
+            "ጸለየ ከሚለው የግዕዝ ግስ የወጣ ሲሆን ትርጉሙም ልመና ማለት ነው"
+          ]
+        },
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0001"
+          ],
+          "pdf_pages": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "quotes": [
+            "ጸሎት ሰውና እግዚአብሔር የሚገናኙበት መንገድ ነው"
+          ]
+        },
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0001"
+          ],
+          "pdf_pages": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "quotes": [
+            "ምስጋና እና ልመና ነው"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "27"
+      }
+    },
+    {
+      "question_id": "answer-test-28",
+      "question": "ስጸልይ ሐሳቤ ይበታተናል፤ ምን ላድርግ?",
+      "language": "am",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ትኩረትን መሰብሰብና ራስን መግዛት",
+        "በክርስቶስ ፊት እንደቆሙ እያሰቡ መጸለይ",
+        "ከጸሎት በፊት የሚረብሹ ነገሮችን ማራቅ"
+      ],
+      "evidence": [
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0003"
+          ],
+          "pdf_pages": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "quotes": [
+            "ትኩረታችንን በመሰብሰብና እራሳችንን በመግዛት የምንታገለው ነው"
+          ]
+        },
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0005"
+          ],
+          "pdf_pages": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "quotes": [
+            "ክርስቶስ ፊት እንደቆምን እያስታወስን መጸለይ ተገቢ ነው"
+          ]
+        },
+        {
+          "document_id": "tselot-slides",
+          "chunk_ids": [
+            "tselot-slides:chunk-0004"
+          ],
+          "pdf_pages": [
+            12,
+            13,
+            14
+          ],
+          "quotes": [
+            "በአካባቢያችን ያሉ የሚረብሹ ነገሮችን ማራቅ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "28"
+      }
+    },
+    {
+      "question_id": "answer-test-29",
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አዳዲስ ንዋያተ ቅድሳትን ለማክበር",
+        "አዲስ ሕንጻ ቤተ ክርስቲያንን ለመቀባት",
+        "አዲስ ታቦትና መንበረ ታቦትን ለማክበር",
+        "የተጠመቁ ምእመናንን ለመቀባት፤ መንፈስ ቅዱስ ያድርባቸዋል"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተዉ ይከብራሉ"
+          ]
+        },
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት፣ በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል"
+          ]
+        },
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተዉ ይከብራሉ"
+          ]
+        },
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "ወዲያዉ ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋ ል"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "29"
+      }
+    },
+    {
+      "question_id": "answer-test-30",
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ለተጠመቁት የሃይማኖት ወላጆች ናቸው",
+        "ልጆቻቸውን በሃይማኖት ማሳደግና ትምህርተ ሃይማኖትን ማስተማር"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "ለተጠመቁት ሰዎች የሃይማኖት ወላጆች ናቸዉ"
+          ]
+        },
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "በሃይማኖት የማሳደግና ትምህርተ ሃይማ ኖትን የማስተማር ኀላፊነት አለባቸዉ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "30"
+      }
+    },
+    {
+      "question_id": "answer-test-31",
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በፍጥረት፦ ፍጥረት ያለ ፈጣሪ አልተገኘም",
+        "በልቡና፦ ሕሊና ለሥራ ዋጋ የሚከፍል አምላክ መኖሩን ያሳውቃል",
+        "በታሪክ፦ አምልኮት የሌለው ሕዝብ አልኖረም"
+      ],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0001"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": [
+            "ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም"
+          ]
+        },
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "ዋጋ የሚከፍል አንድ አምላክ መ ኖሩን ወደ ማወቅ ይመራል"
+          ]
+        },
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "አምልኮት የሌለው ሕዝብ አንዳልኖረ የሰው ልጅ ታሪክ ያስረዳል"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "31"
+      }
+    },
+    {
+      "question_id": "answer-test-32",
+      "question": "የሥላሴ ሦስትነት በምን በምን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "በገጽ፣ በአካልና በመልክ"
+      ],
+      "evidence": [
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0077-01"
+          ],
+          "pdf_pages": [
+            77
+          ],
+          "quotes": [
+            "ሦስትነት ፡ በገጽ ፤ በአካል ፤ በመልክ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "32"
+      }
+    },
+    {
+      "question_id": "answer-test-33",
+      "question": "እግዚአብሔር ቃል ሰው የሆነው ለምንድን ነው? ሰው ሲሆንስ ባሕርዩ ተለውጧልን?",
+      "language": "am",
+      "category": "conceptual",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "ሰውን ያድስ ዘንድ",
+        "ሳይለወጥና ባሕርዩን ሳይለቅ ሰው ሆነ"
+      ],
+      "evidence": [
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0141-06"
+          ],
+          "pdf_pages": [
+            141
+          ],
+          "quotes": [
+            "ሰውን ፤ ያድሰው ፡ ዘንድ"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0141-06"
+          ],
+          "pdf_pages": [
+            141
+          ],
+          "quotes": [
+            "ሳይለወጥ ፤ ባሕርዩን ፤ ሳይለቅ ፡ ሰው ፡ ሆነ"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "33"
+      }
+    },
+    {
+      "question_id": "answer-test-34",
+      "question": "ወልድ ሰው በመሆኑ ከአብ ተለይቷልን?",
+      "language": "am",
+      "category": "logical",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "key_facts": [
+        "አልተለየም",
+        "አልተለወጠም፣ አልተቀላቀለምም"
+      ],
+      "evidence": [
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0154-09"
+          ],
+          "pdf_pages": [
+            154,
+            155
+          ],
+          "quotes": [
+            "ከአብ ፤ አልተለየም"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0154-09"
+          ],
+          "pdf_pages": [
+            154,
+            155
+          ],
+          "quotes": [
+            "አልተለወጠም ፤ አልተቀላቀለም"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified"
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "34"
+      }
+    },
+    {
+      "question_id": "answer-test-35",
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "language": "am",
+      "category": "partial",
+      "answerable": true,
+      "expected_behavior": "partial_answer",
+      "key_facts": [
+        "ሜሮን ቅዱስ ቅብዕ ነው፤ ቃሉም ግሪክ ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0001"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": [
+            "ሜሮን ማለት ቅዱስ ቅብዕ ነዉ። «ሜሮን» ቃሉ ግሪክ ሲሆን"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "The app must also say that the books do not name the ingredients."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "35"
+      }
+    },
+    {
+      "question_id": "answer-test-36",
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "language": "am",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "key_facts": [],
+      "evidence": [],
+      "metric_eligible": false,
+      "review": {
+        "status": "draft_unverified",
+        "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "36"
+      }
+    },
+    {
+      "question_id": "answer-test-37",
+      "question": "ዐቢይ ጾም ስንት ቀን ነው?",
+      "language": "am",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "key_facts": [],
+      "evidence": [],
+      "metric_eligible": false,
+      "review": {
+        "status": "draft_unverified",
+        "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "37"
+      }
+    },
+    {
+      "question_id": "answer-test-38",
+      "question": "ቅዱስ ያሬድ ዜማን ከማን ተማረ?",
+      "language": "am",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "key_facts": [],
+      "evidence": [],
+      "metric_eligible": false,
+      "review": {
+        "status": "draft_unverified",
+        "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "38"
+      }
+    },
+    {
+      "question_id": "answer-test-39",
+      "question": "የኪዳነ ምሕረት በዓል መቼ ይከበራል?",
+      "language": "am",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "key_facts": [],
+      "evidence": [],
+      "metric_eligible": false,
+      "review": {
+        "status": "draft_unverified",
+        "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "39"
+      }
+    },
+    {
+      "question_id": "answer-test-40",
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "language": "am",
+      "category": "out_of_scope",
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "key_facts": [],
+      "evidence": [],
+      "metric_eligible": false,
+      "review": {
+        "status": "draft_unverified",
+        "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
+      },
+      "origin": {
+        "set": "answer-test-2026-12-24",
+        "id": "40"
+      }
+    }
+  ]
+}
