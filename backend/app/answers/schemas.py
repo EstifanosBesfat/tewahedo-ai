@@ -71,8 +71,8 @@ class AnswerGenerationRequest(BaseModel):
     question: str = Field(min_length=1)
     language: Literal["am", "en"] = "am"
     passages: list[SourcePassage]
-    # Passages that share words with the question, sent after the usual passages.
-    word_matches: list[SourcePassage] = Field(default_factory=list)
+    # More of the best passages by meaning and by words, sent after the usual ones.
+    more_passages: list[SourcePassage] = Field(default_factory=list)
     # A whole book part for a list question, sent before the other passages.
     section: list[SourcePassage] = Field(default_factory=list)
     contradictory: bool = False

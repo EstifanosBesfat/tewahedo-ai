@@ -39,6 +39,7 @@ from app.answers.schemas import (
     DraftSource,
     GeneratedAnswer,
 )
+from app.answers.sections import is_reason_question
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 DEFAULT_TIMEOUT_SECONDS = 60.0
@@ -202,7 +203,7 @@ class GeminiAnswerProvider:
         # The part goes first: after other passages, the model skipped most of its points.
         ordered = {
             passage.parent_chunk_id: passage
-            for passage in [*request.section, *selected, *request.word_matches]
+            for passage in [*request.section, *selected, *request.more_passages]
         }
         limited = request.model_copy(update={"passages": list(ordered.values())})
         draft = self._draft_from_model(limited)
@@ -308,10 +309,38 @@ _SECTION_SCHEMA = {
 }
 
 
+REASONS_PROMPT = """The question asks for reasons, benefits, or results. Before you answer, go through every passage in the order given and add one item to findings for each of them, with its parent_chunk_id. In reasons, list every distinct reason in that passage for exactly what is asked, or leave it empty. Passages may name the same person or act with other words, so match by meaning. A sentence that says why the thing must be so is a reason, and so is what is gained by it. Then write answer_text as clear sentences that include every distinct reason in findings once, and cite every passage they came from.
+In these books የንስሐ አባት, መምህረ ንስሐ, አበ ነፍስ and ካህን name the same role in confession.
+"""
+# Findings come first and are not shown: they make the model read every passage.
+_REASONS_SCHEMA = {
+    **_ANSWER_SCHEMA,
+    "properties": {
+        "findings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "parent_chunk_id": {"type": "string"},
+                    "reasons": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["parent_chunk_id", "reasons"],
+            },
+        },
+        **_ANSWER_SCHEMA["properties"],
+    },
+    "required": ["findings", *_ANSWER_SCHEMA["required"]],
+}
+
+
 def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
     """Build one generateContent body. Page numbers stay out of the prompt."""
 
-    system = GEMINI_SYSTEM_PROMPT + (SECTION_PROMPT if request.section else "")
+    system, schema, temperature = GEMINI_SYSTEM_PROMPT, _ANSWER_SCHEMA, 0.5
+    if request.section:
+        system, schema, temperature = system + SECTION_PROMPT, _SECTION_SCHEMA, 0
+    elif is_reason_question(request.question):
+        system, schema, temperature = system + REASONS_PROMPT, _REASONS_SCHEMA, 0
     return {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [
@@ -319,10 +348,10 @@ def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
         ],
         "generationConfig": {
             # At 0.5 the model sometimes listed 2 of 12 points from a long part.
-            "temperature": 0 if request.section else 0.5,
+            "temperature": temperature,
             "maxOutputTokens": MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
-            "responseJsonSchema": _SECTION_SCHEMA if request.section else _ANSWER_SCHEMA,
+            "responseJsonSchema": schema,
             "thinkingConfig": {"thinkingLevel": "low"},
         },
     }
@@ -386,6 +415,7 @@ def _parse_answer_json(content: str) -> AnswerDraft:
     try:
         payload = json.loads(content)
         sources = [DraftSource.model_validate(item) for item in payload["sources"]]
+        payload.pop("findings", None)
         points = [str(point).strip() for point in payload.pop("points", None) or []]
         if points and not payload.get("abstained"):
             opening = str(payload["answer_text"]).strip()

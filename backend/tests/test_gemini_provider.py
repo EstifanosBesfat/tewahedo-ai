@@ -471,11 +471,23 @@ def test_points_become_one_line_each() -> None:
     assert answer.answer_text.split("\n")[1:] == ["- አንድ - ሁለት", "- ሦስት"]
 
 
-def test_word_matches_are_added_once_after_the_usual_passages() -> None:
+def test_more_passages_are_added_once_after_the_usual_passages() -> None:
     extra = _passage().model_copy(update={"parent_chunk_id": "book:chunk-0193"})
     client = FakeGemini(_gemini_payload(_model_json()))
     provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
-    provider.generate(_request().model_copy(update={"word_matches": [_passage(), extra]}))
+    provider.generate(_request().model_copy(update={"more_passages": [_passage(), extra]}))
     prompt = client.calls[0]["body"]["contents"][0]["parts"][0]["text"]
     assert prompt.count("parent_chunk_id: ") == 2
     assert prompt.index("10commandments:chunk-0032") < prompt.index("book:chunk-0193")
+
+
+def test_a_why_question_reads_every_passage_first() -> None:
+    reply = json.loads(_model_json())
+    reply["findings"] = [{"parent_chunk_id": "10commandments:chunk-0032", "reasons": ["የተደበቀ"]}]
+    client = FakeGemini(_gemini_payload(json.dumps(reply)))
+    provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
+    answer = provider.generate(_request().model_copy(update={"question": "መናዘዝ ለምን አስፈለገ?"}))
+    config = client.calls[0]["body"]["generationConfig"]
+    assert list(config["responseJsonSchema"]["properties"])[0] == "findings"
+    assert config["temperature"] == 0
+    assert "የተደበቀ" not in answer.answer_text

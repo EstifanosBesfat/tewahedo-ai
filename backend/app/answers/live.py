@@ -34,8 +34,11 @@ from app.sources.registry import SourceRegistry
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = BACKEND_ROOT / "data" / "processed"
 REGISTRY_PATH = BACKEND_ROOT / "data" / "sources" / "documents.json"
-SEARCH_TOP_K = 20
-WORD_MATCHES = 3
+SEARCH_TOP_K = 60
+MEANING_MATCHES = 8
+WORD_MATCHES = 8
+# A whole book part is long already, so it gets fewer extra passages.
+WORD_MATCHES_WITH_SECTION = 3
 # The three-book index in app.retrieval.runtime stays the evaluation baseline.
 LIVE_VECTOR_STORE_PATH = BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-6-books"
 
@@ -119,9 +122,13 @@ def answer_live_question(question: str) -> GeneratedAnswer:
 
     started = time.perf_counter()
     hits = service.search(cleaned, top_k=SEARCH_TOP_K)
-    passages = passages_from_search_results(hits, corpus)
+    ranked = passages_from_search_results(hits, corpus, width=MEANING_MATCHES)
+    passages = ranked[:5]
     section = _whole_section(cleaned, passages, corpus, service)
-    word_matches = _word_matches(cleaned, corpus, service)
+    word_matches = _word_matches(
+        cleaned, corpus, service, WORD_MATCHES_WITH_SECTION if section else WORD_MATCHES
+    )
+    more_passages = word_matches if section else [*ranked, *word_matches]
     searched = time.perf_counter()
     answer = provider.generate(
         AnswerGenerationRequest(
@@ -130,7 +137,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
             language="am",
             passages=passages,
             section=section,
-            word_matches=word_matches,
+            more_passages=more_passages,
         )
     )
     logger.info(
@@ -139,7 +146,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
         "search_s=%.2f generate_s=%.2f",
         len(cleaned),
         len(hits),
-        [passage.parent_chunk_id for passage in passages],
+        [passage.parent_chunk_id for passage in ranked],
         [passage.parent_chunk_id for passage in word_matches],
         f"{section[0].parent_chunk_id}+{len(section)}" if section else None,
         [citation.parent_chunk_id for citation in answer.citations],
@@ -154,13 +161,14 @@ def _word_matches(
     question: str,
     corpus: ParentCorpus,
     service: RetrievalService,
+    limit: int,
 ) -> list[SourcePassage]:
     """Passages that share words with the question. They never replace the others."""
 
     global _words
     if _words is None:
         _words = WordIndex(service.vector_store.texts())
-    parent_ids = _words.parents(question, WORD_MATCHES)
+    parent_ids = _words.parents(question, limit)
     return [corpus.passage(rank, item, []) for rank, item in enumerate(parent_ids, start=1)]
 
 

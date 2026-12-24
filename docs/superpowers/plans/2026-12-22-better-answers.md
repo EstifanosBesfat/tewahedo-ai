@@ -26,6 +26,16 @@ or the three small tracked books. It cannot check live answers.
   leaves out that the priest is የእግዚአብሔር እንደራሴ (yeniseha-hiywet chunk 0193).
 - Key order in the reply schema matters. With `points` last, Gemini gave 1 point; first, all 12.
 
+## Status on 24 December
+- **Step 1: done, checked live.** 8 + 8 passages. Questions that send a whole book part keep 3 + 3.
+- **Step 2: better, not finished.** For "why" and benefit questions, Gemini first notes the reasons in
+  each passage (hidden), then writes the answer. Answers now join 2 or 3 pages. The እንደራሴ reason
+  appeared in 1 of 3 tries for the lead's exact question, although the passage is sent every time;
+  it appears when the question says ካህን. flash-lite does not read every passage reliably.
+- 8 questions were asked in the running app; all used the right page, and the one outside the books
+  was declined.
+- Steps 3 to 6: not started.
+
 ## Rules
 - The Groq path and the evaluation baseline stay unchanged.
 - At most one Gemini request per question. Never log question text or the key.

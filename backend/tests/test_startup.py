@@ -112,7 +112,7 @@ def test_answer_logs_outcome_but_never_the_question(
     monkeypatch.setattr(live, "_service", _FakeService())
     monkeypatch.setattr(live, "_provider", _FakeProvider())
     monkeypatch.setattr(live, "_words", None)
-    monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus: [])
+    monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus, width: [])
     question = "ሜሮን ምንድን ነዉ?"
     with caplog.at_level(logging.INFO, logger="tewahedo"):
         answer = live.answer_live_question(question)
