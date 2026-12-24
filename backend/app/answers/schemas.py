@@ -64,6 +64,21 @@ class DraftSource(BaseModel):
     quotes: list[str]
 
 
+class DraftPoint(BaseModel):
+    """One point of a list answer, with the model's copy of the words behind it."""
+
+    text: str = Field(min_length=1)
+    parent_chunk_id: str
+    quote: str
+
+
+class AnswerPoint(BaseModel):
+    """One point of a list. ``citation`` is null when its quote was not found."""
+
+    text: str = Field(min_length=1)
+    citation: Citation | None
+
+
 class AnswerGenerationRequest(BaseModel):
     """Question plus the passages a provider is allowed to use."""
 
@@ -99,6 +114,7 @@ class AnswerDraft(BaseModel):
     citation_role: Literal["supports_answer", "unresolved_evidence"]
     excerpts_by_parent_chunk_id: dict[str, str] | None = None
     sources: list[DraftSource] | None = None
+    points: list[DraftPoint] = Field(default_factory=list)
 
 
 class GeneratedAnswer(BaseModel):
@@ -117,6 +133,8 @@ class GeneratedAnswer(BaseModel):
     ]
     abstention_reason: str | None = None
     citations: list[Citation]
+    # Set for list answers. answer_text holds the same points as lines.
+    points: list[AnswerPoint] = Field(default_factory=list)
     supporting_parent_chunk_ids: list[str]
     rejected_citation_ids: list[str]
     discarded_answer_text: str | None = None

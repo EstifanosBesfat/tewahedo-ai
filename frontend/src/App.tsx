@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { askQuestion, type AnswerPayload } from "./api";
 import { books, pipeline, samples, score, scoredOn, type StageStatus } from "./progress";
-import { Sources } from "./Sources";
+import { Points, Sources } from "./Sources";
 
 const statusLabel: Record<StageStatus, string> = {
   done: "Done",
@@ -181,8 +181,17 @@ function AnswerCard({ answer }: { answer: AnswerPayload }) {
       ) : (
         <p className="text-sm font-semibold text-pine">Answer</p>
       )}
-      <p className="text-lg leading-relaxed whitespace-pre-line">{answer.answer_text}</p>
-      <Sources citations={answer.citations} />
+      {answer.points.length > 0 ? (
+        <>
+          <p className="text-lg leading-relaxed">{answer.answer_text.split("\n- ")[0]}</p>
+          <Points points={answer.points} />
+        </>
+      ) : (
+        <>
+          <p className="text-lg leading-relaxed whitespace-pre-line">{answer.answer_text}</p>
+          <Sources citations={answer.citations} />
+        </>
+      )}
       {answer.model_name !== null ? (
         <p className="text-xs text-ink/60">{answer.model_name}</p>
       ) : null}

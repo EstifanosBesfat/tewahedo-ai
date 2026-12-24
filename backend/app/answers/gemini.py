@@ -36,6 +36,7 @@ from app.answers.providers import (
 from app.answers.schemas import (
     AnswerDraft,
     AnswerGenerationRequest,
+    DraftPoint,
     DraftSource,
     GeneratedAnswer,
 )
@@ -45,6 +46,8 @@ DEFAULT_MODEL = "gemini-3.5-flash"
 DEFAULT_TIMEOUT_SECONDS = 60.0
 # Amharic quotes take several tokens per word.
 MAX_OUTPUT_TOKENS = 4096
+# A long list carries a quote for every point.
+MAX_LIST_OUTPUT_TOKENS = 8192
 MAX_ATTEMPTS = 3
 MAX_RETRY_WAIT_SECONDS = 15.0
 _MODEL_ID = re.compile(r"[A-Za-z0-9._-]{1,128}")
@@ -296,13 +299,27 @@ class GeminiHttpClient:
         return payload
 
 
-SECTION_PROMPT = """The passages include one whole part of a book, in reading order. If that part answers the question with a list of points, name every point once, in the book's order. Put each point in points, in a few words of your own, and only a short opening phrase in answer_text. Look for numbered headings, which scanning may have misspelled. Ignore the part if it does not answer the question; then points is empty and answer_text holds the whole answer.
+SECTION_PROMPT = """The passages include one whole part of a book, in reading order. The question asks for a list. Name every point that part gives in answer to it once, in the book's order. Put each point in points: text says it in a few words of your own, parent_chunk_id is the passage where the book gives that point, and quote is its heading or first sentence copied from that passage letter for letter. Put only a short opening phrase in answer_text. Look for numbered headings, which scanning may have misspelled. Go through the part from its first passage to its last before you write anything else, and add every point you meet. points is never empty unless you abstain. If the part gives no numbered points for the question, use the separate things the passages say in answer to it.
 """
 _SECTION_SCHEMA = {
     **_ANSWER_SCHEMA,
     # Gemini writes keys in this order. With points last, it stopped after one point.
     "properties": {
-        "points": {"type": "array", "items": {"type": "string"}},
+        # A list is required: when it could be empty, it sometimes was.
+        "points": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+                "type": "object",
+                # The book's own heading comes first: with text first, a list was skipped.
+                "properties": {
+                    "parent_chunk_id": {"type": "string"},
+                    "quote": {"type": "string"},
+                    "text": {"type": "string"},
+                },
+                "required": ["parent_chunk_id", "quote", "text"],
+            },
+        },
         **_ANSWER_SCHEMA["properties"],
     },
     "required": [*_ANSWER_SCHEMA["required"], "points"],
@@ -349,7 +366,7 @@ def completion_body(request: AnswerGenerationRequest) -> dict[str, object]:
         "generationConfig": {
             # At 0.5 the model sometimes listed 2 of 12 points from a long part.
             "temperature": temperature,
-            "maxOutputTokens": MAX_OUTPUT_TOKENS,
+            "maxOutputTokens": MAX_LIST_OUTPUT_TOKENS if request.section else MAX_OUTPUT_TOKENS,
             "responseMimeType": "application/json",
             "responseJsonSchema": schema,
             "thinkingConfig": {"thinkingLevel": "low"},
@@ -416,10 +433,12 @@ def _parse_answer_json(content: str) -> AnswerDraft:
         payload = json.loads(content)
         sources = [DraftSource.model_validate(item) for item in payload["sources"]]
         payload.pop("findings", None)
-        points = [str(point).strip() for point in payload.pop("points", None) or []]
-        if points and not payload.get("abstained"):
+        listed = payload.pop("points", None) or []
+        # An abstention still fills the required list, with nothing worth showing.
+        points = [] if payload.get("abstained") else [DraftPoint.model_validate(p) for p in listed]
+        if points:
             opening = str(payload["answer_text"]).strip()
-            payload["answer_text"] = "\n".join([opening, *(f"- {point}" for point in points)])
+            payload["answer_text"] = "\n".join([opening, *(f"- {point.text.strip()}" for point in points)])
         payload["cited_parent_chunk_ids"] = [item.parent_chunk_id for item in sources]
         draft = parse_model_json(json.dumps(payload))
     except GroqAnswerError as exc:
@@ -429,7 +448,7 @@ def _parse_answer_json(content: str) -> AnswerDraft:
     if draft.abstention_code == "missing_evidence":
         # Passages that do not answer the question are not sources for it.
         sources = []
-    return draft.model_copy(update={"sources": sources})
+    return draft.model_copy(update={"sources": sources, "points": points})
 
 
 def _visible_text(payload: dict[str, object]) -> tuple[str, str | None]:

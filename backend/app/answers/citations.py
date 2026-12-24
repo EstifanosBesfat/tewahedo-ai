@@ -7,8 +7,10 @@ from typing import Literal
 
 from app.answers.quotes import find_span
 from app.answers.schemas import (
+    AnswerPoint,
     AutomaticChecks,
     Citation,
+    DraftPoint,
     DraftSource,
     EvidenceAssessment,
     GeneratedAnswer,
@@ -65,6 +67,44 @@ def resolve_sources(
             )
         )
     return citations[:MAX_SOURCES], rejected
+
+
+def resolve_points(
+    points: Sequence[DraftPoint],
+    passages: Sequence[SourcePassage],
+) -> list[AnswerPoint]:
+    """Give each point the place in the book where its quote stands.
+
+    A quote may stand just before or after the named passage, because one
+    paragraph can be split between two. A point whose quote is in none of
+    them keeps no citation, so the reader can see that it is unproven.
+    """
+
+    position = {passage.parent_chunk_id: index for index, passage in enumerate(passages)}
+    resolved: list[AnswerPoint] = []
+    for point in points:
+        index = position.get(point.parent_chunk_id)
+        citation = None
+        for place in () if index is None else (index, index - 1, index + 1):
+            if not 0 <= place < len(passages):
+                continue
+            passage = passages[place]
+            span = find_span(point.quote, passage.text)
+            if passage.document_id != passages[index].document_id or span is None:
+                continue
+            citation = Citation(
+                document_id=passage.document_id,
+                source_filename=passage.source_filename,
+                parent_chunk_id=passage.parent_chunk_id,
+                page_start=passage.page_start,
+                page_end=passage.page_end,
+                excerpt=passage.text,
+                role="supports_answer",
+                quotes=[passage.text[span[0] : span[1]]],
+            )
+            break
+        resolved.append(AnswerPoint(text=point.text, citation=citation))
+    return resolved
 
 
 def resolve_citations(

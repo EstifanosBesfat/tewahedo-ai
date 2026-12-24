@@ -34,7 +34,14 @@ or the three small tracked books. It cannot check live answers.
   it appears when the question says ካህን. flash-lite does not read every passage reliably.
 - 8 questions were asked in the running app; all used the right page, and the one outside the books
   was declined.
-- Steps 3 to 6: not started.
+- **Step 3: done, checked live.** For whole-part lists, each point carries its passage and the book's
+  heading. The app looks the heading up in that passage or the one before or after it, and opens that
+  page with the line highlighted. A point without a proven heading is marked, not hidden. The list is
+  required (at least 3 points): whenever it could be empty, some requests got one sentence, and a
+  single extra passage was enough to flip it. Required, 7 of 7 completed tries on 4 wordings gave
+  12 points, 11 or 12 of them proven. Lists from books without «ክፍል»
+  headings still show at most 3 overall sources.
+- Steps 4 to 6: not started.
 
 ## Rules
 - The Groq path and the evaluation baseline stay unchanged.

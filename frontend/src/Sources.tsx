@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { API_URL, type Citation, type PageView } from "./api";
+import { API_URL, type AnswerPoint, type Citation, type PageView } from "./api";
 
 const CONTEXT = 140;
 
@@ -28,17 +28,55 @@ export function Sources({ citations }: { citations: Citation[] }) {
   );
 }
 
-function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
+/** A list answer: each point opens the place in the book where it stands. */
+export function Points({ points }: { points: AnswerPoint[] }) {
+  return (
+    <ol className="flex flex-col gap-2" lang="am">
+      {points.map((point, index) => (
+        <PointRow key={`${index}-${point.text}`} point={point} rank={index + 1} />
+      ))}
+    </ol>
+  );
+}
+
+function PointRow({ point, rank }: { point: AnswerPoint; rank: number }) {
   const [open, setOpen] = useState(false);
+  const { citation } = point;
+  return (
+    <li className="rounded-xl border border-line bg-card px-4 py-3">
+      <p className="text-lg leading-relaxed">
+        {rank}. {point.text}
+      </p>
+      {citation === null ? (
+        <p className="mt-1 text-sm text-ink/80">ለዚህ ነጥብ የተረጋገጠ ጥቅስ በመጽሐፉ ውስጥ አልተገኘም።</p>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open}
+          className="mt-1 text-left text-sm font-semibold text-pine underline hover:text-gold"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "ምንጩን ደብቅ" : "ምንጩን አሳይ"} · {sourceName(citation)}
+        </button>
+      )}
+      {open && citation !== null ? <SourceDetails citation={citation} /> : null}
+    </li>
+  );
+}
+
+function sourceName(citation: Citation): string {
   const pages = citation.page_views.map((view) => view.page).join("፣ ");
+  const printed =
+    citation.printed_page_label !== null ? ` (የመጽሐፉ ገጽ ${citation.printed_page_label})` : "";
+  return `${citation.document_title ?? citation.document_id} · PDF ገጽ ${pages}${printed}`;
+}
+
+function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
   return (
     <li className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-semibold">
-          {rank}. {citation.document_title ?? citation.document_id} · PDF ገጽ {pages}
-          {citation.printed_page_label !== null
-            ? ` (የመጽሐፉ ገጽ ${citation.printed_page_label})`
-            : ""}
+          {rank}. {sourceName(citation)}
         </p>
         {citation.relevance !== null ? (
           <span
@@ -52,6 +90,15 @@ function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
           </span>
         ) : null}
       </div>
+      <SourceDetails citation={citation} />
+    </li>
+  );
+}
+
+function SourceDetails({ citation }: { citation: Citation }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="text-sm">
       <p className="mt-2 text-base leading-loose whitespace-pre-line text-ink/80">
         {markQuotes(citation.excerpt, citation.quotes)}
       </p>
@@ -76,7 +123,7 @@ function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
       {open
         ? citation.page_views.map((view) => <PagePicture key={view.page} view={view} />)
         : null}
-    </li>
+    </div>
   );
 }
 

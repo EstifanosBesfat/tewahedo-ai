@@ -110,6 +110,11 @@ class CitationResponse(BaseModel):
     page_views: list[PageView]
 
 
+class PointResponse(BaseModel):
+    text: str
+    citation: CitationResponse | None
+
+
 class DocumentSummary(BaseModel):
     document_id: str
     title: str | None
@@ -126,6 +131,7 @@ class AnswerResponse(BaseModel):
     abstention_code: str
     model_name: str | None
     citations: list[CitationResponse]
+    points: list[PointResponse]
 
 
 def _answer_response(answer: GeneratedAnswer) -> AnswerResponse:
@@ -135,6 +141,13 @@ def _answer_response(answer: GeneratedAnswer) -> AnswerResponse:
         abstention_code=answer.abstention_code,
         model_name=answer.model_name,
         citations=[_citation_response(citation) for citation in answer.citations],
+        points=[
+            PointResponse(
+                text=point.text,
+                citation=_citation_response(point.citation) if point.citation else None,
+            )
+            for point in answer.points
+        ],
     )
 
 

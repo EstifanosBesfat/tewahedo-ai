@@ -452,23 +452,40 @@ def test_a_whole_section_is_sent_before_the_usual_passages() -> None:
     assert prompt.index("book:chunk-0010") < prompt.index("10commandments:chunk-0032")
     keys = list(with_section["generationConfig"]["responseJsonSchema"]["properties"])
     assert keys[0] == "points"
+    point = with_section["generationConfig"]["responseJsonSchema"]["properties"]["points"]["items"]
+    assert list(point["properties"]) == ["parent_chunk_id", "quote", "text"]
+    assert with_section["generationConfig"]["responseJsonSchema"]["properties"]["points"]["minItems"] == 3
     assert "points" not in without["generationConfig"]["responseJsonSchema"]["properties"]
-    assert "name every point" in with_section["systemInstruction"]["parts"][0]["text"]
-    assert "name every point" not in without["systemInstruction"]["parts"][0]["text"]
+    assert "Name every point" in with_section["systemInstruction"]["parts"][0]["text"]
+    assert "Name every point" not in without["systemInstruction"]["parts"][0]["text"]
     assert with_section["generationConfig"]["temperature"] == 0
     assert without["generationConfig"]["temperature"] == 0.5
 
 
-def test_points_become_one_line_each() -> None:
-    reply = json.loads(_model_json())
-    reply["points"] = ["አንድ - ሁለት", "ሦስት"]
+def test_each_point_gets_its_own_proven_source() -> None:
+    second = _passage().model_copy(
+        update={"parent_chunk_id": "10commandments:chunk-0033", "text": "፪. ምክንያትን ማስወገድ ይገባል"}
+    )
+    named = "10commandments:chunk-0032"
+    reply = json.loads(_model_json(sources=[]))
+    reply["points"] = [
+        {"text": "አንድ - ሁለት", "parent_chunk_id": named, "quote": "ሰንበትን የማክበር ትእዛዝ"},
+        {"text": "ቀጣይ", "parent_chunk_id": named, "quote": "ምክንያትን ማስወገድ"},
+        {"text": "የሌለ", "parent_chunk_id": named, "quote": "በመጽሐፉ ውስጥ የማይገኝ ቃል"},
+        {"text": "እንግዳ", "parent_chunk_id": "book:chunk-9999", "quote": "ሰንበትን የማክበር ትእዛዝ"},
+    ]
     provider = GeminiAnswerProvider(
         api_key=FAKE_KEY,
         model_name="gemini-3.8-flash",
         client=FakeGemini(_gemini_payload(json.dumps(reply))),
     )
-    answer = provider.generate(_request())
-    assert answer.answer_text.split("\n")[1:] == ["- አንድ - ሁለት", "- ሦስት"]
+    answer = provider.generate(_request([_passage(), second]))
+    assert answer.answer_text.split("\n")[1:3] == ["- አንድ - ሁለት", "- ቀጣይ"]
+    found = [point.citation and point.citation.parent_chunk_id[-4:] for point in answer.points]
+    assert found == ["0032", "0033", None, None]
+    assert answer.points[1].citation.quotes == ["ምክንያትን ማስወገድ"]
+    assert [c.parent_chunk_id[-4:] for c in answer.citations] == ["0032", "0033"]
+    assert not answer.abstained
 
 
 def test_more_passages_are_added_once_after_the_usual_passages() -> None:
@@ -491,3 +508,12 @@ def test_a_why_question_reads_every_passage_first() -> None:
     assert list(config["responseJsonSchema"]["properties"])[0] == "findings"
     assert config["temperature"] == 0
     assert "የተደበቀ" not in answer.answer_text
+
+
+def test_an_abstention_shows_no_points() -> None:
+    reply = json.loads(_model_json(sources=[], abstained=True, abstention_code="missing_evidence"))
+    reply["points"] = [{"text": "", "parent_chunk_id": "", "quote": ""}] * 3
+    client = FakeGemini(_gemini_payload(json.dumps(reply)))
+    provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
+    answer = provider.generate(_request())
+    assert answer.abstained and answer.points == [] and "- " not in answer.answer_text

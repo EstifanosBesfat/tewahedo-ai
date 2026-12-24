@@ -21,12 +21,19 @@ export type Citation = {
   page_views: PageView[];
 };
 
+/** ``citation`` is null when the point's quote was not found in the book. */
+export type AnswerPoint = {
+  text: string;
+  citation: Citation | null;
+};
+
 export type AnswerPayload = {
   answer_text: string;
   abstained: boolean;
   abstention_code: string;
   model_name: string | null;
   citations: Citation[];
+  points: AnswerPoint[];
 };
 
 type ErrorBody = {

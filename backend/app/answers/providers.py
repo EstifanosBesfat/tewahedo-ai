@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import Literal, Protocol
 
-from app.answers.citations import resolve_citations, resolve_sources
+from app.answers.citations import resolve_citations, resolve_points, resolve_sources
 from app.answers.schemas import (
     AnswerDraft,
     AnswerGenerationRequest,
@@ -188,6 +188,11 @@ class ConfiguredAnswerProvider:
                 draft.citation_role,
                 draft.excerpts_by_parent_chunk_id,
             )
+        points = [] if draft.abstained else resolve_points(draft.points, request.passages)
+        if not citations:
+            # The points carry the proof, so a missing overall source is no reason to refuse.
+            proven = {p.citation.parent_chunk_id: p.citation for p in points if p.citation}
+            citations = list(proven.values())
         if rejected or (not draft.abstained and not citations):
             return GeneratedAnswer(
                 question_id=request.question_id,
@@ -218,6 +223,7 @@ class ConfiguredAnswerProvider:
             abstention_code=draft.abstention_code,
             abstention_reason=None if not draft.abstained else draft.answer_text,
             citations=citations,
+            points=points,
             supporting_parent_chunk_ids=supporting,
             rejected_citation_ids=[],
             provider_name=self.provider_name,

@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 from app.answers.gemini import GeminiAnswerError, GeminiConfigError
-from app.answers.schemas import Citation, GeneratedAnswer
+from app.answers.schemas import AnswerPoint, Citation, GeneratedAnswer
 from app.main import app
 
 
@@ -62,6 +62,20 @@ def test_create_answer_returns_text_and_citations(monkeypatch) -> None:
             ],
         }
     ]
+
+
+def test_each_point_carries_its_own_source(monkeypatch) -> None:
+    answer = _answer()
+    points = [
+        AnswerPoint(text="አንድ", citation=answer.citations[0]),
+        AnswerPoint(text="ሁለት", citation=None),
+    ]
+    listed = answer.model_copy(update={"points": points})
+    monkeypatch.setattr("app.main.answer_live_question", lambda question: listed)
+    body = TestClient(app).post("/answers", json={"question": "ምን ምን ናቸው?"}).json()
+    assert [point["text"] for point in body["points"]] == ["አንድ", "ሁለት"]
+    assert body["points"][0]["citation"]["pdf_url"] == "/documents/meron/file#page=1"
+    assert body["points"][1]["citation"] is None
 
 
 def test_create_answer_rejects_a_blank_question() -> None:
