@@ -1,6 +1,6 @@
 {
-  "version": "answer-test-draft-2026-12-24",
-  "notes": "Drafted by Claude from the books; not reviewed by a person yet, so not ground truth. key_facts are the points a good answer must include; evidence[i] is the quote behind key_facts[i].",
+  "version": "answer-test-2026-12-24",
+  "notes": "Drafted by Claude from the books and reviewed by the project owner on 2026-12-24. Only questions marked verified are ground truth. key_facts are the points a good answer must include; evidence[i] is the quote behind key_facts[i].",
   "questions": [
     {
       "question_id": "answer-test-01",
@@ -172,7 +172,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -325,7 +327,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -341,6 +345,7 @@
       "expected_behavior": "answer",
       "key_facts": [
         "ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ፤ በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ይናዘዛል",
+        "ይህም እግዚአብሔር ለካህኑ በሰጠው ሥልጣን መሠረት ነው (ማቴ. 16፥19፤ ዮሐ. 20፥23)",
         "ተነሳሒው የንጽሕና ማረጋገጫና ሥጋ ወደሙን ለመቀበል ፈቃድ ያገኛል",
         "ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚረዳው መንፈሳዊ ኃይልና በረከት ያገኛል"
       ],
@@ -355,6 +360,19 @@
           ],
           "quotes": [
             "ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ … በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ይናዘዛል"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0042"
+          ],
+          "pdf_pages": [
+            18,
+            19
+          ],
+          "quotes": [
+            "ይህም ለካህኑ በተሰጠው ሥልጣን መሠረት ነው"
           ]
         },
         {
@@ -384,7 +402,8 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added the priest's authority as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -443,7 +462,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -503,7 +524,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -519,6 +542,7 @@
       "expected_behavior": "answer",
       "key_facts": [
         "አይባልም",
+        "ምክንያቱም ከኃጢአት የተቆጠበው ሕጉን ለመጠበቅ ብሎ እንጂ ኃጢአትን ጠልቶ አይደለም፤ የኃጢአት ፍቅር በልቡ ቀርቷል",
         "ንስሐው ልቡናው ከኃጢአት እስኪነጻ ድረስ መሆን አለበት"
       ],
       "evidence": [
@@ -543,13 +567,26 @@
             9
           ],
           "quotes": [
+            "የእግዚአብሔርን ሕግ ለመጠበቅ ብሎ ነው እንጂ … ኃጢአትን ጠልቶ አይደለምና በልቡናው የኃጢአት ፍቅር ቅሪት እያለ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0015"
+          ],
+          "pdf_pages": [
+            9
+          ],
+          "quotes": [
             "ንስሐው ልቡናው ከኃጢአት እስኪነጻ ድረስ መሆን አለበት"
           ]
         }
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added the reason as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -595,7 +632,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -667,7 +706,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -684,7 +725,8 @@
       "key_facts": [
         "አይበቃም",
         "የሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት",
-        "ምሳሌው ዘኬዎስ ነው፤ አራት እጥፍ እመልሳለሁ ብሏል"
+        "ምክንያቱም ኃጢአት ከእግዚአብሔር ያጣላል፣ ሰውንም ይበድላል፤ ስለዚህ የደረሰውን ጉዳት መካስ ይገባል",
+        "ምሳሌው ቀራጩ ዘኬዎስ ነው፤ የበደለውን መካስ እንደሚገባው ስላወቀ አራት እጥፍ እመልሳለሁ አለ"
       ],
       "evidence": [
         {
@@ -720,13 +762,26 @@
             79
           ],
           "quotes": [
-            "ቀራጩ ዘኬዎስ ነው … አራት እጥፍ እመ ልሳለሁ"
+            "የኃጢአት ውጤቱ ከእግዚአብሔር መጣላትና ሰውንም መበደል ነው … የደረሰውን ጉዳት መካስ"
+          ]
+        },
+        {
+          "document_id": "yeniseha-hiywet",
+          "chunk_ids": [
+            "yeniseha-hiywet:chunk-0209"
+          ],
+          "pdf_pages": [
+            79
+          ],
+          "quotes": [
+            "ቀራጩ ዘኬዎስ ነው … አራት እጥፍ እመ ልሳለሁ … የበደለውን መካስ እንደሚገባው ዐው ቋልና"
           ]
         }
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added the reason and why Zacchaeus is the example as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -798,7 +853,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -860,7 +917,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -906,7 +965,8 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "No decision in the 2026-12-24 review."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -953,7 +1013,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -999,7 +1061,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1045,7 +1109,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1104,7 +1170,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "Written with ፆ instead of ጾ on purpose, to test spelling."
       },
       "origin": {
@@ -1139,7 +1207,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1198,7 +1268,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1244,7 +1316,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1259,8 +1333,8 @@
       "answerable": true,
       "expected_behavior": "answer",
       "key_facts": [
-        "በሰንበት ጒድጓድ የወደቀን በግ ማውጣት",
-        "ሰው ከበግ ይበልጣል"
+        "በሰንበት ጒድጓድ የወደቀ በግ ያለው ሰው በጉን ያወጣዋል",
+        "ሰው ከበግ ይበልጣል፤ ስለዚህ በሰንበት ሰውን መፈወስ ይገባል"
       ],
       "evidence": [
         {
@@ -1284,13 +1358,14 @@
             71
           ],
           "quotes": [
-            "እንግዲያማ ከበግ ይልቅ ሰው"
+            "በሰንበት በጎ ማድረግ ተፈቅዶአልን … እንግዲያማ ከበግ ይልቅ ሰው"
           ]
         }
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; explained the sheep comparison as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1305,11 +1380,24 @@
       "answerable": true,
       "expected_behavior": "answer",
       "key_facts": [
+        "ሰንበት ለሰው ዘር ሁሉ የተፈጠረች ናት፤ የእግዚአብሔር ሕግ ለሁሉም እኩል ነው",
         "አዎ፤ ጌታው ዐርፎ ሎሌው ቢሠራ አግባብ አይደለም",
         "እንስሳትም ማረፍ አለባቸው",
         "ምድርም በሰባተኛው ዓመት ታርፋለች"
       ],
       "evidence": [
+        {
+          "document_id": "10commandments",
+          "chunk_ids": [
+            "10commandments:chunk-0034"
+          ],
+          "pdf_pages": [
+            12
+          ],
+          "quotes": [
+            "የአግዚአብሔር ሕግ ለሁሉም እኩል ነው … ሰንበት ለሁሉም የሰው ዘር የተፈጠረች"
+          ]
+        },
         {
           "document_id": "10commandments",
           "chunk_ids": [
@@ -1349,7 +1437,8 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added that the Sabbath is given equally to all people as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1395,7 +1484,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1441,7 +1532,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1487,7 +1580,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1533,7 +1628,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1579,7 +1676,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1650,7 +1749,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1717,7 +1818,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1789,7 +1892,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1835,7 +1940,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1894,7 +2001,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1909,7 +2018,11 @@
       "answerable": true,
       "expected_behavior": "answer",
       "key_facts": [
-        "በገጽ፣ በአካልና በመልክ"
+        "በገጽ፣ በአካልና በመልክ",
+        "አብ ወላዲ ነው፤ ተወላዲ አይደለም",
+        "ወልድ ከአብ የተወለደ ነው፤ ተወላዲ እንጂ ወላዲ አይደለም",
+        "መንፈስ ቅዱስ ከአብ የሠረጸ ነው",
+        "በአካል ሦስት፣ በመለኮት አንድ ናቸው"
       ],
       "evidence": [
         {
@@ -1923,11 +2036,64 @@
           "quotes": [
             "ሦስትነት ፡ በገጽ ፤ በአካል ፤ በመልክ"
           ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0519-01"
+          ],
+          "pdf_pages": [
+            519,
+            520
+          ],
+          "quotes": [
+            "ወላዲ ፡ ነው ፤ ተወላዲ ፡ አይ ደለም"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0519-01"
+          ],
+          "pdf_pages": [
+            519,
+            520
+          ],
+          "quotes": [
+            "ወላዲ ፡ አይደለም ፤ ተወላዲ ፡ ነው ፡ እንጂ"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0519-01"
+          ],
+          "pdf_pages": [
+            519,
+            520
+          ],
+          "quotes": [
+            "መንፈስ ፡ ቅዱስም ፣ ከአብ ፡ የሠረጸ ፡ ነው"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
+            "haymanote-abew:p0519-01"
+          ],
+          "pdf_pages": [
+            519,
+            520
+          ],
+          "quotes": [
+            "በአካል ፡ሦስት ፤በመለኮት ፡አንድ"
+          ]
         }
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added what each person of the Trinity is called as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -1943,6 +2109,7 @@
       "expected_behavior": "answer",
       "key_facts": [
         "ሰውን ያድስ ዘንድ",
+        "ራሱን አዋርዶ እኛን ለማዳን ሰው ሆነ፤ ከቅድስት ድንግልም ነፍስንና ሥጋን ነሣ",
         "ሳይለወጥና ባሕርዩን ሳይለቅ ሰው ሆነ"
       ],
       "evidence": [
@@ -1961,6 +2128,19 @@
         {
           "document_id": "haymanote-abew",
           "chunk_ids": [
+            "haymanote-abew:p0268-06"
+          ],
+          "pdf_pages": [
+            268,
+            269
+          ],
+          "quotes": [
+            "ራሱን ፤ አዋርዶ ፤ እኛን ፡ ለማዳን ፤ ሰው ፡ እንደሆነ ፤ ከቅድስት ፤ ድንግልም"
+          ]
+        },
+        {
+          "document_id": "haymanote-abew",
+          "chunk_ids": [
             "haymanote-abew:p0141-06"
           ],
           "pdf_pages": [
@@ -1973,7 +2153,8 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "draft_unverified",
+        "note": "Reviewed 2026-12-24; added the explanation as asked. The new wording is not confirmed yet."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -2021,7 +2202,9 @@
       ],
       "metric_eligible": true,
       "review": {
-        "status": "draft_unverified"
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24"
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -2055,7 +2238,7 @@
       "metric_eligible": true,
       "review": {
         "status": "draft_unverified",
-        "note": "The app must also say that the books do not name the ingredients."
+        "note": "The app must also say that the books do not name the ingredients. Reviewer, 2026-12-24: it should also tell how meron is prepared and from which plants. No current book says this."
       },
       "origin": {
         "set": "answer-test-2026-12-24",
@@ -2073,7 +2256,9 @@
       "evidence": [],
       "metric_eligible": false,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
       },
       "origin": {
@@ -2092,7 +2277,9 @@
       "evidence": [],
       "metric_eligible": false,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
       },
       "origin": {
@@ -2111,7 +2298,9 @@
       "evidence": [],
       "metric_eligible": false,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
       },
       "origin": {
@@ -2130,7 +2319,9 @@
       "evidence": [],
       "metric_eligible": false,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
       },
       "origin": {
@@ -2149,7 +2340,9 @@
       "evidence": [],
       "metric_eligible": false,
       "review": {
-        "status": "draft_unverified",
+        "status": "verified",
+        "reviewed_by": "project owner",
+        "reviewed_on": "2026-12-24",
         "note": "A word search of all seven books found nothing on this. The app should say so and not answer from general knowledge."
       },
       "origin": {
