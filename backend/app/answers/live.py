@@ -115,16 +115,13 @@ def start_warm_up() -> threading.Thread:
     return thread
 
 
-def answer_live_question(question: str) -> GeneratedAnswer:
-    """Search the local index and ask Gemini, using the same path as the script."""
+def build_request(question: str) -> AnswerGenerationRequest:
+    """Search the local index and collect everything Gemini will read."""
 
     cleaned = question.strip()
     if not cleaned:
         raise ValueError("question must not be empty")
     corpus, service = _retrieval_resources()
-    provider = _answer_provider()
-
-    started = time.perf_counter()
     hits = service.search(cleaned, top_k=SEARCH_TOP_K)
     ranked = passages_from_search_results(hits, corpus, width=MEANING_MATCHES)
     passages = ranked[:5]
@@ -132,27 +129,35 @@ def answer_live_question(question: str) -> GeneratedAnswer:
     word_matches = _word_matches(
         cleaned, corpus, service, WORD_MATCHES_WITH_SECTION if section else WORD_MATCHES
     )
-    more_passages = word_matches if section else [*ranked, *word_matches]
-    searched = time.perf_counter()
-    answer = provider.generate(
-        AnswerGenerationRequest(
-            question_id="ad-hoc",
-            question=cleaned,
-            language="am",
-            passages=passages,
-            section=section,
-            nearby=[] if section else nearby_passages(passages, corpus),
-            more_passages=more_passages,
-        )
+    return AnswerGenerationRequest(
+        question_id="ad-hoc",
+        question=cleaned,
+        language="am",
+        passages=passages,
+        section=section,
+        nearby=[] if section else nearby_passages(passages, corpus),
+        more_passages=word_matches if section else [*ranked, *word_matches],
     )
+
+
+def answer_live_question(question: str) -> GeneratedAnswer:
+    """Search the local index and ask Gemini, using the same path as the script."""
+
+    if not question.strip():
+        raise ValueError("question must not be empty")
+    provider = _answer_provider()
+    started = time.perf_counter()
+    request = build_request(question)
+    searched = time.perf_counter()
+    answer = provider.generate(request)
+    section = request.section
     logger.info(
-        "answer question_chars=%d hits=%d passages=%s words=%s section=%s cited=%s "
+        "answer question_chars=%d passages=%s more=%s section=%s cited=%s "
         "abstention=%s "
         "search_s=%.2f generate_s=%.2f",
-        len(cleaned),
-        len(hits),
-        [passage.parent_chunk_id for passage in ranked],
-        [passage.parent_chunk_id for passage in word_matches],
+        len(request.question),
+        [passage.parent_chunk_id for passage in request.passages],
+        [passage.parent_chunk_id for passage in request.more_passages],
         f"{section[0].parent_chunk_id}+{len(section)}" if section else None,
         [citation.parent_chunk_id for citation in answer.citations],
         answer.abstention_code,

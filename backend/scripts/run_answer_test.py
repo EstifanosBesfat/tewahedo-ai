@@ -1,28 +1,46 @@
-"""Ask the running app the answer-test questions and save every reply.
+"""Ask the answer-test questions and save every reply.
 
-Each question costs one Gemini request. Progress is saved after every answer
-and finished questions are skipped, so a run stopped by Gemini's limit
-continues another day with the same command:
+Each try costs one Gemini request. Progress is saved after every answer and
+finished tries are skipped, so a run stopped by Gemini's limit continues
+another day with the same command.
+
+Ask the running app, exactly as a user would:
 
     python -m scripts.run_answer_test --out data/evaluation/<results>.json
+
+Or save the passages once with ``scripts.prepare_answer_test`` and answer from
+that file. The search model is then closed, which this laptop needs, and two
+versions of the instructions are compared on the same passages:
+
+    python -m scripts.run_answer_test --prepared data/exports/<file>.json \\
+        --tries 3 --workers 3 --out data/evaluation/<results>.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from app.answers.gemini import GeminiAnswerError, gemini_provider_from_env
+from app.answers.schemas import AnswerGenerationRequest
 from app.evaluation.gold import GoldQuestion, GoldSet
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = ROOT / "data" / "evaluation" / "answer-test-2026-12-24.json"
 # Registered, but not in the live index yet.
 NOT_LIVE = {"haymanote-abew"}
+
+
+class LimitReached(RuntimeError):
+    """Gemini or the app stopped answering. The message holds no question text."""
 
 
 def automatic_checks(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any]:
@@ -45,59 +63,137 @@ def runnable(question: GoldQuestion) -> bool:
     return not any(e.document_id in NOT_LIVE for e in question.evidence)
 
 
-def _ask(url: str, text: str) -> dict[str, Any]:
+def waiting_tries(
+    questions: Sequence[GoldQuestion],
+    results: Mapping[str, Any],
+    tries: int = 1,
+    only: Sequence[str] | None = None,
+) -> list[tuple[str, GoldQuestion]]:
+    """Tries still to ask, as (result key, question).
+
+    The first try keeps the plain question id. Every question gets one try
+    before any gets a second, so a run that stops early still covers them all.
+    """
+
+    chosen = [q for q in questions if runnable(q) and (only is None or q.question_id in only)]
+    keyed = [
+        (q.question_id if number == 1 else f"{q.question_id}#{number}", q)
+        for number in range(1, tries + 1)
+        for q in chosen
+    ]
+    return [(key, question) for key, question in keyed if key not in results]
+
+
+def saved_answer(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "question": question.question,
+        "model": reply["model_name"],
+        "answer_text": reply["answer_text"],
+        "abstained": reply["abstained"],
+        "cited": [c["parent_chunk_id"] for c in reply["citations"]],
+        "points": [
+            [p["text"], p["citation"]["parent_chunk_id"] if p["citation"] else None]
+            for p in reply["points"]
+        ],
+        "checks": automatic_checks(question, reply),
+    }
+
+
+def _ask_app(url: str, question: GoldQuestion) -> dict[str, Any]:
     request = urllib.request.Request(
         f"{url}/answers",
-        json.dumps({"question": text}).encode(),
+        json.dumps({"question": question.question}).encode(),
         {"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(request, timeout=200) as response:
-        return json.load(response)
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=200) as response:
+                reply = json.load(response)
+            # A whole book part is about 65,000 tokens, and Gemini also limits tokens a minute.
+            time.sleep(18 if reply["points"] else 5)
+            return reply
+        except urllib.error.HTTPError as exc:
+            if attempt:
+                raise LimitReached(f"HTTP {exc.code}") from exc
+            time.sleep(60)
+    raise LimitReached("no reply")
+
+
+def _ask_gemini(prepared: Mapping[str, Any], question: GoldQuestion) -> dict[str, Any]:
+    request = AnswerGenerationRequest.model_validate(prepared[question.question_id])
+    for attempt in range(3):
+        try:
+            return gemini_provider_from_env().generate(request).model_dump()
+        except GeminiAnswerError as exc:
+            if exc.code != "rate_limit" or attempt == 2:
+                raise LimitReached(exc.code) from exc
+            time.sleep(35)
+    raise LimitReached("no reply")
+
+
+def run(
+    waiting: Sequence[tuple[str, GoldQuestion]],
+    ask: Callable[[GoldQuestion], dict[str, Any]],
+    save: Callable[[str, dict[str, Any]], None],
+    workers: int,
+) -> list[str]:
+    """Ask every waiting try and save each reply. Returns why any were not answered."""
+
+    problems: list[str] = []
+    lock = threading.Lock()
+
+    def one(item: tuple[str, GoldQuestion]) -> None:
+        key, question = item
+        if problems:
+            return
+        try:
+            reply = ask(question)
+        except LimitReached as exc:
+            problems.append(f"{key}: {exc}")
+            return
+        with lock:
+            save(key, saved_answer(question, reply))
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(one, waiting))
+    return problems
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
     parser.add_argument("--url", default="http://127.0.0.1:8000")
-    parser.add_argument("--limit", type=int, default=None, help="most questions to ask now")
+    parser.add_argument("--prepared", type=Path, help="passages saved by prepare_answer_test")
+    parser.add_argument("--tries", type=int, default=1, help="times to ask each question")
+    parser.add_argument("--only", nargs="+", help="question ids to ask")
+    parser.add_argument("--limit", type=int, default=None, help="most tries to ask now")
+    parser.add_argument("--workers", type=int, default=1, help="only with --prepared")
     args = parser.parse_args()
 
-    gold = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8"))
+    gold = GoldSet.model_validate_json(args.questions.read_text(encoding="utf-8"))
     results: dict[str, Any] = (
         json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
     )
-    waiting = [q for q in gold.questions if runnable(q) and q.question_id not in results]
-    for question in waiting[: args.limit]:
-        for attempt in range(2):
-            try:
-                reply = _ask(args.url, question.question)
-                break
-            except urllib.error.HTTPError as exc:
-                print(question.question_id, "HTTP", exc.code, flush=True)
-                if attempt:
-                    print("Stopped. Run the same command later to continue.")
-                    return
-                time.sleep(60)
-        results[question.question_id] = {
-            "question": question.question,
-            "model": reply["model_name"],
-            "answer_text": reply["answer_text"],
-            "abstained": reply["abstained"],
-            "cited": [c["parent_chunk_id"] for c in reply["citations"]],
-            "points": [
-                [p["text"], p["citation"]["parent_chunk_id"] if p["citation"] else None]
-                for p in reply["points"]
-            ],
-            "checks": automatic_checks(question, reply),
-        }
+    if args.prepared:
+        prepared = json.loads(args.prepared.read_text(encoding="utf-8"))
+        ask, workers = (lambda q: _ask_gemini(prepared, q)), args.workers
+    else:
+        ask, workers = (lambda q: _ask_app(args.url, q)), 1
+
+    def save(key: str, answer: dict[str, Any]) -> None:
+        results[key] = answer
         args.out.write_text(
             json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        print(question.question_id, results[question.question_id]["checks"], flush=True)
-        # A whole book part is about 65,000 tokens, and Gemini also limits tokens a minute.
-        time.sleep(18 if reply["points"] else 5)
-    left = sum(runnable(q) and q.question_id not in results for q in gold.questions)
+        print(key, answer["checks"], flush=True)
+
+    waiting = waiting_tries(gold.questions, results, args.tries, args.only)
+    problems = run(waiting[: args.limit], ask, save, workers)
+    left = len(waiting_tries(gold.questions, results, args.tries, args.only))
     print(f"{len(results)} saved, {left} left")
+    if problems:
+        print("Stopped. Run the same command later to continue.", *problems, sep="\n")
 
 
 if __name__ == "__main__":

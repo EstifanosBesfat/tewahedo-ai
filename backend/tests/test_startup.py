@@ -121,6 +121,22 @@ def test_answer_logs_outcome_but_never_the_question(
     assert question not in caplog.text
 
 
+def test_passages_are_found_without_a_gemini_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An answer test saves its passages once, then closes the search model."""
+
+    def no_provider() -> None:
+        raise AssertionError("finding passages must not need a Gemini key")
+
+    monkeypatch.setattr(live, "gemini_provider_from_env", no_provider)
+    monkeypatch.setattr(live, "_corpus", object())
+    monkeypatch.setattr(live, "_service", _FakeService())
+    monkeypatch.setattr(live, "_words", None)
+    monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus, width: [])
+    request = live.build_request("  ሜሮን ምንድን ነዉ? ")
+    assert request.question == "ሜሮን ምንድን ነዉ?"
+    assert request.passages == [] and request.section == []
+
+
 def test_corpus_paths_come_from_the_registry(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
     import json
 

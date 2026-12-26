@@ -1,5 +1,11 @@
 from app.evaluation.gold import GoldSet
-from scripts.run_answer_test import QUESTIONS, automatic_checks, runnable
+from scripts.run_answer_test import (
+    QUESTIONS,
+    automatic_checks,
+    runnable,
+    saved_answer,
+    waiting_tries,
+)
 
 
 def _reply(abstained: bool, cited: list[str], point: str | None = None) -> dict:
@@ -28,3 +34,33 @@ def test_checks_and_question_file() -> None:
     assert wrong["cited_expected_passage"] is False and wrong["unproven_points"] == 1
     assert automatic_checks(listed, _reply(True, []))["declined_as_expected"] is False
     assert automatic_checks(declined, _reply(True, []))["declined_as_expected"] is True
+
+
+def test_every_question_gets_one_try_before_any_gets_a_second() -> None:
+    questions = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8")).questions[:2]
+    first, second = (q.question_id for q in questions)
+    assert [key for key, _ in waiting_tries(questions, {}, tries=2)] == [
+        first,
+        second,
+        f"{first}#2",
+        f"{second}#2",
+    ]
+    done = {first: {}, f"{second}#2": {}}
+    assert [key for key, _ in waiting_tries(questions, done, tries=2)] == [second, f"{first}#2"]
+
+
+def test_a_test_can_be_limited_to_some_questions() -> None:
+    questions = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8")).questions
+    waiting = waiting_tries(questions, {}, tries=1, only=["answer-test-14", "answer-test-16"])
+    assert [key for key, _ in waiting] == ["answer-test-14", "answer-test-16"]
+
+
+def test_a_question_without_expected_points_still_gets_saved() -> None:
+    """The lead's real questions arrive before anyone has written what a good answer holds."""
+
+    questions = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8")).questions
+    unlabelled = questions[13].model_copy(update={"key_facts": [], "evidence": []})
+    reply = {**_reply(False, ["other:chunk-1"]), "answer_text": "መልስ", "model_name": "m"}
+    saved = saved_answer(unlabelled, reply)
+    assert saved["checks"]["cited_expected_passage"] is None
+    assert saved["cited"] == ["other:chunk-1"]
