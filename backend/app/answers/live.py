@@ -33,11 +33,13 @@ from app.answers.sections import (
 from app.retrieval.runtime import create_bge_m3_service
 from app.retrieval.service import RetrievalService
 from app.retrieval.words import WordIndex
+from app.sources.corrections import CorrectionList
 from app.sources.registry import SourceRegistry
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = BACKEND_ROOT / "data" / "processed"
 REGISTRY_PATH = BACKEND_ROOT / "data" / "sources" / "documents.json"
+CORRECTIONS_PATH = BACKEND_ROOT / "data" / "sources" / "corrections.json"
 SEARCH_TOP_K = 60
 MEANING_MATCHES = 8
 WORD_MATCHES = 8
@@ -206,9 +208,10 @@ def _retrieval_resources() -> tuple[ParentCorpus, RetrievalService]:
             _state = "loading"
             try:
                 if _corpus is None:
-                    _corpus = ParentCorpus.load_many(
+                    stored = ParentCorpus.load_many(
                         corpus_paths(SourceRegistry.load(REGISTRY_PATH))
                     )
+                    _corpus = CorrectionList.load(CORRECTIONS_PATH).apply(stored)
                 if _service is None:
                     _service = create_bge_m3_service(persist_path=vector_store_path())
             except Exception:

@@ -16,7 +16,10 @@ from app.main import app
 
 
 @pytest.fixture(autouse=True)
-def fresh_live_state(monkeypatch: pytest.MonkeyPatch) -> None:
+def fresh_live_state(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    no_corrections = tmp_path / "corrections.json"
+    no_corrections.write_text('{"corrections": []}', encoding="utf-8")
+    monkeypatch.setattr(live, "CORRECTIONS_PATH", no_corrections)
     monkeypatch.setattr(live, "_corpus", None)
     monkeypatch.setattr(live, "_service", None)
     monkeypatch.setattr(live, "_provider", None)

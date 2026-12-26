@@ -84,6 +84,22 @@ class ParentCorpus:
         corpus._source_by_chunk = filenames
         return corpus
 
+    def with_texts(self, texts: Mapping[str, str]) -> "ParentCorpus":
+        """A copy that reads ``texts`` for the named chunks. This corpus is not changed."""
+
+        copy = ParentCorpus(
+            {
+                "document_id": self.document_id,
+                "source_filename": self.source_filename,
+                "chunks": [
+                    {**chunk, "text": texts.get(chunk_id, chunk["text"])}
+                    for chunk_id, chunk in self._chunks.items()
+                ],
+            }
+        )
+        copy._source_by_chunk = self._source_by_chunk
+        return copy
+
     def chunk_ids(self) -> list[str]:
         """Every parent chunk id, in reading order."""
 

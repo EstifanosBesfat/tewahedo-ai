@@ -1,0 +1,20 @@
+{
+  "corrections": [
+    {
+      "document_id": "meron",
+      "pdf_page": 1,
+      "old": "ከመንፈስ ቅዱስ መወስዱ",
+      "new": "ከመንፈስ ቅዱስ መወለዱ",
+      "status": "proposed",
+      "note": "Changes the meaning: the page says he is born of the Holy Spirit, the scan says he is taken from Him."
+    },
+    {
+      "document_id": "semaetinet-ayamlitachu",
+      "pdf_page": 22,
+      "old": "የቆሸሸ ሰው ንስሐ ቅርብ ነው",
+      "new": "የቆሸሸ ሰው ንስሐ ለመግባት ቅርብ ነው",
+      "status": "proposed",
+      "note": "The scan lost the word ለመግባት at the curved edge of the page."
+    }
+  ]
+}

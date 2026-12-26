@@ -33,3 +33,6 @@ backend/data/exports/
 
 # Highlight positions for books rebuilt from the PDF.
 backend/data/positions/books/
+
+# Questions from real people. This repository is public, so they stay on this computer.
+backend/data/private/
