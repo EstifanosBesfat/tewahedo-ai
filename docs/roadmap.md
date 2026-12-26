@@ -15,6 +15,7 @@ before/after numbers → keep, revise, or revert.
 | Reviewer | The project lead verifies gold answers now. Priests later. Every review records `reviewed_by` and a date. |
 | Priest answers | Collected into a dedicated "answered questions" book with numbered editions. The priest's name is shown if they agree, otherwise "anonymous clergy". |
 | Articles by approved writers | Decided 2026-12-26: a second church teacher, never the writer, approves every article before readers can see it. There are no exceptions. The article records who approved it and when. |
+| Purpose, and personal questions | Decided 2026-12-26: the app answers what the Tewahedo church teaches and shows the evidence, so readers see that the teaching is not from an AI. Questions about a person's own sin or marriage are answered the same way. The app never sends a message to a confessor, and never sends a reader to one instead of answering. |
 | AI output | Model answers never become sources. Only human-approved text is indexed. |
 | OCR text | Three layers: raw OCR (never edited, keeps line boxes), a correction patch file (page, line, old → new, reviewer, date), and normalized search-only text. Users see and cite corrected text. |
 | Ge'ez | Never translated freely by the LLM. Use the book's own Amharic translation when it has one, otherwise show the Ge'ez quote as it is. |
@@ -144,7 +145,6 @@ Lessons from M1 that change later milestones:
   - Show the writer's own words with a link to the whole article. Gemini chooses the article but does not rewrite it.
   - Writers name their sources (Bible, church fathers, books) and do not submit AI text.
   - Keep every version with its date. An article can be withdrawn, and writers who disagree are both shown.
-  - Questions about one person's own sin, marriage or health are sent to their confessor and not to an article.
 
 ### M10 — Admin upload
 - Upload, then OCR, then a review screen (quality, metadata), then approve, then index. Nothing goes live without approval.
