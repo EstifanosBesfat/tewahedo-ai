@@ -1,3 +1,5 @@
+import { errorNotice, type Notice } from "./messages";
+
 /** Boxes are [left, top, right, bottom] as fractions of the page. */
 export type PageView = {
   page: number;
@@ -36,14 +38,19 @@ export type AnswerPayload = {
   points: AnswerPoint[];
 };
 
-type ErrorBody = {
-  detail?: {
-    code?: string;
-    message?: string;
-  };
-};
+type ErrorBody = { detail?: { code?: string } };
 
 export const API_URL = "http://127.0.0.1:8000";
+
+/** Carries only a message that is safe and clear for the reader. */
+export class AskError extends Error {
+  readonly notice: Notice;
+
+  constructor(notice: Notice) {
+    super(notice.title);
+    this.notice = notice;
+  }
+}
 
 export async function askQuestion(question: string): Promise<AnswerPayload> {
   let response: Response;
@@ -54,40 +61,11 @@ export async function askQuestion(question: string): Promise<AnswerPayload> {
       body: JSON.stringify({ question }),
     });
   } catch {
-    throw new Error(
-      "The backend is not running. Start it from the backend folder on port 8000.",
-    );
+    throw new AskError(errorNotice(null));
   }
-
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as ErrorBody | null;
-    const code = body?.detail?.code;
-    const message = body?.detail?.message;
-    throw new Error(friendlyError(response.status, code, message));
+    throw new AskError(errorNotice(response.status, body?.detail?.code));
   }
-
   return (await response.json()) as AnswerPayload;
-}
-
-function friendlyError(
-  status: number,
-  code: string | undefined,
-  message: string | undefined,
-): string {
-  if (code === "rate_limit" || status === 429) {
-    return "Gemini's free tier is limiting requests. Wait a moment and try again.";
-  }
-  if (code === "authentication") {
-    return "The Gemini key was rejected. Check backend/.env on this computer.";
-  }
-  if (code === "model_unavailable") {
-    return "The configured Gemini model did not respond.";
-  }
-  if (status === 503) {
-    return message ?? "Gemini is not configured. Set GEMINI_API_KEY in backend/.env.";
-  }
-  if (status === 422) {
-    return "Enter a question of 500 characters or fewer.";
-  }
-  return message ?? "The answer request failed.";
 }

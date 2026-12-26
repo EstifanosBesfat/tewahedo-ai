@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { askQuestion, type AnswerPayload } from "./api";
+import { AskError, askQuestion, type AnswerPayload } from "./api";
+import { declinedNotice, errorNotice, type Notice } from "./messages";
 import { books, pipeline, samples, score, scoredOn, type StageStatus } from "./progress";
 import { Points, Sources } from "./Sources";
 
@@ -13,7 +14,7 @@ export default function App() {
   const [question, setQuestion] = useState(samples[0].question);
   const [waiting, setWaiting] = useState(false);
   const [answer, setAnswer] = useState<AnswerPayload | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Notice | null>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,7 +28,7 @@ export default function App() {
     try {
       setAnswer(await askQuestion(trimmed));
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "The answer request failed.");
+      setError(caught instanceof AskError ? caught.notice : errorNotice(500));
     } finally {
       setWaiting(false);
     }
@@ -159,9 +160,9 @@ export default function App() {
               </p>
             ) : null}
             {error !== null ? (
-              <p className="rounded-2xl bg-parchment px-4 py-3 text-sm leading-relaxed text-pine-dark">
-                {error}
-              </p>
+              <div className="rounded-2xl bg-parchment px-4 py-4">
+                <NoticeText notice={error} />
+              </div>
             ) : null}
             {answer !== null ? <AnswerCard answer={answer} /> : null}
           </div>
@@ -171,16 +172,28 @@ export default function App() {
   );
 }
 
+function NoticeText({ notice }: { notice: Notice }) {
+  return (
+    <div className="flex flex-col gap-1" lang="am">
+      <p className="text-lg font-semibold text-pine-dark">{notice.title}</p>
+      <p className="text-base leading-relaxed">{notice.text}</p>
+    </div>
+  );
+}
+
 function AnswerCard({ answer }: { answer: AnswerPayload }) {
+  const declined = answer.abstained ? declinedNotice(answer.abstention_code) : null;
+  if (declined !== null) {
+    return (
+      <article className="flex flex-col gap-3 rounded-2xl bg-parchment px-4 py-4">
+        <NoticeText notice={declined} />
+        <Sources citations={answer.citations} />
+      </article>
+    );
+  }
   return (
     <article className="flex flex-col gap-3 rounded-2xl bg-parchment px-4 py-4">
-      {answer.abstained ? (
-        <p className="text-sm font-semibold text-gold">
-          Abstained ({answer.abstention_code})
-        </p>
-      ) : (
-        <p className="text-sm font-semibold text-pine">Answer</p>
-      )}
+      <p className="text-sm font-semibold text-pine">መልስ</p>
       {answer.points.length > 0 ? (
         <>
           <p className="text-lg leading-relaxed">{answer.answer_text.split("\n- ")[0]}</p>
