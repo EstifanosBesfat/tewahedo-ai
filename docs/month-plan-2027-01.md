@@ -5,6 +5,19 @@ with every answer tied to a book page. A public launch comes later, after the pu
 
 The product decisions in `roadmap.md` still apply. This plan only sets the order for the next four weeks.
 
+## Where we stopped
+
+**Last updated: 26 December 2026.** We are in Week 1, which started two days early. Week 1 is not finished.
+
+- **Done:** the second Gemini check of every explained answer, Amharic messages for a limit, an outage and a missing
+  answer, a correction list for words the scan got wrong, a test runner that asks questions several times, and the cost
+  per question. This plan is now shown to Claude at the start of each session and kept up to date by a hook.
+- **Not done:** the unseen test has no score. 13 of the 37 test questions still have to be asked with the finished check.
+  The steady misses (14, 15, 16, 18, 19) are not fixed. Answer 8 can still call Joshua God.
+- **Next for Claude:** ask the 13 remaining questions when the free daily limit allows it, then start Week 2.
+- **Waiting on the lead:** approve the 6 word corrections (most urgent: the first one), send 30 real questions, confirm
+  8 test questions, and decide on paid Gemini, the private repository and the permissions.
+
 ## Where we start (24 December 2026)
 
 - 6 books live (974 search units). ሃይማኖተ አበው is prepared but set aside.
