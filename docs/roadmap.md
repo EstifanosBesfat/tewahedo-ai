@@ -14,6 +14,7 @@ before/after numbers → keep, revise, or revert.
 | Source rights | Sources are public on Ethiopian websites and Telegram. Store the source URL and publisher for every document. Ask publishers before a public launch. |
 | Reviewer | The project lead verifies gold answers now. Priests later. Every review records `reviewed_by` and a date. |
 | Priest answers | Collected into a dedicated "answered questions" book with numbered editions. The priest's name is shown if they agree, otherwise "anonymous clergy". |
+| Articles by approved writers | Decided 2026-12-26: a second church teacher, never the writer, approves every article before readers can see it. There are no exceptions. The article records who approved it and when. |
 | AI output | Model answers never become sources. Only human-approved text is indexed. |
 | OCR text | Three layers: raw OCR (never edited, keeps line boxes), a correction patch file (page, line, old → new, reviewer, date), and normalized search-only text. Users see and cite corrected text. |
 | Ge'ez | Never translated freely by the LLM. Use the book's own Amharic translation when it has one, otherwise show the Ge'ez quote as it is. |
@@ -137,10 +138,11 @@ Lessons from M1 that change later milestones:
 - Queue abstentions and partial answers, then priest answers, then the answered-questions book, then index it and add the questions to the gold set.
 - Added by the project lead, 2026-12-26: approved writers can also write an article about one topic or question, for questions
   that need interpretation. An answer that uses the article sends the reader to what that writer wrote.
+- Fixed rule: every article needs a second church teacher's approval first (see "Product decisions").
 - Suggested by Claude, not yet confirmed by the lead:
   - Show "from the books" and "explained by <writer>" as two separate parts, and never mix them.
   - Show the writer's own words with a link to the whole article. Gemini chooses the article but does not rewrite it.
-  - A second church teacher approves each article. Writers name their sources (Bible, church fathers, books) and do not submit AI text.
+  - Writers name their sources (Bible, church fathers, books) and do not submit AI text.
   - Keep every version with its date. An article can be withdrawn, and writers who disagree are both shown.
   - Questions about one person's own sin, marriage or health are sent to their confessor and not to an article.
 
