@@ -3,6 +3,13 @@
 Model: gemini-3.5-flash-lite. The same 37 questions as the first run, asked once each.
 Points were judged by Claude reading each answer, not yet checked by a person.
 
+**Two corrections, 26 December 2026.**
+- Answer 8 is counted as complete below, but it holds a serious wrong claim that this reading missed. It writes
+  «እግዚአብሔር ኢያሱ» (God Joshua) where the book has «ነቢየ እግዚአብሔር ኢያሱ» (Joshua, the prophet of God), and it uses the
+  story of Achan for confession to God, while the book uses it for confession to a priest (የንስሐ ሕይወት, PDF page 74).
+- Question 15 calls «ያለ ዓቅምን» a scanning error. It is not: the printed page has the same words
+  (ሰማዕትነት አያምልጣችሁ, PDF pages 22 and 23).
+
 | | First run | This run |
 |---|---|---|
 | Complete answers | 22 of 37 | 28 of 37 |

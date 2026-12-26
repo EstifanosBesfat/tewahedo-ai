@@ -1,6 +1,14 @@
 {
   "corrections": [
     {
+      "document_id": "yeniseha-hiywet",
+      "pdf_page": 74,
+      "old": "ነቢየ ፪፤ እግዚአብሔር ኢያሱ",
+      "new": "ነቢየ እግዚአብሔር ኢያሱ",
+      "status": "proposed",
+      "note": "A stray mark, not on the printed page, splits 'the prophet of God, Joshua'. Answers then call Joshua God."
+    },
+    {
       "document_id": "meron",
       "pdf_page": 1,
       "old": "ከመንፈስ ቅዱስ መወስዱ",
@@ -15,6 +23,30 @@
       "new": "የቆሸሸ ሰው ንስሐ ለመግባት ቅርብ ነው",
       "status": "proposed",
       "note": "The scan lost the word ለመግባት at the curved edge of the page."
+    },
+    {
+      "document_id": "semaetinet-ayamlitachu",
+      "pdf_page": 39,
+      "old": "ያለ ሕማም ከአብ እንደ ተወሰደ",
+      "new": "ያለ ሕማም ከአብ እንደ ተወለደ",
+      "status": "proposed",
+      "note": "Changes the meaning: the page says the Son is born of the Father, the scan says he is taken from Him."
+    },
+    {
+      "document_id": "semaetinet-ayamlitachu",
+      "pdf_page": 34,
+      "old": "በአይሁድ ዘንድ ዩንግል እንደምትፀንስ",
+      "new": "በአይሁድ ዘንድ ድንግል እንደምትፀንስ",
+      "status": "proposed",
+      "note": "The page prints ድንግል (virgin). The scanned word has no meaning."
+    },
+    {
+      "document_id": "semaetinet-ayamlitachu",
+      "pdf_page": 82,
+      "old": "ከነፍሳቸው ጋር ተዋሕሶ የሚቀር",
+      "new": "ከነፍሳቸው ጋር ተዋሕዶ የሚቀር",
+      "status": "proposed",
+      "note": "The page prints ተዋሕዶ (joined). The scanned word has no meaning."
     }
   ]
 }

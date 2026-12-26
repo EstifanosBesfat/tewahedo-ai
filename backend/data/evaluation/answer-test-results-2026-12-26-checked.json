@@ -1,0 +1,714 @@
+{
+  "answer-test-02": {
+    "question": "የንስሐ ምልክቶች ምን ምን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የንስሐ ምልክቶች የሚከተሉት ናቸው\n- ኃጢአትን መናዘዝ\n- ስለሠሩት ኃጢአት መጨነቅና ማፈር\n- መፀፀት መከራን መቀበልና ዕንባ\n- ጥልቅ ኀዘንና ራስን ማዋረድ\n- የኃጢአትን ውጤት ማስተካከል\n- ለኃጢአተኞች ማዘን\n- ሌሎች ስሜቶች\n- መንፈሳዊ ጽናት\n- በተቀደሰ ሕይወት መኖር",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0198",
+      "yeniseha-hiywet:chunk-0200"
+    ],
+    "points": [
+      [
+        "ኃጢአትን መናዘዝ",
+        "yeniseha-hiywet:chunk-0192"
+      ],
+      [
+        "ስለሠሩት ኃጢአት መጨነቅና ማፈር",
+        "yeniseha-hiywet:chunk-0198"
+      ],
+      [
+        "መፀፀት መከራን መቀበልና ዕንባ",
+        "yeniseha-hiywet:chunk-0200"
+      ],
+      [
+        "ጥልቅ ኀዘንና ራስን ማዋረድ",
+        "yeniseha-hiywet:chunk-0205"
+      ],
+      [
+        "የኃጢአትን ውጤት ማስተካከል",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ለኃጢአተኞች ማዘን",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ሌሎች ስሜቶች",
+        "yeniseha-hiywet:chunk-0212"
+      ],
+      [
+        "መንፈሳዊ ጽናት",
+        "yeniseha-hiywet:chunk-0213"
+      ],
+      [
+        "በተቀደሰ ሕይወት መኖር",
+        "yeniseha-hiywet:chunk-0215"
+      ]
+    ],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-01": {
+    "question": "ንስሐ ለመግባት የሚያስፈልጉ ቅድመ ዝግጅቶች ምን ምን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ንስሐ ለመግባት የሚያስፈልጉ መርሖዎችና ቅድመ ዝግጅቶች የሚከተሉት ናቸው።\n- ከራስ ጋር መሆን\n- ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ\n- ንስሐ ለመግባት አለመዘግየት እና አጋጣሚውን መጠቀም\n- ልብን አለማደንደን\n- የመጀመሪያውን እርምጃ ከጥቃቅን ቀበሮዎች ማስወገድ\n- መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ\n- ለኃጢአት ጊዜ አለመስጠት\n- ጠባይን መመርመር እና ከድብቅ ኃጢአቶች መጠንቀቅ\n- ከሚወዱት ኃጢአት መሸሽ እና ደካማ ጎንን ማረም\n- ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ\n- የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት\n- ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0095",
+      "yeniseha-hiywet:chunk-0100",
+      "yeniseha-hiywet:chunk-0112"
+    ],
+    "points": [
+      [
+        "ከራስ ጋር መሆን",
+        "yeniseha-hiywet:chunk-0095"
+      ],
+      [
+        "ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ",
+        "yeniseha-hiywet:chunk-0100"
+      ],
+      [
+        "ንስሐ ለመግባት አለመዘግየት እና አጋጣሚውን መጠቀም",
+        "yeniseha-hiywet:chunk-0112"
+      ],
+      [
+        "ልብን አለማደንደን",
+        "yeniseha-hiywet:chunk-0119"
+      ],
+      [
+        "የመጀመሪያውን እርምጃ ከጥቃቅን ቀበሮዎች ማስወገድ",
+        "yeniseha-hiywet:chunk-0132"
+      ],
+      [
+        "መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ",
+        "yeniseha-hiywet:chunk-0143"
+      ],
+      [
+        "ለኃጢአት ጊዜ አለመስጠት",
+        "yeniseha-hiywet:chunk-0156"
+      ],
+      [
+        "ጠባይን መመርመር እና ከድብቅ ኃጢአቶች መጠንቀቅ",
+        "yeniseha-hiywet:chunk-0163"
+      ],
+      [
+        "ከሚወዱት ኃጢአት መሸሽ እና ደካማ ጎንን ማረም",
+        "yeniseha-hiywet:chunk-0168"
+      ],
+      [
+        "ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ",
+        "yeniseha-hiywet:chunk-0173"
+      ],
+      [
+        "የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት",
+        "yeniseha-hiywet:chunk-0177"
+      ],
+      [
+        "ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ",
+        "yeniseha-hiywet:chunk-0183"
+      ]
+    ],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-04": {
+    "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ንስሐ «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት ወይም በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0005"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-03": {
+    "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኃጢአትን ለንስሐ አባት መናዘዝ አስፈለገ ምክንያቱም ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ፣ በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት እንደሚናዘዝ፣ የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችል ፈቃድ ለማግኘት፣ ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርግ መንፈሳዊ ኃይልና በረከት ለማግኘት፣ እንዲሁም ወደ መንግሥተ እግዚአብሔር የማስገባት ሥልጣን ለተሰጠው ካህን በመናዘዝ ከእግዚአብሔር ጋር ለመኖር ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0194",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0004"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-06": {
+    "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "አይደለም፤ ኃጢአትን በተግባር ባይፈጽምም በልቡ የኃጢአት ፍቅርና ፍላጎት እያለ ኃጢአትን ያልሠራ ሰው ንስሐ ገብቷል ሊባል አይችልም። ምክንያቱም ንስሐ የሚባለው ኃጢአትን ከልቡና፣ ከማሰብና ከመሥራት ፈጽሞ መከልከልና መተው በመሆኑ እንዲሁም የኃጢአት ፍቅር ከልቡ ሳይወጣ ኃጢአትን ያልሠራ ሰው ኃጢአትን ትቷል ሊባል የማይችል ስለሆነ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0009"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": false,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        false,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-05": {
+    "question": "የንስሐ ሦስቱ ደረጃዎች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የንስሐ ሦስቱ ደረጃዎች ንስሐ ለመግባት ማሰብ ወይም መፈለግ፣ ኃጢአትን መተው እና ኃጢአትን መጥላት ናቸው። የንስሐ የመጀመሪያ ደረጃ ኃጢአትን መተው ብቻ ሳይሆን ንስሐ ለመግባት ማሰብ ወይም መፈለግ ነው። ሁለተኛው ደረጃ ኃጢአትን መተው ሲሆን፣ ኃጢአትን ከኅሊናና ከልቡና ጨርሶ በፍጹም ማጥፋትና ከማሰብ መለየት ማለት ነው። ሦስተኛው ደረጃ ደግሞ ኃጢአትን መጥላት ሲሆን፣ ይህም ኃጢአትን በፍጹም ልብ መጥላት፣ አለማሰብና ባሕርይን ለኃጢአት አለማስገዛት ማለት ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0015",
+      "yeniseha-hiywet:chunk-0016",
+      "yeniseha-hiywet:chunk-0014"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-07": {
+    "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ሲሆን፣ የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው። በጥምቀት የተሰጠውን ልጅነት እንዳያጣና በየጊዜው ከፈጣሪው ከሚያገኘው ጸጋ እንዳይለይ የእግዚአብሔር በረከትም እንዳይጎድልበት ስለሠራው ኃጢአት ከልብ እያዘነ በመፀፀት የንስሐን ሕይወት መኖር ለክርስቲያን ሁሉ ዋና ተግባር በመሆኑ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-09": {
+    "question": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ ይበቃዋልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ በቂ አይደለም፤ የተሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት። ምክንያቱም በንስሐ ጊዜ ኃጢአትን መናዘዝ ብቻ ሳይሆን በተሠራው ኃጢአት የደረሰውን ጉዳት መካስ፣ የተበላሸውን መጠገን፣ የተጣመመውን ማስተካከልና የተቀማውን መመለስ ጭምር ይገባል። ለዚህም ምሳሌ የሚሆነን ቀራጩ ዘኬዎስ ሲሆን፥ እርሱ ንስሐ በገባ ጊዜ ካለው ሁሉ እኩሌታውን ለድሆች እንደሚሰጥና ማንንም በሐሰት ከሰሰ አራት እጥፍ እንደሚመልስ በመናገር የበደለውን መካስ እንደሚገባው አሳይቷል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0209"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-08": {
+    "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች ኃጢአትን ለራስ ኅሊና መናዘዝ፣ በጸሎት በደልን ለእግዚአብሔር መናዘዝ፣ በደልን ለካህን መናዘዝ እና ኃጢአትን ለበደሉት ሰው መናዘዝ ናቸው። ለእነዚህም ምክንያቶች የሚከተሉት ናቸው፡ በመጀመሪያ ኃጢአት የሠራን መሆኑን ኅሊናችን ሳያውቀውና መበደሉን ሳያምን ለእግዚአብሔርና ለካህኑ ለመናዘዝ ስለማይቻል፣ ኃጢአትን መሥራት በመጀመሪያ ደረጃ እግዚአብሔርን መበደል ስለሆነ፣ ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ፣ እንዲሁም ይህን ማድረግ የራስን ልብ ለማስተካከልና ለማረጋጋት ከተበደለው ሰው ጋራም እርቅን ለመመሥረት ይጠቅማል። በተጨማሪም እግዚአብሔር ኢያሱ አካንን «ልጄ ሆይ ለእሥራኤል አምላክ ለእግዚአብሔር ክብርን ስጥ» በማለቱ ለካህን መናዘዝ የታወቀ መሆኑን ያሳያል፤ ቀራጩ ደረቱን እየደቃ መጸለዩ እንዲሁም ዳዊትና ኢዮብ ኃጢአታቸውን አውቀው ንስሐ መግባታቸው በራሱ ላይ ከመፍረድ ባሻገር መናዘዝ አስፈላጊ መሆኑን ያረጋግጣሉ።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0195"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "All points are there, but it calls Joshua God («እግዚአብሔር ኢያሱ»). A stray mark in the scanned text causes this, and the check missed it."
+    }
+  },
+  "answer-test-11": {
+    "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የሎጥ ሚስት ታሪክ የንስሐን ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደማያስፈልግና በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንዳለብን ያስተምራል። ምክንያቱም ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስላልሆነና ወደሰዶም አለመመልከትም ጭምር ያስፈልጋል። ለምሳሌ የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ወጣችና እሳቱም አላቃጠላትም፤ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0233"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-10": {
+    "question": "ለኃጢአት ጊዜ ከተሰጠው በሰው ልብ ውስጥ እንዴት ያድጋል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ለኃጢአት ጊዜ ከተሰጠው ከውጫዊ ውጊያ ጀምሮ ቀስ በቀስ በልቡና ውስጥ እያደገ ይሄዳል። በመጀመሪያ ውጫዊው ኃጢአት በሚታይና በሚያስጎመጅ መልክ በመስማትና በማድነቅ ጊዜ ሲሰጠው ስሜቱ ወደ ልቡናችን መዝለቅ ይጀምራል። ለስሜት ጊዜ ከተሰጠው ፍላጎት ወደ መሆን ይለወጣል፤ በውስጣችን ባለ ፍላጎትና በኅሊናችን መካከል ውጊያ ይጀመራል። ለተቀሰቀሰው ፍላጎት ጊዜ የተሰጠው እንደሆነ የኃጢአት ፍላጎት ሃሳብን፣ ስሜትን፣ ውስጣዊ ማንነትንና አካልንም ጭምር ለመቆጣጠር ወደ መቻል ያድጋል። ይህም ጊዜ ከተሰጠው በተግባር ወደ መተርጎም ያድጋል፣ በድርጊት ለመርካት ወደ መቻል በማደግ ኃጢአቱ በድርጊት ይፈጸማል እንዲሁም እውን ይሆናል። በመጨረሻም ኃጢአትን እንደ ልማድ በማድረግ ደጋግሞ በመሥራት ሰውየው የኃጢአት ባሪያ ይሆናል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0156"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-12": {
+    "question": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል ይቻላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የእግዚአብሔርን ምሕረትና ፍርዱን መነጣጠል አይቻልም። ምክንያቱም የእግዚአብሔር ባሕርያት አንዱ ከሌላው የማይነጣጠሉ ናቸው። እግዚአብሔር በምሕረቱ እውነተኛ ፈራጅ በመሆኑና ፍርዱም በምሕረት በመሆኑ ነው፤ እንዲሁም የእግዚአብሔር ፍርድ ቸርነትን የተሞላ በመሆኑ እና ቸርነቱ በቅን ፍርድ ላይ የተመሠረተ በመሆኑ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0077"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-14": {
+    "question": "ሳጥናኤል ከክብሩ የወደቀው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሳጥናኤል ከክብሩ የወደቀው በትዕቢቱ ነው። ምክንያቱም ራሱን የሁሉ የበሳይ በማድረጉ፣ የተሰጠውን ትቶ ከሚገባው በላይ ታላቅና ክፍ ያለ ለመሆን በመሻቱ፣ እንዲሁም «እኔ ፈጠርኋችሁ» በማለት ፈጣሪነትን በእጄ ልይዝ ብሎ በታበየ ጊዜ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0020",
+      "semaetinet-ayamlitachu:chunk-0034"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-13": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ምክንያት መደርደርና ማካካሻ መስጠት ኃጢአትን በመሸፋፈን ቅጣትን ለመቀነስና ለማቅለል መጣር ሲሆን፣ ራስን በማጽደቅ መመጻደቅ ግን ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራል። ነቢዩ ዳዊት ኃጢአቱን ባልተረዳበት ጊዜ ንስሐ ለመግባት አላሰበም ነበር ነገር ግን በነቢዩ ናታን ሲነገረው ንስሐ ገብቷል፤ ኢዮብም ራሱን ጻድቅ አድርጎ ከመመጻደቅ በቀር በደሉን አላወቀም ነበር፤ ጌታችንም ፈሪሳዊውን ሰው ራሱን ከፍ ከፍ የሚያደርግ ይዋረዳልና በማለት ገሠጾታል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-15": {
+    "question": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል የተባለው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "በትዕቢት ከዝሙት ይልቅ ሰውን የሚያቆሽሸው በዝሙት የቆሸሸ ሰው ንስሐ ቅርብ ሲሆን፣ በትዕቢት የታመመ ሰው ግን እንደ ዘማዊው ያለ ዓቅምን እንደማያገኝ እና ትዕቢት እጅግ አደገኛ የነፍስ ደዌ በመሆኑ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0034",
+      "semaetinet-ayamlitachu:chunk-0035"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-17": {
+    "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0004"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-19": {
+    "question": "ውዳሴ ከንቱን መሻት ከሌሎች ክፉ ምግባራት የሚለየው በምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ውዳሴ ከንቱን መሻት ከሌሎች ክፉ ምግባራት የሚለየው ሌሎች ክፉ ምግባራት ሰው ሲሞት የሚቆሙ ወይም የሚገቱ ሲኾኑ፣ ውዳሴ ከንቱ ግን አንድ ሰው ከሞተ በኋላ እንኳን የሚቀጥል የክፉ ክፉ ምግባር በመኾኑ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0035"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-20": {
+    "question": "ጌታችን በሰንበት መፈወስ እንደሚገባ በምን ምሳሌ አስረዳ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጌታችን በሰንበት መፈወስ እንደሚገባ «ከእናንተ አንድ በግ ያለው በሰንበትም በጉ በጉድጓድ ቢወድቅበት ይዞ የማያወጣው ሰው ማነው? እንግዲህ ሰው ከበግ ይልቅ እንደምን አይበልጥም?» የሚለውን ምሳሌ በመጥቀስ አስረዳ። ምክንያቱም ሰንበት ለመንፈሳዊ ሥራ የተሰጠች በመሆኗ እና በሰንበት መልካም መሥራት ተፈቅዷል። ይህ ምሳሌ ሰው ከበግ እንደሚበልጥና በሰንበት መልካም መሥራት የተፈቀደ መሆኑን ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0036"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": false,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-18": {
+    "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመን ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0020"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-21": {
+    "question": "ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነውን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "አዎ፣ ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነው። ሰንበት ለሁሉም የሰው ዘር የተፈጠረች በመሆኗ ሁሉ የዐርፋ ዘንድ ይገባቸዋል፤ ጌታው ዐርፎ ሎሌው ቢሠራ ወይም አእሩግ አርፈው ወራዙት መሥራታቸው አግባብና ትክክል አይደለም። እንስሳትም ድካም የሚስማማው አካል አላቸውና ማረፍ አለባቸው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0034",
+      "10commandments:chunk-0031"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-16": {
+    "question": "ፆም ማለት ከምግብ መከልከል ብቻ ነው እንዴ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጾም ማለት ከምግብ ብቻ መከልከል አይደለም፤ ከኃጢአት ኹሉ መከልከል እንጂ። ምክንያቱም የጾም መሥዋዕት ማለት ከምግብ ብቻ መከልከል አይደለምና፤ እየጾምኩ ነው እያለ ራሱን ከምግብ ብቻ የሚከለክል ሰው ቢኖር እርሱ ጾምን እያቃለለና እያጥላላ ነውና።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0069"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-22": {
+    "question": "ሰው ከእግዚአብሔር የሚሰርቀው እንዴት ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ከእግዚአብሔር የሚሰርቀው አሥራቱንና በኩራቱን አውጥቶ ለእግዚአብሔር መስጠት ሲገባው ለፈቃደ ሥጋ በማድላት ለራሱ ሲያስቀርት፣ ለመንፈሳዊ አገልግሎት ልናውለው የሚገባውን ጊዜ ለሥጋዊ አገልግሎት በማዋል የእግዚአብሔርን ሰዓት ሲሰርቅ፣ እንዲሁም የእግዚአብሔርን በግ (ምእመንን) ከእግዚአብሔር ቤት በመለየት (መናፍቅ በማድረግ) ነው። ምክንያቱም አሥራት ማውጣት ከገንዘብ፣ ከእህልና ከእንስሳት ብቻ ሳይሆን ከጊዜም ጭምር ነውና፤ እንዲሁም ምእመናንን ድኅነት ከሚያገኙበት የሃይማኖት ጉዞ እንዲለዩ የሐሰት ትምህርት በማስተማር ይፈጸማል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0077",
+      "10commandments:chunk-0078"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-23": {
+    "question": "ሐሰት ምንድን ነው? ሰውስ የሚዋሸው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሐሰት ማለት የሆነውን አልሆነም፣ ያለሆነውንም ሆነ ብሎ ለሌላ ሰው በመናገር ወይም አሉታዊውን አዎንታዊ፣ አዎንታዊውንም አሉታዊ በማድረግ የተሳሳተ መረጃ መስጠት ነው። ሰዎች የሚዋሹት ከፍርሃትና ከደካማ ባሕርይ የተነሣ፣ የሠሩትን ኃጢአት ወይም ጥፋት ለመደበቅ፣ ከመበሳጨት ወይም ከጫና የተነሣ፣ እንዲሁም አለማወቃቸውን እንዳይታወቅባቸው እንደ መሸፈኛ ለመጠቀም ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0085",
+      "10commandments:chunk-0094"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-24": {
+    "question": "ሰውን መግደል ከሌሎች በደሎች ይልቅ ከባድ የሆነው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰውን መግደል ከሌሎች በደሎች ይልቅ ከባድ የሆነው የሰው ሕይወት የራሱ ባለመሆኑና የሰውን መድረሻና ፍጻሜ ሊወስነው የሚችለው ፈጣሪው እግዚአብሔር ብቻ በመሆኑ መግደል በእግዚአብሔር ሥልጣን ገብቶ በደል መፈጸምም ጭምር ነውና ያስጠይቃል። በመግደል የሚፈጸም ኃጢአት ሊጠገን የማይችል በመሆኑ ከባድ ነው፤ ሰው በሌላ ሰው ላይ ስለሠራው በደል ሊክስ፣ ይቅርታ ሊጠይቅ ወይም ንብረት ሊመልስ ይችላል፣ መግደል ግን ከዚህ የተለየ ነው፤ ማንም የገደለውን ሰው ሕያው ሊያደርግ አቺልምና። በተጨማሪም ያልገባውን ሰው መግደል የመግደልን ኃጢአት የበለጠ ያከብደዋል፤ ምክንያቱም ሟቹ በንስሐ ስለዘለዓለማዊ ሕይወቱ የነበረውን ተስፋ ፈጽሞ የሚያጨልምበት ስለ ሆነ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0047",
+      "10commandments:chunk-0048"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  }
+}
