@@ -140,6 +140,7 @@ class GeneratedAnswer(BaseModel):
     supporting_parent_chunk_ids: list[str]
     rejected_citation_ids: list[str]
     discarded_answer_text: str | None = None
+    corrected_claims: int = 0
     provider_name: str = Field(min_length=1)
     model_name: str | None = None
 

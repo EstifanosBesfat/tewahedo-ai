@@ -121,6 +121,7 @@ def test_answer_logs_outcome_but_never_the_question(
         answer = live.answer_live_question(question)
     assert answer.abstention_code == "missing_evidence"
     assert "missing_evidence" in caplog.text
+    assert "corrected=0" in caplog.text
     assert question not in caplog.text
 
 

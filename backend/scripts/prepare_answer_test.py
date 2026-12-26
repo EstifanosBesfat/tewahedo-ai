@@ -15,8 +15,7 @@ import json
 from pathlib import Path
 
 from app.answers.live import build_request, vector_store_path
-from app.evaluation.gold import GoldSet
-from scripts.run_answer_test import QUESTIONS, runnable
+from scripts.run_answer_test import QUESTIONS, load_questions, runnable
 
 
 def main() -> None:
@@ -25,10 +24,9 @@ def main() -> None:
     parser.add_argument("--questions", type=Path, default=QUESTIONS)
     args = parser.parse_args()
 
-    gold = GoldSet.model_validate_json(args.questions.read_text(encoding="utf-8"))
     prepared = {
         question.question_id: build_request(question.question).model_dump()
-        for question in gold.questions
+        for question in load_questions(args.questions)
         if runnable(question)
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

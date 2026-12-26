@@ -2,6 +2,7 @@ from app.evaluation.gold import GoldSet
 from scripts.run_answer_test import (
     QUESTIONS,
     automatic_checks,
+    load_questions,
     runnable,
     saved_answer,
     waiting_tries,
@@ -61,6 +62,22 @@ def test_a_question_without_expected_points_still_gets_saved() -> None:
     questions = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8")).questions
     unlabelled = questions[13].model_copy(update={"key_facts": [], "evidence": []})
     reply = {**_reply(False, ["other:chunk-1"]), "answer_text": "መልስ", "model_name": "m"}
+    reply["corrected_claims"] = 2
     saved = saved_answer(unlabelled, reply)
     assert saved["checks"]["cited_expected_passage"] is None
     assert saved["cited"] == ["other:chunk-1"]
+    assert saved["corrected_claims"] == 2
+
+
+def test_a_plain_list_of_real_questions_can_be_asked(tmp_path) -> None:
+    """The lead writes one question on a line. Nobody has judged yet what is answerable."""
+
+    listed = tmp_path / "real-questions.txt"
+    listed.write_text("# a note\n\n ንስሐ ምንድን ነው? \nፆም ለምን?\n", encoding="utf-8-sig")
+    questions = load_questions(listed)
+    assert [(q.question_id, q.question) for q in questions] == [
+        ("real-01", "ንስሐ ምንድን ነው?"),
+        ("real-02", "ፆም ለምን?"),
+    ]
+    assert automatic_checks(questions[0], _reply(True, []))["declined_as_expected"] is None
+    assert len(load_questions(QUESTIONS)) == 40

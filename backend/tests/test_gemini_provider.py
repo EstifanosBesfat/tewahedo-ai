@@ -27,13 +27,21 @@ class FakeGemini:
         payload: dict[str, object] | None = None,
         error: BaseException | None = None,
         script: list[object] | None = None,
+        check: object | None = None,
     ) -> None:
         self.payload = payload
         self.error = error
         self.script = list(script or [])
+        self.check = check or _check_payload("supported")
         self.calls: list[dict[str, object]] = []
+        self.checks: list[dict[str, object]] = []
 
     def generate(self, model_name: str, body: dict[str, object]) -> dict[str, object]:
+        if "claims" in body["generationConfig"]["responseJsonSchema"]["properties"]:
+            self.checks.append(body)
+            if isinstance(self.check, BaseException):
+                raise self.check
+            return self.check
         self.calls.append({"model": model_name, "body": body})
         if self.script:
             item = self.script.pop(0)
@@ -353,6 +361,13 @@ def test_model_id_with_a_slash_is_rejected_before_a_request() -> None:
     assert caught.value.code == "invalid_model"
 
 
+def _check_payload(*verdicts: str, corrected: str = "") -> dict[str, object]:
+    claims = [{"claim": "", "quote": "", "difference": "", "verdict": v} for v in verdicts]
+    return _gemini_payload(
+        json.dumps({"claims": claims, "corrected_answer": corrected}, ensure_ascii=False)
+    )
+
+
 def _three_passages() -> list[SourcePassage]:
     texts = {
         "a": "ሜሮን ማለት ቅዱስ ቅብዕ ነዉ። ሌላ ዐረፍተ ነገር።",
@@ -522,3 +537,81 @@ def test_an_abstention_shows_no_points() -> None:
     provider = GeminiAnswerProvider(api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client)
     answer = provider.generate(_request())
     assert answer.abstained and answer.points == [] and "- " not in answer.answer_text
+
+
+def _checking_provider(client: FakeGemini) -> GeminiAnswerProvider:
+    return GeminiAnswerProvider(
+        api_key=FAKE_KEY, model_name="gemini-3.8-flash", client=client, sleeper=lambda _s: None
+    )
+
+
+def test_a_claim_the_passages_do_not_support_is_put_right_before_the_reader_sees_it() -> None:
+    client = FakeGemini(
+        _gemini_payload(_model_json(answer_text="ሰንበት ከሕግ በኋላ ተሰጠ።")),
+        check=_check_payload("supported", "contradicted", corrected="ሰንበት ከሕግ አስቀድሞ ተሰጠ።"),
+    )
+    answer = _checking_provider(client).generate(_request())
+    assert answer.answer_text == "ሰንበት ከሕግ አስቀድሞ ተሰጠ።"
+    assert answer.corrected_claims == 1
+    assert [c.parent_chunk_id for c in answer.citations] == ["10commandments:chunk-0032"]
+    prompt = client.checks[0]["contents"][0]["parts"][0]["text"]
+    assert "ሰንበት ከሕግ በኋላ ተሰጠ።" in prompt and _passage().text in prompt
+
+
+def test_the_question_is_not_repeated_in_a_corrected_answer() -> None:
+    corrected = f"{_request().question}\n\nሰንበት ከሕግ አስቀድሞ ተሰጠ።"
+    client = FakeGemini(
+        _gemini_payload(_model_json()), check=_check_payload("not_found", corrected=corrected)
+    )
+    answer = _checking_provider(client).generate(_request())
+    assert answer.answer_text == "ሰንበት ከሕግ አስቀድሞ ተሰጠ።"
+
+
+def test_a_supported_answer_keeps_its_own_words() -> None:
+    client = FakeGemini(
+        _gemini_payload(_model_json(answer_text="ሰንበት ከሕግ አስቀድሞ ተሰጠ።")),
+        check=_check_payload("supported", corrected="ሌላ አነጋገር"),
+    )
+    answer = _checking_provider(client).generate(_request())
+    assert (answer.answer_text, answer.corrected_claims) == ("ሰንበት ከሕግ አስቀድሞ ተሰጠ።", 0)
+
+
+def test_an_answer_with_nothing_supported_is_declined() -> None:
+    client = FakeGemini(_gemini_payload(_model_json()), check=_check_payload("not_found"))
+    answer = _checking_provider(client).generate(_request())
+    assert answer.abstained is True
+    assert answer.abstention_code == "rejected_citations"
+    assert answer.citations == []
+
+
+@pytest.mark.parametrize(
+    ("check", "code"),
+    [
+        (GeminiTransportError("http", status_code=429), "rate_limit"),
+        (_gemini_payload("not json"), "invalid_response"),
+        (_gemini_payload('{"claims": [], "corrected_answer": ""}'), "invalid_response"),
+    ],
+)
+def test_an_answer_that_could_not_be_checked_is_not_shown(check: object, code: str) -> None:
+    client = FakeGemini(_gemini_payload(_model_json()), check=check)
+    with pytest.raises(GeminiAnswerError) as caught:
+        _checking_provider(client).generate(_request())
+    assert caught.value.code == code
+
+
+def test_refusals_and_whole_part_lists_are_not_checked() -> None:
+    refusal = FakeGemini(
+        _gemini_payload(_model_json(sources=[], abstained=True, abstention_code="missing_evidence"))
+    )
+    _checking_provider(refusal).generate(_request())
+    listed = FakeGemini(_gemini_payload(_model_json()))
+    _checking_provider(listed).generate(_request().model_copy(update={"section": [_passage()]}))
+    assert refusal.checks == listed.checks == []
+
+
+def test_a_long_answer_leaves_room_for_its_check() -> None:
+    """Checking the four parts of confession took 9,500 tokens, mostly thinking, and was cut off at 8,192."""
+
+    client = FakeGemini(_gemini_payload(_model_json()))
+    _checking_provider(client).generate(_request())
+    assert client.checks[0]["generationConfig"]["maxOutputTokens"] >= 2 * 9_500

@@ -1,8 +1,8 @@
 """Ask the answer-test questions and save every reply.
 
-Each try costs one Gemini request. Progress is saved after every answer and
-finished tries are skipped, so a run stopped by Gemini's limit continues
-another day with the same command.
+Each try costs one Gemini request for the answer and usually one more to check
+it. Progress is saved after every answer and finished tries are skipped, so a
+run stopped by Gemini's limit continues another day with the same command.
 
 Ask the running app, exactly as a user would:
 
@@ -14,6 +14,10 @@ versions of the instructions are compared on the same passages:
 
     python -m scripts.run_answer_test --prepared data/exports/<file>.json \\
         --tries 3 --workers 3 --out data/evaluation/<results>.json
+
+Real people's questions are a plain list, ``data/private/real-questions.txt``.
+Give it to both scripts with ``--questions``, and keep the results in
+``data/private`` too: git ignores that folder, and the repository is public.
 """
 
 from __future__ import annotations
@@ -31,16 +35,41 @@ from typing import Any
 
 from app.answers.gemini import GeminiAnswerError, gemini_provider_from_env
 from app.answers.schemas import AnswerGenerationRequest
-from app.evaluation.gold import GoldQuestion, GoldSet
+from app.evaluation.gold import GoldQuestion, GoldSet, Origin, Review
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = ROOT / "data" / "evaluation" / "answer-test-2026-12-24.json"
 # Registered, but not in the live index yet.
 NOT_LIVE = {"haymanote-abew"}
+# Marks questions from a plain list: nobody has said yet what a good answer holds.
+UNJUDGED = "real-questions"
 
 
 class LimitReached(RuntimeError):
     """Gemini or the app stopped answering. The message holds no question text."""
+
+
+def load_questions(path: Path) -> list[GoldQuestion]:
+    """A test file, or a plain ``.txt`` list with one question on each line."""
+
+    text = path.read_text(encoding="utf-8-sig")
+    if path.suffix != ".txt":
+        return GoldSet.model_validate_json(text).questions
+    lines = [line.strip() for line in text.splitlines()]
+    asked = [line for line in lines if line and not line.startswith("#")]
+    return [
+        GoldQuestion(
+            question_id=f"real-{number:02d}",
+            question=question,
+            category="direct",
+            answerable=True,
+            expected_behavior="answer",
+            metric_eligible=False,
+            review=Review(status="draft_unverified"),
+            origin=Origin(set=UNJUDGED, id=str(number)),
+        )
+        for number, question in enumerate(asked, start=1)
+    ]
 
 
 def automatic_checks(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any]:
@@ -52,8 +81,9 @@ def automatic_checks(question: GoldQuestion, reply: dict[str, Any]) -> dict[str,
     cited = {c["parent_chunk_id"] for c in reply["citations"]}
     cited |= {p["citation"]["parent_chunk_id"] for p in reply["points"] if p["citation"]}
     expected = {chunk for evidence in question.evidence for chunk in evidence.chunk_ids}
+    as_expected = reply["abstained"] == (question.expected_behavior == "abstain")
     return {
-        "declined_as_expected": reply["abstained"] == (question.expected_behavior == "abstain"),
+        "declined_as_expected": None if question.origin.set == UNJUDGED else as_expected,
         "cited_expected_passage": bool(cited & expected) if expected else None,
         "unproven_points": sum(p["citation"] is None for p in reply["points"]),
     }
@@ -90,6 +120,7 @@ def saved_answer(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any
         "model": reply["model_name"],
         "answer_text": reply["answer_text"],
         "abstained": reply["abstained"],
+        "corrected_claims": reply["corrected_claims"],
         "cited": [c["parent_chunk_id"] for c in reply["citations"]],
         "points": [
             [p["text"], p["citation"]["parent_chunk_id"] if p["citation"] else None]
@@ -171,7 +202,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=1, help="only with --prepared")
     args = parser.parse_args()
 
-    gold = GoldSet.model_validate_json(args.questions.read_text(encoding="utf-8"))
+    questions = load_questions(args.questions)
     results: dict[str, Any] = (
         json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
     )
@@ -188,9 +219,9 @@ def main() -> None:
         )
         print(key, answer["checks"], flush=True)
 
-    waiting = waiting_tries(gold.questions, results, args.tries, args.only)
+    waiting = waiting_tries(questions, results, args.tries, args.only)
     problems = run(waiting[: args.limit], ask, save, workers)
-    left = len(waiting_tries(gold.questions, results, args.tries, args.only))
+    left = len(waiting_tries(questions, results, args.tries, args.only))
     print(f"{len(results)} saved, {left} left")
     if problems:
         print("Stopped. Run the same command later to continue.", *problems, sep="\n")

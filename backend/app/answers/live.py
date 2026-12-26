@@ -155,7 +155,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
     section = request.section
     logger.info(
         "answer question_chars=%d passages=%s more=%s section=%s cited=%s "
-        "abstention=%s "
+        "abstention=%s corrected=%d "
         "search_s=%.2f generate_s=%.2f",
         len(request.question),
         [passage.parent_chunk_id for passage in request.passages],
@@ -163,6 +163,7 @@ def answer_live_question(question: str) -> GeneratedAnswer:
         f"{section[0].parent_chunk_id}+{len(section)}" if section else None,
         [citation.parent_chunk_id for citation in answer.citations],
         answer.abstention_code,
+        answer.corrected_claims,
         searched - started,
         time.perf_counter() - searched,
     )
