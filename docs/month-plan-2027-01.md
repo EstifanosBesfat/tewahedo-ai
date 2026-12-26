@@ -78,6 +78,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | Deploy, then check speed, memory and errors on the server | Try it on a phone and send the first problems |
 | Prepare 3 to 5 new books, one at a time; run the full test after each | Supply those books as clean PDFs with permission, including one on how ሜሮን is prepared |
 | Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December, with 6 corrections waiting for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
+| If time allows: test whether a second AI reading of the page picture finds the 6 known scan mistakes. If it does, build a simple review screen (page picture beside the text, suspicious places or all pages) | Try the screen on one book |
 
 **Done when:** five testers have used it, and no added book has lowered the score.
 
@@ -89,6 +90,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 |---|---|
 | Group the feedback and fix the most common problems | Sit with 3 testers and watch without helping |
 | Collect unanswered questions, only from testers who agreed | Take 20 answers to a priest or church teacher for review |
+| List the most common questions the books do not answer | Ask one church teacher to write 3 to 5 short articles on them, and another to check them. They go into the app after the beta |
 | Run both tests again; report quality, speed and cost per question | Decide: widen the beta, add books, or prepare the public launch |
 
 **Public launch only when all of these are true**

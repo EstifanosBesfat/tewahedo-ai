@@ -135,9 +135,26 @@ Lessons from M1 that change later milestones:
 
 ### M9 — Unanswered-question loop
 - Queue abstentions and partial answers, then priest answers, then the answered-questions book, then index it and add the questions to the gold set.
+- Added by the project lead, 2026-12-26: approved writers can also write an article about one topic or question, for questions
+  that need interpretation. An answer that uses the article sends the reader to what that writer wrote.
+- Suggested by Claude, not yet confirmed by the lead:
+  - Show "from the books" and "explained by <writer>" as two separate parts, and never mix them.
+  - Show the writer's own words with a link to the whole article. Gemini chooses the article but does not rewrite it.
+  - A second church teacher approves each article. Writers name their sources (Bible, church fathers, books) and do not submit AI text.
+  - Keep every version with its date. An article can be withdrawn, and writers who disagree are both shown.
+  - Questions about one person's own sin, marriage or health are sent to their confessor and not to an article.
 
 ### M10 — Admin upload
 - Upload, then OCR, then a review screen (quality, metadata), then approve, then index. Nothing goes live without approval.
+- Added by the project lead, 2026-12-26: the review screen shows the page picture beside the scanned text, and a person who knows
+  the book corrects it. The uploader can choose to review every page before the final approval.
+- Suggested by Claude, not yet confirmed by the lead:
+  - The computer lists suspicious places first: where a second reading of the page picture differs, and at holy names, numbers
+    and "not". The scanner's own confidence is not enough: it was 95.5% sure of "taken from the Father" where the page has "born of".
+  - Every book needs at least the suspicious places and a sample of pages checked. A poor sample means every page is reviewed.
+  - Corrections match the printed page and never improve it. A change to a holy name or a teaching needs a second person.
+  - Work is saved page by page, and the book shows how much of it was reviewed and by whom.
+  - A correction must also reach the search text. Today it only changes what Gemini reads.
 
 ### M11 — Follow-up questions
 - Rewrite a follow-up into a standalone question, show the rewrite, and retrieve from it. Previous answers are never used as evidence.
