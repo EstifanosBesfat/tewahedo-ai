@@ -1,23 +1,29 @@
-"""FastAPI entrypoint for document ingestion and live answers."""
+"""FastAPI entrypoint for live answers and the book pages behind them.
+
+On the internet, TEWAHEDO_REQUIRE_INVITE=1 closes everything except /health and
+/session to people without an invite code. Books are added with scripts on the
+lead's computer, never over the network.
+"""
 
 import hashlib
+import hmac
+import logging
 import os
 import threading
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pymupdf
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
 from app.answers.gemini import GeminiAnswerError, GeminiConfigError
-from app.answers.live import answer_live_question, readiness, start_warm_up
+from app.answers.live import answer_live_question, live_document_ids, readiness, start_warm_up
 from app.answers.schemas import GeneratedAnswer
-from app.ingestion.extractor import IngestionError, ingest_pdf
-from app.ingestion.schemas import ExtractedDocument, IngestRequest
+from app.beta import BetaStore, LimitReached, Limits, Verdict, state_dir
 from app.logging_config import configure_logging
 from app.sources.positions import Box, PositionStore
 from app.sources.registry import SourceRegistry
@@ -29,14 +35,34 @@ _verified_files: dict[str, bool] = {}
 _verify_lock = threading.Lock()
 POSITIONS = PositionStore(BACKEND_ROOT / "data" / "positions")
 PAGE_IMAGE_DPI = 130
+# Up to ten times smaller than PNG for a scanned page, which matters on a phone.
+PAGE_IMAGE_QUALITY = 70
 # PyMuPDF must not render from two request threads at once.
 _render_lock = threading.Lock()
 
 MAX_QUESTION_LENGTH = 500
-LOCAL_FRONTEND_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
+BETA = BetaStore(state_dir() / "beta.db")
+OPEN_PATHS = {"/health", "/session"}
+SIGN_IN_COOKIE = "tewahedo_sign_in"
+SIGN_IN_SECONDS = 60 * 24 * 3600
+# Used when no code is needed, on the lead's own computer.
+LOCAL_PERSON = 0
+
+logger = logging.getLogger("tewahedo.api")
+
+
+def invite_required() -> bool:
+    return os.environ.get("TEWAHEDO_REQUIRE_INVITE", "").strip() == "1"
+
+
+def limits() -> Limits:
+    """Today's limits. A misspelled number raises instead of meaning no limit."""
+
+    per_person = int(os.environ.get("TEWAHEDO_QUESTIONS_PER_PERSON", "").strip() or 20)
+    return Limits(
+        questions_per_person=per_person if invite_required() else None,
+        usd_per_day=float(os.environ.get("TEWAHEDO_DAILY_USD", "").strip() or 2.0),
+    )
 
 
 @asynccontextmanager
@@ -47,6 +73,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """
 
     configure_logging()
+    limits()
     if os.environ.get("TEWAHEDO_WARMUP", "1").strip() != "0":
         start_warm_up()
     yield
@@ -55,18 +82,41 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="Tewahedo AI",
     version="0.1.0",
-    description=(
-        "Document ingestion and cited answers for the Amharic Ethiopian "
-        "Orthodox Tewahedo knowledge assistant."
-    ),
+    description="Cited answers for the Amharic Ethiopian Orthodox Tewahedo knowledge assistant.",
     lifespan=lifespan,
 )
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=LOCAL_FRONTEND_ORIGINS,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
-)
+
+
+def _error(status_code: int, code: str) -> HTTPException:
+    return HTTPException(status_code=status_code, detail={"code": code})
+
+
+@app.middleware("http")
+async def only_invited_people(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Closed by default: a new route is private until it is named in OPEN_PATHS."""
+
+    request.state.person = LOCAL_PERSON
+    if invite_required():
+        token = request.cookies.get(SIGN_IN_COOKIE)
+        request.state.person = await run_in_threadpool(BETA.person, token)
+        if request.state.person is None and request.url.path not in OPEN_PATHS:
+            return JSONResponse({"detail": {"code": "sign_in"}}, status_code=401)
+    return await call_next(request)
+
+
+class SignInRequest(BaseModel):
+    code: str = Field(max_length=100)
+
+
+class SessionResponse(BaseModel):
+    signed_in: bool
+
+
+class FeedbackRequest(BaseModel):
+    answer_id: str = Field(max_length=100)
+    verdict: Verdict
 
 
 class AnswerRequest(BaseModel):
@@ -102,7 +152,6 @@ class CitationResponse(BaseModel):
     page_start: int
     page_end: int
     printed_page_label: str | None
-    pdf_url: str
     role: str
     excerpt: str
     relevance: str | None
@@ -126,6 +175,7 @@ class DocumentSummary(BaseModel):
 
 
 class AnswerResponse(BaseModel):
+    answer_id: str
     answer_text: str
     abstained: bool
     abstention_code: str
@@ -135,12 +185,15 @@ class AnswerResponse(BaseModel):
 
 
 def _answer_response(answer: GeneratedAnswer) -> AnswerResponse:
+    citations = [_citation_response(citation) for citation in answer.citations]
+    pages = [f"{item.document_id}:{view.page}" for item in citations for view in item.page_views]
     return AnswerResponse(
+        answer_id=BETA.record_answer(answer.abstention_code, pages),
         answer_text=answer.answer_text,
         abstained=answer.abstained,
         abstention_code=answer.abstention_code,
         model_name=answer.model_name,
-        citations=[_citation_response(citation) for citation in answer.citations],
+        citations=citations,
         points=[
             PointResponse(
                 text=point.text,
@@ -149,6 +202,12 @@ def _answer_response(answer: GeneratedAnswer) -> AnswerResponse:
             for point in answer.points
         ],
     )
+
+
+def image_url(document_id: str, page: int) -> str:
+    """The key opens this page only, so a reader cannot walk through a whole book."""
+
+    return f"/documents/{document_id}/pages/{page}/image?key={BETA.page_key(document_id, page)}"
 
 
 def _page_views(citation, sha256: str) -> list[PageView]:
@@ -162,7 +221,7 @@ def _page_views(citation, sha256: str) -> list[PageView]:
     return [
         PageView(
             page=page,
-            image_url=f"/documents/{citation.document_id}/pages/{page}/image",
+            image_url=image_url(citation.document_id, page),
             boxes=boxes.get(page, []),
         )
         for page in sorted(boxes) or [citation.page_start]
@@ -170,7 +229,7 @@ def _page_views(citation, sha256: str) -> list[PageView]:
 
 
 def _citation_response(citation) -> CitationResponse:
-    """Add the registered title, printed page label, and a PDF link.
+    """Add the registered title, printed page label, and the page pictures.
 
     The printed label comes only from human-entered anchors; otherwise null.
     """
@@ -185,9 +244,8 @@ def _citation_response(citation) -> CitationResponse:
     except (KeyError, ValueError):
         pass
     page_views = _page_views(citation, sha256)
-    page = page_views[0].page
     try:
-        printed = REGISTRY.page_label(citation.document_id, page).printed_label
+        printed = REGISTRY.page_label(citation.document_id, page_views[0].page).printed_label
     except (KeyError, ValueError):
         pass
     return CitationResponse(
@@ -198,7 +256,6 @@ def _citation_response(citation) -> CitationResponse:
         page_start=citation.page_start,
         page_end=citation.page_end,
         printed_page_label=printed,
-        pdf_url=f"/documents/{citation.document_id}/file#page={page}",
         role=citation.role,
         excerpt=citation.excerpt,
         relevance=citation.relevance,
@@ -214,6 +271,7 @@ def _answer_http_error(exc: GeminiConfigError | GeminiAnswerError) -> HTTPExcept
         status_code = 429
     else:
         status_code = 502
+    logger.warning("answer failed code=%s", exc.code)
     return HTTPException(
         status_code=status_code,
         detail={"code": exc.code, "message": str(exc)},
@@ -227,8 +285,32 @@ def health() -> dict[str, str]:
     return {"status": "ok", "resources": readiness()}
 
 
+@app.get("/session")
+def session(request: Request) -> SessionResponse:
+    return SessionResponse(signed_in=request.state.person is not None)
+
+
+@app.post("/session")
+def sign_in(body: SignInRequest, response: Response) -> SessionResponse:
+    token = BETA.sign_in(body.code)
+    if token is None:
+        raise _error(401, "wrong_code")
+    response.set_cookie(
+        SIGN_IN_COOKIE,
+        token,
+        max_age=SIGN_IN_SECONDS,
+        httponly=True,
+        secure=invite_required(),
+        samesite="strict",
+    )
+    return SessionResponse(signed_in=True)
+
+
 @app.get("/documents", response_model=list[DocumentSummary])
 def list_documents() -> list[DocumentSummary]:
+    """The books that can be searched. Others may be registered but not ready."""
+
+    live = live_document_ids()
     return [
         DocumentSummary(
             document_id=record.document_id,
@@ -240,11 +322,12 @@ def list_documents() -> list[DocumentSummary]:
             channel=record.source.channel,
         )
         for record in REGISTRY.documents
+        if record.document_id in live
     ]
 
 
-def _verified_pdf(document_id: str) -> tuple[Path, str]:
-    """Path and filename of a registered PDF that still matches its hash."""
+def _verified_pdf(document_id: str) -> Path:
+    """Path of a registered PDF that still matches its hash."""
 
     try:
         record = REGISTRY.get(document_id)
@@ -262,49 +345,41 @@ def _verified_pdf(document_id: str) -> tuple[Path, str]:
             _verified_files[document_id] = digest.hexdigest() == record.sha256
     if not _verified_files[document_id]:
         raise HTTPException(status_code=409, detail="the PDF no longer matches the registry")
-    return path, record.source_filename
-
-
-@app.get("/documents/{document_id}/file")
-def document_file(document_id: str) -> FileResponse:
-    """Serve a registered PDF inline, only while it matches its recorded hash."""
-
-    path, filename = _verified_pdf(document_id)
-    return FileResponse(
-        path,
-        media_type="application/pdf",
-        content_disposition_type="inline",
-        filename=filename,
-    )
+    return path
 
 
 @app.get("/documents/{document_id}/pages/{page}/image")
-def document_page_image(document_id: str, page: int) -> Response:
+def document_page_image(document_id: str, page: int, key: str = "") -> Response:
     """Picture of one PDF page, without any highlight drawn on it."""
 
-    path, _filename = _verified_pdf(document_id)
+    if not hmac.compare_digest(key.encode(), BETA.page_key(document_id, page).encode()):
+        raise _error(403, "page_not_cited")
+    path = _verified_pdf(document_id)
     with _render_lock, pymupdf.open(path) as document:
         if not 1 <= page <= document.page_count:
             raise HTTPException(status_code=404, detail="unknown page")
-        image = document[page - 1].get_pixmap(dpi=PAGE_IMAGE_DPI, alpha=False).tobytes("png")
-    return Response(image, media_type="image/png", headers={"Cache-Control": "max-age=3600"})
-
-
-@app.post("/ingest", response_model=ExtractedDocument)
-def ingest_document(body: IngestRequest) -> ExtractedDocument:
-    try:
-        document, _output_path = ingest_pdf(body.filename)
-    except IngestionError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return document
+        picture = document[page - 1].get_pixmap(dpi=PAGE_IMAGE_DPI, alpha=False)
+        image = picture.tobytes("jpeg", jpg_quality=PAGE_IMAGE_QUALITY)
+    return Response(
+        image, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"}
+    )
 
 
 @app.post("/answers", response_model=AnswerResponse)
-def create_answer(body: AnswerRequest) -> AnswerResponse:
+def create_answer(body: AnswerRequest, request: Request) -> AnswerResponse:
     try:
-        answer = answer_live_question(body.question)
+        with BETA.question(request.state.person, limits()):
+            answer = answer_live_question(body.question)
+    except LimitReached as exc:
+        raise _error(429, exc.code) from exc
     except GeminiConfigError as exc:
         raise _answer_http_error(exc) from exc
     except GeminiAnswerError as exc:
         raise _answer_http_error(exc) from exc
     return _answer_response(answer)
+
+
+@app.post("/feedback", status_code=204)
+def feedback(body: FeedbackRequest) -> None:
+    if not BETA.record_feedback(body.answer_id, body.verdict):
+        raise _error(404, "unknown_answer")

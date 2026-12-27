@@ -40,11 +40,11 @@ Create a key at [Google AI Studio](https://aistudio.google.com/apikey), then put
 
 ```
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_TIMEOUT_SECONDS=60
 ```
 
-`gemini-3.5-flash` is a free-tier Flash model that answers on a new AI Studio key. `gemini-3.8-flash` is listed for the same key, but during this check it did not return a response. `backend/.env.example` lists the same names.
+`gemini-3.5-flash-lite` is the model the answers were tested with. `backend/.env.example` lists the same names, and the prices the daily spending stop counts with.
 
 The Groq sample scripts still read `GROQ_API_KEY` and `GROQ_MODEL`. Those scripts are separate from `answer_question.py`.
 
@@ -57,7 +57,7 @@ git check-ignore -v backend/.env
 
 `git check-ignore` should name `.gitignore`. It should not ignore `backend/.env.example`.
 
-Start the ingestion API from `backend/`:
+Start the server from `backend/`. Books are added with scripts, never over the network:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
@@ -79,12 +79,10 @@ If Gemini rejects the key, the process exits with `authentication`. A rate limit
 
 ## Frontend
 
-Client application lives in `frontend/`.
+The Amharic page lives in `frontend/`. Start the server first, then run `npm run dev` there and open http://localhost:3000. The page reaches the server under its own address, at `/api`.
 
-## Run with Docker
+On your own computer no invite code is needed. In the container, `TEWAHEDO_REQUIRE_INVITE=1` closes everything to people without one.
 
-From the project root, after Dockerfiles exist in `backend/` and `frontend/`:
+## Run on a server
 
-```bash
-docker compose up --build
-```
+See [docs/deploy.md](docs/deploy.md) for starting, updating, going back, testers, limits and backups.

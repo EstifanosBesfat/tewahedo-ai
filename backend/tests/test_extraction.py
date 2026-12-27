@@ -21,7 +21,6 @@ from app.ingestion.processing import (
     detect_repeated_margin_lines,
 )
 from app.ingestion.similarity import body_text_similarity, compare_documents
-from app.main import app
 from scripts.extract_pdf import run
 
 PAGE_ONE = "ቤተ ክርስቲያን"
@@ -204,12 +203,6 @@ def test_corrupt_and_encrypted_pdfs_raise(tmp_path: Path) -> None:
 
     assert run("corrupt.pdf", raw, extracted) == 1
     assert list(extracted.glob("*.json")) == []
-
-
-def test_app_exposes_ingest_route() -> None:
-    paths = {getattr(route, "path", None) for route in app.routes}
-    assert "/health" in paths
-    assert "/ingest" in paths
 
 
 def test_structured_ocr_cleans_noise_and_preserves_raw_text(tmp_path: Path) -> None:

@@ -18,6 +18,7 @@ from collections.abc import Callable
 from typing import Any, Literal
 from urllib.parse import quote
 
+from app.answers.cost import record_usage
 from app.answers.env import load_backend_env
 from app.answers.groq import (
     MAX_COMPLETION_TOKENS,
@@ -248,15 +249,21 @@ class GeminiAnswerProvider:
     def _reply(self, body: dict[str, object]) -> dict[str, object]:
         for attempt in range(self._max_attempts):
             try:
-                return self._client.generate(self.model_name, body)
+                payload = self._client.generate(self.model_name, body)
             except GeminiAnswerError:
+                record_usage(None)
                 raise
             except Exception as exc:
                 mapped = map_gemini_error(exc)
+                if mapped.code == "timeout":
+                    record_usage(None)
                 delay = _retry_delay(exc, mapped.code, attempt)
                 if attempt + 1 >= self._max_attempts or delay is None:
                     raise mapped from exc
                 self._sleeper(delay)
+                continue
+            record_usage(payload.get("usageMetadata"))
+            return payload
         raise GeminiAnswerError("request_failed", "The Gemini request failed.")
 
 

@@ -13,6 +13,7 @@ import logging
 import os
 import threading
 import time
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
@@ -32,6 +33,7 @@ from app.answers.sections import (
 )
 from app.retrieval.runtime import create_bge_m3_service
 from app.retrieval.service import RetrievalService
+from app.retrieval.store import stored_document_ids
 from app.retrieval.words import WordIndex
 from app.sources.corrections import CorrectionList
 from app.sources.registry import SourceRegistry
@@ -76,6 +78,13 @@ def vector_store_path() -> Path:
         return LIVE_VECTOR_STORE_PATH
     path = Path(configured)
     return path if path.is_absolute() else BACKEND_ROOT / path
+
+
+@lru_cache(maxsize=1)
+def live_document_ids() -> frozenset[str]:
+    """The books readers can search. Known before the search model has loaded."""
+
+    return stored_document_ids(vector_store_path())
 
 
 ResourceState = Literal["idle", "loading", "ready", "failed"]

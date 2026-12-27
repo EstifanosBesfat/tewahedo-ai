@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pytest
+from chromadb.api.shared_system_client import SharedSystemClient
 
 from app.preparation.schemas import PreparedChunk
 from app.retrieval.embeddings import (
@@ -28,6 +31,7 @@ from app.retrieval.store import (
     BGE_M3_COLLECTION_NAME,
     E5_COLLECTION_NAME,
     ChromaVectorStore,
+    stored_document_ids,
 )
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -236,3 +240,37 @@ def test_frozen_e5_v3_results_match_the_parent_recall_rule() -> None:
     assert by_id["direct-05"]["top_5"] is False
     assert by_id["paraphrased-05"]["top_1"] is True
     assert E5_MODEL_NAME == "intfloat/multilingual-e5-small"
+
+
+def test_the_books_in_an_index_are_known_without_the_search_model(tmp_path: Path) -> None:
+    path = tmp_path / "chroma"
+    assert stored_document_ids(path) == frozenset()
+    assert not path.exists()
+    store = ChromaVectorStore(path, BGE_M3_COLLECTION_NAME, BGE_M3_MODEL_NAME, 2)
+    store.upsert([_chunk("10commandments:unit-1")], [[1.0, 0.0]])
+    assert stored_document_ids(path) == {"10commandments"}
+
+
+def test_an_index_can_be_opened_by_several_requests_at_once(tmp_path: Path) -> None:
+    for attempt in range(5):
+        path = tmp_path / f"chroma-{attempt}"
+        ChromaVectorStore(path, BGE_M3_COLLECTION_NAME, BGE_M3_MODEL_NAME, 2).upsert(
+            [_chunk("10commandments:unit-1")], [[1.0, 0.0]]
+        )
+        # A restarted server knows nothing of the file yet.
+        SharedSystemClient.clear_system_cache()
+        start = threading.Barrier(6)
+
+        def books(path: Path = path) -> frozenset[str]:
+            start.wait()
+            return stored_document_ids(path)
+
+        def search_index(path: Path = path) -> int:
+            start.wait()
+            return ChromaVectorStore(path, BGE_M3_COLLECTION_NAME, BGE_M3_MODEL_NAME, 2).count
+
+        with ThreadPoolExecutor(6) as pool:
+            opened = [pool.submit(books) for _ in range(3)] + [
+                pool.submit(search_index) for _ in range(3)
+            ]
+            assert [task.result() for task in opened] == [{"10commandments"}] * 3 + [1] * 3

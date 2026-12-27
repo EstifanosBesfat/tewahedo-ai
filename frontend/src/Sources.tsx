@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { API_URL, type AnswerPoint, type Citation, type PageView } from "./api";
+import { API_URL, type AnswerPoint, type Citation, type PageView } from "./api.ts";
 
 const CONTEXT = 140;
 
@@ -43,7 +43,7 @@ function PointRow({ point, rank }: { point: AnswerPoint; rank: number }) {
   const [open, setOpen] = useState(false);
   const { citation } = point;
   return (
-    <li className="rounded-xl border border-line bg-card px-4 py-3">
+    <li className="rounded-xl border border-line bg-parchment px-4 py-3">
       <p className="text-lg leading-relaxed">
         {rank}. {point.text}
       </p>
@@ -53,7 +53,7 @@ function PointRow({ point, rank }: { point: AnswerPoint; rank: number }) {
         <button
           type="button"
           aria-expanded={open}
-          className="mt-1 text-left text-sm font-semibold text-pine underline hover:text-gold"
+          className="min-h-11 text-left text-sm font-semibold text-pine underline hover:text-gold"
           onClick={() => setOpen(!open)}
         >
           {open ? "ምንጩን ደብቅ" : "ምንጩን አሳይ"} · {sourceName(citation)}
@@ -73,7 +73,7 @@ function sourceName(citation: Citation): string {
 
 function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
   return (
-    <li className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
+    <li className="rounded-xl border border-line bg-parchment px-4 py-3 text-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-semibold">
           {rank}. {sourceName(citation)}
@@ -83,7 +83,7 @@ function SourceCard({ citation, rank }: { citation: Citation; rank: number }) {
             className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
               citation.relevance === "high"
                 ? "bg-pine text-parchment"
-                : "border border-line bg-parchment"
+                : "border border-line bg-card"
             }`}
           >
             {relevanceLabel[citation.relevance] ?? citation.relevance}
@@ -102,24 +102,14 @@ function SourceDetails({ citation }: { citation: Citation }) {
       <p className="mt-2 text-base leading-loose whitespace-pre-line text-ink/80">
         {markQuotes(citation.excerpt, citation.quotes)}
       </p>
-      <div className="mt-2 flex flex-wrap gap-4 font-semibold text-pine">
-        <button
-          type="button"
-          aria-expanded={open}
-          className="underline hover:text-gold"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "ገጹን ደብቅ" : "ገጹን አሳይ"}
-        </button>
-        <a
-          href={`${API_URL}${citation.pdf_url}`}
-          target="_blank"
-          rel="noreferrer"
-          className="underline hover:text-gold"
-        >
-          PDF ክፈት
-        </a>
-      </div>
+      <button
+        type="button"
+        aria-expanded={open}
+        className="min-h-11 font-semibold text-pine underline hover:text-gold"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "ገጹን ደብቅ" : "ገጹን አሳይ"}
+      </button>
       {open
         ? citation.page_views.map((view) => <PagePicture key={view.page} view={view} />)
         : null}
@@ -133,24 +123,25 @@ function PagePicture({ view }: { view: PageView }) {
     return <p className="mt-3">የገጹን ምስል ማሳየት አልተቻለም።</p>;
   }
   return (
-    <figure className="mt-3">
-      {view.boxes.length === 0 ? (
-        <figcaption className="mb-2 text-ink/80">
-          ጥቅሱ በገጹ ላይ ያለበትን ትክክለኛ ቦታ ማግኘት አልተቻለም።
-        </figcaption>
-      ) : null}
+    <figure className="mt-1">
+      <figcaption className="mb-2 text-ink/80">
+        {view.boxes.length === 0 ? "ጥቅሱ በገጹ ላይ ያለበትን ትክክለኛ ቦታ ማግኘት አልተቻለም። " : null}
+        ገጹን በትልቁ ለማየት ምስሉን ይንኩ።
+      </figcaption>
       <div className="relative overflow-hidden rounded-lg border border-line">
-        <img
-          src={`${API_URL}${view.image_url}`}
-          alt={`PDF ገጽ ${view.page}`}
-          className="block w-full"
-          onError={() => setFailed(true)}
-        />
+        <a href={`${API_URL}${view.image_url}`} target="_blank" rel="noreferrer">
+          <img
+            src={`${API_URL}${view.image_url}`}
+            alt={`PDF ገጽ ${view.page}`}
+            className="block w-full"
+            onError={() => setFailed(true)}
+          />
+        </a>
         {view.boxes.map(([left, top, right, bottom]) => (
           <span
             key={`${left}-${top}-${right}-${bottom}`}
             aria-hidden="true"
-            className="absolute rounded-sm bg-yellow-300/50 mix-blend-multiply"
+            className="pointer-events-none absolute rounded-sm bg-yellow-300/50 mix-blend-multiply"
             style={{
               left: `${left * 100 - 0.4}%`,
               top: `${top * 100 - 0.2}%`,

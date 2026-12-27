@@ -7,16 +7,20 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 
 ## Where we stopped
 
-**Last updated: 26 December 2026.** We are in Week 1, which started two days early. Week 1 is not finished.
+**Last updated: 27 December 2026.** Claude's part of Week 1 is finished except for the steady misses and the unseen test.
+Week 2 started a week early.
 
-- **Done:** the second Gemini check of every explained answer, Amharic messages for a limit, an outage and a missing
-  answer, a correction list for words the scan got wrong, a test runner that asks questions several times, and the cost
-  per question. This plan is now shown to Claude at the start of each session and kept up to date by a hook.
-- **Not done:** the unseen test has no score. 13 of the 37 test questions still have to be asked with the finished check.
-  The steady misses (14, 15, 16, 18, 19) are not fixed. Answer 8 can still call Joshua God.
-- **Next for Claude:** ask the 13 remaining questions when the free daily limit allows it, then start Week 2.
-- **Waiting on the lead:** approve the 6 word corrections (most urgent: the first one), send 30 real questions, confirm
-  8 test questions, and decide on paid Gemini, the private repository and the permissions.
+- **Done:** all 37 test questions were asked with the finished check: 27 of 37 complete, 91 of 101 points, 5 of 5 outside
+  questions declined. That is about the same as on 24 December (28 complete, 90 points). For Week 2: invite codes, daily
+  limits, a spending stop, page pictures instead of whole PDFs, no uploads over the internet, an Amharic start page made for
+  phones, feedback buttons, backups, container files and server instructions.
+- **Not done:** the container was never built or run, because the laptop has too little free memory. So the Week 2 goal
+  (the same test score from the container) is open, and going back to an older version is written down but not tried.
+  The unseen test has no score. The steady misses (14, 15, 16, 18, 19) are not fixed. Answer 8 still calls Joshua God.
+- **Next for Claude:** build and test the container as soon as there is a server, or enough free memory on the laptop.
+- **Waiting on the lead:** choose the hosting, approve the 6 word corrections (most urgent: the first one), send 30 real
+  questions, confirm 8 test questions, check the Amharic wording, and decide on paid Gemini, the private repository and
+  the permissions.
 
 ## Where we start (24 December 2026)
 
@@ -26,6 +30,7 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 - Everything runs on one laptop. There are no Dockerfiles, although `docker-compose.yml` expects them.
 - Before anyone else can use it: the frontend calls a fixed `http://127.0.0.1:8000`, the API only accepts
   the local frontend, there is no sign-in or request limit, and the PDF ingestion route must not be public.
+  All of this was solved on 27 December (see Week 2).
 - The GitHub repository is public and the newer work has never been pushed.
 
 ## Week 1 (28 Dec to 3 Jan): an honest test and safer answers
@@ -40,17 +45,17 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 
 **Done when:** the unseen test has a first score, and no unsupported claim is found in the answers checked against their pages.
 
-**Progress on 26 December 2026.** Week 1 is not finished: the unseen test has no score yet, and answer 8 still holds a wrong claim
+**Progress on 27 December 2026.** Week 1 is not finished: the unseen test has no score yet, and answer 8 still holds a wrong claim
 until its word correction is approved. Details: `backend/data/evaluation/answer-test-week1-2026-12-26-report.md`
 
 | Task | State |
 |---|---|
 | Unseen test | **Waiting for the lead's questions.** The test runner is ready. Questions go in `backend/data/private/real-questions.txt`, which stays out of Git |
-| Test with the finished check | 24 of 37 questions asked, then the free daily limit was reached: 72 of 81 points, the same as on 24 December. **13 questions left** |
+| Test with the finished check | Done, one try each, judged only by Claude: 27 of 37 complete, 91 of 101 points, 5 of 5 outside questions declined. Incomplete: 2, 6, 9, 14, 15, 16, 18, 19, 21, 28 |
 | Steadiness, three tries each | Done for the 9 incomplete questions: 53 of 78 points. 14, 15 and 19 miss the same point every time |
 | Second Gemini check | **Kept.** It found a real error that the 24 December reading missed, and it corrects only the wrong claim. It is a safety net: it also let that error pass once |
 | Steady misses 14, 15, 16, 18, 19 | **Not fixed.** The cause is known. Two general wordings were tried and neither was kept |
-| Amharic messages | Done. A native reader still has to check the wording |
+| Amharic messages | Done. "The books disagree" no longer sends the reader to a priest. "Not in our books" still does. A native reader still has to check the wording |
 | Cost per question | Measured: see "Costs" |
 | Lead: approve 6 corrections | Open, most urgent. Without the first one, answers can call Joshua God |
 | Lead: confirm 8 questions | Open: `backend/data/evaluation/answer-test-confirm-8.md` |
@@ -70,6 +75,19 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | An Amharic start page: today's page is an English page for developers | Check the Amharic wording |
 
 **Done when:** the app runs from its container with the same test score as on the laptop.
+
+**Progress on 27 December 2026.** Everything below was tested on the laptop, not in a container and not on a real phone.
+
+| Task | State |
+|---|---|
+| Dockerfiles, address, health check, instructions | Written: `docs/deploy.md`. **Never built or run.** The page and the server now share one address, so there is none to configure |
+| Same score from the container | **Open.** Compare the found passages with the laptop's first: that costs no Gemini requests |
+| Invite codes, limits, spending stop | Done. 20 questions a person and 2 dollars a day for everyone. Both are settings, and the lead can change them |
+| No uploads, page pictures only | Done. The upload address and the whole PDFs are gone. A reader can open only pages that an answer showed |
+| Phone layout and feedback buttons | Done, checked on a phone-sized screen. Feedback keeps the pages, never the question, so a "wrong" click does not say what was asked |
+| Backups | Done, and putting one back was tested. Going back to an older version is **not tried**: it needs the container |
+| Amharic start page | Done. It shows the live books and says that questions go to Google |
+| Lead: hosting, account, Gemini key, testers, Amharic wording | Open |
 
 ## Week 3 (11 to 17 Jan): private beta and more books
 

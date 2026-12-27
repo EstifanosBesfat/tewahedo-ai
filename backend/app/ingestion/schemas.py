@@ -45,7 +45,3 @@ class ExtractedDocument(BaseModel):
     encoding: str
     pages: list[PageText]
     quality_summary: dict[str, int | float]
-
-
-class IngestRequest(BaseModel):
-    filename: str = Field(min_length=1)

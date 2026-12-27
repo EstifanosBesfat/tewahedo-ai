@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.answers.gemini import GeminiAnswerError, GeminiConfigError
 from app.answers.schemas import AnswerPoint, Citation, GeneratedAnswer
-from app.main import app
+from app.main import app, image_url
 
 
 def _answer() -> GeneratedAnswer:
@@ -52,13 +52,12 @@ def test_create_answer_returns_text_and_citations(monkeypatch) -> None:
             "page_start": 1,
             "page_end": 1,
             "printed_page_label": None,
-            "pdf_url": "/documents/meron/file#page=1",
             "role": "supports_answer",
             "excerpt": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ነው።",
             "relevance": None,
             "quotes": [],
             "page_views": [
-                {"page": 1, "image_url": "/documents/meron/pages/1/image", "boxes": []}
+                {"page": 1, "image_url": image_url("meron", 1), "boxes": []}
             ],
         }
     ]
@@ -74,7 +73,7 @@ def test_each_point_carries_its_own_source(monkeypatch) -> None:
     monkeypatch.setattr("app.main.answer_live_question", lambda question: listed)
     body = TestClient(app).post("/answers", json={"question": "ምን ምን ናቸው?"}).json()
     assert [point["text"] for point in body["points"]] == ["አንድ", "ሁለት"]
-    assert body["points"][0]["citation"]["pdf_url"] == "/documents/meron/file#page=1"
+    assert body["points"][0]["citation"]["page_views"][0]["page"] == 1
     assert body["points"][1]["citation"] is None
 
 

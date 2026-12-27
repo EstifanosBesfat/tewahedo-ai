@@ -1,0 +1,17 @@
+# Nothing enters the image unless it is named here. The key (.env) and data/private never do.
+*
+!app
+!scripts
+!requirements-server.txt
+!constraints.txt
+!data
+data/*
+!data/sources
+!data/processed
+!data/positions
+!data/raw
+!data/vectorstore
+data/vectorstore/*
+!data/vectorstore/bge-m3-6-books
+**/__pycache__
+**/.env

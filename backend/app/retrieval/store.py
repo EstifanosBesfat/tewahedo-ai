@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -10,6 +11,29 @@ from app.retrieval.schemas import SearchResult
 
 E5_COLLECTION_NAME = "tewahedo_multilingual_e5_small_v1"
 BGE_M3_COLLECTION_NAME = "tewahedo_bge_m3_dense_v1"
+
+
+# Chroma fails when two threads open the same folder for the first time together.
+_open_lock = threading.Lock()
+
+
+def _open_client(persist_path: Path) -> Any:
+    import chromadb
+
+    with _open_lock:
+        return chromadb.PersistentClient(path=str(persist_path))
+
+
+def stored_document_ids(
+    persist_path: Path, collection_name: str = BGE_M3_COLLECTION_NAME
+) -> frozenset[str]:
+    """The documents an index holds, read without an embedding model."""
+
+    if not persist_path.is_dir():
+        return frozenset()
+    collection = _open_client(persist_path).get_collection(collection_name)
+    metadatas = collection.get(include=["metadatas"])["metadatas"] or []
+    return frozenset(str(metadata["document_id"]) for metadata in metadatas)
 
 
 class ChromaVectorStore:
@@ -26,10 +50,8 @@ class ChromaVectorStore:
         if dimension < 1:
             raise ValueError("dimension must be positive")
         if client is None:
-            import chromadb
-
             persist_path.mkdir(parents=True, exist_ok=True)
-            client = chromadb.PersistentClient(path=str(persist_path))
+            client = _open_client(persist_path)
 
         self._client = client
         self.collection_name = collection_name

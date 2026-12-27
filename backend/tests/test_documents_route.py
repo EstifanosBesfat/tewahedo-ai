@@ -63,6 +63,7 @@ def registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(main, "REGISTRY", SourceRegistry.load(path))
     monkeypatch.setattr(main, "RAW_DIR", raw)
     monkeypatch.setattr(main, "_verified_files", {})
+    monkeypatch.setattr(main, "live_document_ids", lambda: {"meron"})
     return raw
 
 
@@ -80,20 +81,12 @@ def test_lists_registered_documents(registry: Path) -> None:
     }
 
 
-def test_serves_a_registered_pdf_inline(registry: Path) -> None:
-    response = TestClient(main.app).get("/documents/meron/file")
-    assert response.status_code == 200
-    assert response.content == PDF_BYTES
-    assert response.headers["content-type"] == "application/pdf"
-    assert response.headers["content-disposition"].startswith("inline")
-
-
 @pytest.mark.parametrize(
     ("document_id", "status"),
     [("unknown", 404), ("missing", 404), ("changed", 409)],
 )
 def test_refuses_unknown_missing_or_changed_files(registry: Path, document_id: str, status: int) -> None:
-    assert TestClient(main.app).get(f"/documents/{document_id}/file").status_code == status
+    assert TestClient(main.app).get(main.image_url(document_id, 1)).status_code == status
 
 
 def test_answer_citations_link_to_the_cited_pdf_page(registry: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -122,7 +115,6 @@ def test_answer_citations_link_to_the_cited_pdf_page(registry: Path, monkeypatch
     monkeypatch.setattr(main, "answer_live_question", lambda question: answer)
     citation = TestClient(main.app).post("/answers", json={"question": "ሜሮን ምንድን ነው?"}).json()["citations"][0]
     assert citation["document_title"] == "ምስጢረ ሜሮን"
-    assert citation["pdf_url"] == "/documents/meron/file#page=1"
     assert citation["printed_page_label"] == "፩"
     assert citation["page_start"] == 1
 
@@ -168,26 +160,25 @@ def test_citations_carry_the_quoted_lines_and_open_their_page(
     citation = TestClient(main.app).post("/answers", json={"question": "ሜሮን?"}).json()["citations"][0]
     assert citation["relevance"] == "high"
     assert citation["quotes"] == [quote]
-    assert citation["pdf_url"] == "/documents/meron/file#page=2"
     assert citation["page_views"] == [
         {
             "page": 2,
-            "image_url": "/documents/meron/pages/2/image",
+            "image_url": main.image_url("meron", 2),
             "boxes": [[0.1, 0.2, 0.5, 0.3]],
         }
     ]
 
 
-def test_page_image_is_a_png_of_an_existing_page(registry: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_page_image_is_a_small_picture_of_an_existing_page(registry: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     with pymupdf.open() as document:
         document.new_page()
         document.save(registry / "meron.pdf")
     monkeypatch.setattr(main, "_verified_files", {"meron": True})
     client = TestClient(main.app)
-    response = client.get("/documents/meron/pages/1/image")
+    response = client.get(main.image_url("meron", 1))
     assert response.status_code == 200
-    assert response.headers["content-type"] == "image/png"
-    assert response.content.startswith(b"\x89PNG")
-    assert client.get("/documents/meron/pages/0/image").status_code == 404
-    assert client.get("/documents/meron/pages/2/image").status_code == 404
-    assert client.get("/documents/changed/pages/1/image").status_code == 409
+    assert response.headers["content-type"] == "image/jpeg"
+    assert response.content.startswith(b"\xff\xd8")
+    assert client.get(main.image_url("meron", 0)).status_code == 404
+    assert client.get(main.image_url("meron", 2)).status_code == 404
+    assert client.get(main.image_url("changed", 1)).status_code == 409
