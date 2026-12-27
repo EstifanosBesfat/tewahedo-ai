@@ -1,75 +1,4 @@
 {
-  "answer-test-02": {
-    "question": "የንስሐ ምልክቶች ምን ምን ናቸው?",
-    "model": "gemini-3.5-flash-lite",
-    "answer_text": "የንስሐ ምልክቶች የሚከተሉት ናቸው\n- ኃጢአትን መናዘዝ\n- ስለሠሩት ኃጢአት መጨነቅና ማፈር\n- መፀፀት መከራን መቀበልና ዕንባ\n- ጥልቅ ኀዘንና ራስን ማዋረድ\n- የኃጢአትን ውጤት ማስተካከል\n- ለኃጢአተኞች ማዘን\n- ሌሎች ስሜቶች\n- መንፈሳዊ ጽናት\n- በተቀደሰ ሕይወት መኖር",
-    "abstained": false,
-    "corrected_claims": 0,
-    "cited": [
-      "yeniseha-hiywet:chunk-0192",
-      "yeniseha-hiywet:chunk-0198",
-      "yeniseha-hiywet:chunk-0200"
-    ],
-    "points": [
-      [
-        "ኃጢአትን መናዘዝ",
-        "yeniseha-hiywet:chunk-0192"
-      ],
-      [
-        "ስለሠሩት ኃጢአት መጨነቅና ማፈር",
-        "yeniseha-hiywet:chunk-0198"
-      ],
-      [
-        "መፀፀት መከራን መቀበልና ዕንባ",
-        "yeniseha-hiywet:chunk-0200"
-      ],
-      [
-        "ጥልቅ ኀዘንና ራስን ማዋረድ",
-        "yeniseha-hiywet:chunk-0205"
-      ],
-      [
-        "የኃጢአትን ውጤት ማስተካከል",
-        "yeniseha-hiywet:chunk-0209"
-      ],
-      [
-        "ለኃጢአተኞች ማዘን",
-        "yeniseha-hiywet:chunk-0209"
-      ],
-      [
-        "ሌሎች ስሜቶች",
-        "yeniseha-hiywet:chunk-0212"
-      ],
-      [
-        "መንፈሳዊ ጽናት",
-        "yeniseha-hiywet:chunk-0213"
-      ],
-      [
-        "በተቀደሰ ሕይወት መኖር",
-        "yeniseha-hiywet:chunk-0215"
-      ]
-    ],
-    "checks": {
-      "declined_as_expected": true,
-      "cited_expected_passage": true,
-      "unproven_points": 0
-    },
-    "judged": {
-      "by": "Claude, not yet checked by a person",
-      "points_included": [
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false
-      ],
-      "note": null
-    }
-  },
   "answer-test-01": {
     "question": "ንስሐ ለመግባት የሚያስፈልጉ ቅድመ ዝግጅቶች ምን ምን ናቸው?",
     "model": "gemini-3.5-flash-lite",
@@ -155,16 +84,55 @@
       "note": null
     }
   },
-  "answer-test-04": {
-    "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+  "answer-test-02": {
+    "question": "የንስሐ ምልክቶች ምን ምን ናቸው?",
     "model": "gemini-3.5-flash-lite",
-    "answer_text": "ንስሐ «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት ወይም በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+    "answer_text": "የንስሐ ምልክቶች የሚከተሉት ናቸው\n- ኃጢአትን መናዘዝ\n- ስለሠሩት ኃጢአት መጨነቅና ማፈር\n- መፀፀት መከራን መቀበልና ዕንባ\n- ጥልቅ ኀዘንና ራስን ማዋረድ\n- የኃጢአትን ውጤት ማስተካከል\n- ለኃጢአተኞች ማዘን\n- ሌሎች ስሜቶች\n- መንፈሳዊ ጽናት\n- በተቀደሰ ሕይወት መኖር",
     "abstained": false,
     "corrected_claims": 0,
     "cited": [
-      "yeniseha-hiywet:chunk-0005"
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0198",
+      "yeniseha-hiywet:chunk-0200"
     ],
-    "points": [],
+    "points": [
+      [
+        "ኃጢአትን መናዘዝ",
+        "yeniseha-hiywet:chunk-0192"
+      ],
+      [
+        "ስለሠሩት ኃጢአት መጨነቅና ማፈር",
+        "yeniseha-hiywet:chunk-0198"
+      ],
+      [
+        "መፀፀት መከራን መቀበልና ዕንባ",
+        "yeniseha-hiywet:chunk-0200"
+      ],
+      [
+        "ጥልቅ ኀዘንና ራስን ማዋረድ",
+        "yeniseha-hiywet:chunk-0205"
+      ],
+      [
+        "የኃጢአትን ውጤት ማስተካከል",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ለኃጢአተኞች ማዘን",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ሌሎች ስሜቶች",
+        "yeniseha-hiywet:chunk-0212"
+      ],
+      [
+        "መንፈሳዊ ጽናት",
+        "yeniseha-hiywet:chunk-0213"
+      ],
+      [
+        "በተቀደሰ ሕይወት መኖር",
+        "yeniseha-hiywet:chunk-0215"
+      ]
+    ],
     "checks": {
       "declined_as_expected": true,
       "cited_expected_passage": true,
@@ -175,7 +143,14 @@
       "points_included": [
         true,
         true,
-        true
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
       ],
       "note": null
     }
@@ -208,26 +183,26 @@
       "note": null
     }
   },
-  "answer-test-06": {
-    "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+  "answer-test-04": {
+    "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
     "model": "gemini-3.5-flash-lite",
-    "answer_text": "አይደለም፤ ኃጢአትን በተግባር ባይፈጽምም በልቡ የኃጢአት ፍቅርና ፍላጎት እያለ ኃጢአትን ያልሠራ ሰው ንስሐ ገብቷል ሊባል አይችልም። ምክንያቱም ንስሐ የሚባለው ኃጢአትን ከልቡና፣ ከማሰብና ከመሥራት ፈጽሞ መከልከልና መተው በመሆኑ እንዲሁም የኃጢአት ፍቅር ከልቡ ሳይወጣ ኃጢአትን ያልሠራ ሰው ኃጢአትን ትቷል ሊባል የማይችል ስለሆነ ነው።",
+    "answer_text": "ንስሐ «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት ወይም በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
     "abstained": false,
     "corrected_claims": 0,
     "cited": [
-      "yeniseha-hiywet:chunk-0009"
+      "yeniseha-hiywet:chunk-0005"
     ],
     "points": [],
     "checks": {
       "declined_as_expected": true,
-      "cited_expected_passage": false,
+      "cited_expected_passage": true,
       "unproven_points": 0
     },
     "judged": {
       "by": "Claude, not yet checked by a person",
       "points_included": [
         true,
-        false,
+        true,
         true
       ],
       "note": null
@@ -260,6 +235,31 @@
       "note": null
     }
   },
+  "answer-test-06": {
+    "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "አይደለም፤ ኃጢአትን በተግባር ባይፈጽምም በልቡ የኃጢአት ፍቅርና ፍላጎት እያለ ኃጢአትን ያልሠራ ሰው ንስሐ ገብቷል ሊባል አይችልም። ምክንያቱም ንስሐ የሚባለው ኃጢአትን ከልቡና፣ ከማሰብና ከመሥራት ፈጽሞ መከልከልና መተው በመሆኑ እንዲሁም የኃጢአት ፍቅር ከልቡ ሳይወጣ ኃጢአትን ያልሠራ ሰው ኃጢአትን ትቷል ሊባል የማይችል ስለሆነ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0009"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": false,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        false,
+        true
+      ],
+      "note": null
+    }
+  },
   "answer-test-07": {
     "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
     "model": "gemini-3.5-flash-lite",
@@ -279,32 +279,6 @@
       "by": "Claude, not yet checked by a person",
       "points_included": [
         true,
-        true
-      ],
-      "note": null
-    }
-  },
-  "answer-test-09": {
-    "question": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ ይበቃዋልን?",
-    "model": "gemini-3.5-flash-lite",
-    "answer_text": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ በቂ አይደለም፤ የተሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት። ምክንያቱም በንስሐ ጊዜ ኃጢአትን መናዘዝ ብቻ ሳይሆን በተሠራው ኃጢአት የደረሰውን ጉዳት መካስ፣ የተበላሸውን መጠገን፣ የተጣመመውን ማስተካከልና የተቀማውን መመለስ ጭምር ይገባል። ለዚህም ምሳሌ የሚሆነን ቀራጩ ዘኬዎስ ሲሆን፥ እርሱ ንስሐ በገባ ጊዜ ካለው ሁሉ እኩሌታውን ለድሆች እንደሚሰጥና ማንንም በሐሰት ከሰሰ አራት እጥፍ እንደሚመልስ በመናገር የበደለውን መካስ እንደሚገባው አሳይቷል።",
-    "abstained": false,
-    "corrected_claims": 0,
-    "cited": [
-      "yeniseha-hiywet:chunk-0209"
-    ],
-    "points": [],
-    "checks": {
-      "declined_as_expected": true,
-      "cited_expected_passage": true,
-      "unproven_points": 0
-    },
-    "judged": {
-      "by": "Claude, not yet checked by a person",
-      "points_included": [
-        true,
-        true,
-        false,
         true
       ],
       "note": null
@@ -338,14 +312,14 @@
       "note": "All points are there, but it calls Joshua God («እግዚአብሔር ኢያሱ»). A stray mark in the scanned text causes this, and the check missed it."
     }
   },
-  "answer-test-11": {
-    "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+  "answer-test-09": {
+    "question": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ ይበቃዋልን?",
     "model": "gemini-3.5-flash-lite",
-    "answer_text": "የሎጥ ሚስት ታሪክ የንስሐን ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደማያስፈልግና በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንዳለብን ያስተምራል። ምክንያቱም ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስላልሆነና ወደሰዶም አለመመልከትም ጭምር ያስፈልጋል። ለምሳሌ የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ወጣችና እሳቱም አላቃጠላትም፤ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች።",
+    "answer_text": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ በቂ አይደለም፤ የተሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት። ምክንያቱም በንስሐ ጊዜ ኃጢአትን መናዘዝ ብቻ ሳይሆን በተሠራው ኃጢአት የደረሰውን ጉዳት መካስ፣ የተበላሸውን መጠገን፣ የተጣመመውን ማስተካከልና የተቀማውን መመለስ ጭምር ይገባል። ለዚህም ምሳሌ የሚሆነን ቀራጩ ዘኬዎስ ሲሆን፥ እርሱ ንስሐ በገባ ጊዜ ካለው ሁሉ እኩሌታውን ለድሆች እንደሚሰጥና ማንንም በሐሰት ከሰሰ አራት እጥፍ እንደሚመልስ በመናገር የበደለውን መካስ እንደሚገባው አሳይቷል።",
     "abstained": false,
     "corrected_claims": 0,
     "cited": [
-      "yeniseha-hiywet:chunk-0233"
+      "yeniseha-hiywet:chunk-0209"
     ],
     "points": [],
     "checks": {
@@ -358,6 +332,7 @@
       "points_included": [
         true,
         true,
+        false,
         true
       ],
       "note": null
@@ -389,6 +364,31 @@
       "note": null
     }
   },
+  "answer-test-11": {
+    "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የሎጥ ሚስት ታሪክ የንስሐን ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደማያስፈልግና በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንዳለብን ያስተምራል። ምክንያቱም ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስላልሆነና ወደሰዶም አለመመልከትም ጭምር ያስፈልጋል። ለምሳሌ የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ወጣችና እሳቱም አላቃጠላትም፤ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0233"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
   "answer-test-12": {
     "question": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል ይቻላልን?",
     "model": "gemini-3.5-flash-lite",
@@ -397,6 +397,31 @@
     "corrected_claims": 0,
     "cited": [
       "yeniseha-hiywet:chunk-0077"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-13": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ምክንያት መደርደርና ማካካሻ መስጠት ኃጢአትን በመሸፋፈን ቅጣትን ለመቀነስና ለማቅለል መጣር ሲሆን፣ ራስን በማጽደቅ መመጻደቅ ግን ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራል። ነቢዩ ዳዊት ኃጢአቱን ባልተረዳበት ጊዜ ንስሐ ለመግባት አላሰበም ነበር ነገር ግን በነቢዩ ናታን ሲነገረው ንስሐ ገብቷል፤ ኢዮብም ራሱን ጻድቅ አድርጎ ከመመጻደቅ በቀር በደሉን አላወቀም ነበር፤ ጌታችንም ፈሪሳዊውን ሰው ራሱን ከፍ ከፍ የሚያደርግ ይዋረዳልና በማለት ገሠጾታል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196"
     ],
     "points": [],
     "checks": {
@@ -438,31 +463,6 @@
       "note": null
     }
   },
-  "answer-test-13": {
-    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
-    "model": "gemini-3.5-flash-lite",
-    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ምክንያት መደርደርና ማካካሻ መስጠት ኃጢአትን በመሸፋፈን ቅጣትን ለመቀነስና ለማቅለል መጣር ሲሆን፣ ራስን በማጽደቅ መመጻደቅ ግን ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራል። ነቢዩ ዳዊት ኃጢአቱን ባልተረዳበት ጊዜ ንስሐ ለመግባት አላሰበም ነበር ነገር ግን በነቢዩ ናታን ሲነገረው ንስሐ ገብቷል፤ ኢዮብም ራሱን ጻድቅ አድርጎ ከመመጻደቅ በቀር በደሉን አላወቀም ነበር፤ ጌታችንም ፈሪሳዊውን ሰው ራሱን ከፍ ከፍ የሚያደርግ ይዋረዳልና በማለት ገሠጾታል።",
-    "abstained": false,
-    "corrected_claims": 0,
-    "cited": [
-      "yeniseha-hiywet:chunk-0195",
-      "yeniseha-hiywet:chunk-0196"
-    ],
-    "points": [],
-    "checks": {
-      "declined_as_expected": true,
-      "cited_expected_passage": true,
-      "unproven_points": 0
-    },
-    "judged": {
-      "by": "Claude, not yet checked by a person",
-      "points_included": [
-        true,
-        true
-      ],
-      "note": null
-    }
-  },
   "answer-test-15": {
     "question": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል የተባለው ለምንድን ነው?",
     "model": "gemini-3.5-flash-lite",
@@ -488,6 +488,31 @@
       "note": null
     }
   },
+  "answer-test-16": {
+    "question": "ፆም ማለት ከምግብ መከልከል ብቻ ነው እንዴ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጾም ማለት ከምግብ ብቻ መከልከል አይደለም፤ ከኃጢአት ኹሉ መከልከል እንጂ። ምክንያቱም የጾም መሥዋዕት ማለት ከምግብ ብቻ መከልከል አይደለምና፤ እየጾምኩ ነው እያለ ራሱን ከምግብ ብቻ የሚከለክል ሰው ቢኖር እርሱ ጾምን እያቃለለና እያጥላላ ነውና።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0069"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
   "answer-test-17": {
     "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
     "model": "gemini-3.5-flash-lite",
@@ -507,6 +532,31 @@
       "by": "Claude, not yet checked by a person",
       "points_included": [
         true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-18": {
+    "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመን ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0020"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false
       ],
       "note": null
     }
@@ -559,31 +609,6 @@
       "note": null
     }
   },
-  "answer-test-18": {
-    "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
-    "model": "gemini-3.5-flash-lite",
-    "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመን ነው።",
-    "abstained": false,
-    "corrected_claims": 0,
-    "cited": [
-      "semaetinet-ayamlitachu:chunk-0020"
-    ],
-    "points": [],
-    "checks": {
-      "declined_as_expected": true,
-      "cited_expected_passage": true,
-      "unproven_points": 0
-    },
-    "judged": {
-      "by": "Claude, not yet checked by a person",
-      "points_included": [
-        true,
-        true,
-        false
-      ],
-      "note": null
-    }
-  },
   "answer-test-21": {
     "question": "ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነውን?",
     "model": "gemini-3.5-flash-lite",
@@ -604,31 +629,6 @@
       "by": "Claude, not yet checked by a person",
       "points_included": [
         true,
-        true,
-        true,
-        false
-      ],
-      "note": null
-    }
-  },
-  "answer-test-16": {
-    "question": "ፆም ማለት ከምግብ መከልከል ብቻ ነው እንዴ?",
-    "model": "gemini-3.5-flash-lite",
-    "answer_text": "ጾም ማለት ከምግብ ብቻ መከልከል አይደለም፤ ከኃጢአት ኹሉ መከልከል እንጂ። ምክንያቱም የጾም መሥዋዕት ማለት ከምግብ ብቻ መከልከል አይደለምና፤ እየጾምኩ ነው እያለ ራሱን ከምግብ ብቻ የሚከለክል ሰው ቢኖር እርሱ ጾምን እያቃለለና እያጥላላ ነውና።",
-    "abstained": false,
-    "corrected_claims": 0,
-    "cited": [
-      "semaetinet-ayamlitachu:chunk-0069"
-    ],
-    "points": [],
-    "checks": {
-      "declined_as_expected": true,
-      "cited_expected_passage": true,
-      "unproven_points": 0
-    },
-    "judged": {
-      "by": "Claude, not yet checked by a person",
-      "points_included": [
         true,
         true,
         false
@@ -708,6 +708,301 @@
         true,
         true
       ],
+      "note": null
+    }
+  },
+  "answer-test-25": {
+    "question": "ከአንድ በላይ ማግባት ይፈቀዳልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "በአዲስ ኪዳን አንዲት ሚስት ለአንድ ባል የሚለው ሕግ የጸና በመሆኑ ከአንድ በላይ ማግባት አይፈቀድም። በአዲስ ኪዳን አንዲት ሚስት ለአንድ ባል ለአንዲት ሚስት የሚለው ሕግ ጸንቷል። ምንም በቂ ሀብትና ንብረት ቢኖረው ሁሉንም እኩል እወዳለሁ አስተዳድራለሁ ቢልም እንኳ ከአንድ በላይ ያገባ ወንድም ሆነ ሴት አመንዝራ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0071"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-26": {
+    "question": "የፈጣሪን ስም ስንጠራ ምን ዓይነት ስሜት ሊኖረን ይገባል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የፈጣሪን ስም ስንጠራ ባማረ ቃል፣ በአክብሮት፣ በመፍራትና በመንቀጥቀጥ እንዲሁም በታላቅ ትሕትና ልንጠራው ይገባል። ይህ ቅዱስ ስም የፈጣሪያችን ስም በመሆኑ እና እግዚአብሔር በውስጣችን መኖሩ ከሚታወቀው ለቅዱስ ስሙ ከምንሰጠው ፍቅር የተሞላበት አክብሮት ስለሚመነጭ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0022",
+      "10commandments:chunk-0029"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-27": {
+    "question": "ጸሎት ማለት ምን ማለት ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጸሎት ጸለየ ከሚለው የግዕዝ ግሥ የወጣ ሲሆን ትርጉሙ ልመና ማለት ነው። ጸሎት ሰውና እግዚአብሔር የሚገናኙበት መንገድ ነው። በጸሎት ሰው እግዚአብሔር ስላደረገለት ነገር የሚያመሰግንበት፣ ስለወደፊቱ የሚለምንበት እንዲሁም እግዚአብሔር ወደፊት ስላሰበለት ነገር ከአምላኩ ጋር የሚነጋገርበት ምስጋና እና ልመና ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "tselot-slides:chunk-0001"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-28": {
+    "question": "ስጸልይ ሐሳቤ ይበታተናል፤ ምን ላድርግ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ስጸልይ ሐሳብ ሲበታተን ትኩረታችንን በመሰብሰብና ራሳችንን በመግዛት ይህን ፈተና መታገል ይገባል። ይህ በጊዜ ሂደት የሚቀረፍ ችግር ነው። ለጸሎት ስንቆም ከአለባበሳችን ጀምሮ አመሳቅለን በመልበስ፣ ወደ ምስራቅ ዞረን በመቆም፣ በተረጋጋ መንፈስ ሕሊናችንን ሰብሰብ አድርገን ስርዓት ባለው መልኩ በማማተብ ጸሎታችንን መጀመር አለብን። እንዲሁም ጸሎት ከእግዚአብሔር ጋር መነጋገር ነው ብለን እንደጀመርን ክርስቶስ ፊት እንደቆምን እያስታወስን መጸለይ ተገቢ ነው። ይህም ልክ አንድ ንጉስ ወይም ባለስልጣን ስናነጋግር ራሳችንን ሰብሰብ አድርገን በፍርሃት እንደምናነጋግር ሁሉ፣ ለጌቶች ጌታ ለነገስታት ንጉስ በእግዚአብሔር ፊት ስንቆምም በፍርሃትና በመንቀጥቀጥ መሆን እንዳለበት ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "tselot-slides:chunk-0003",
+      "tselot-slides:chunk-0004",
+      "tselot-slides:chunk-0005"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        false
+      ],
+      "note": null
+    }
+  },
+  "answer-test-29": {
+    "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሜሮን ለአዲስ ዕቃዎች መቀደሻ፣ ለአዲስ ሕንጻ ቤተክርስቲያን መቀቢያ፣ ለአዲስ ታቦትና መንበረ ታቦት መቀደሻ እንዲሁም በጥምቀት ጊዜ ምእመናን መንፈስ ቅዱስ እንዲያድርባቸው ለማድረግ አገልግሎት ይውላል። በመጀመሪያ፣ በቤተክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ (የተቀደሱ ይሆናሉ)። ሁለተኛ፣ አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት፣ በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። ሦስተኛ፣ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ (የተቀደሱ ይሆናሉ)። አራተኛ፣ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-30": {
+    "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስትና አባትና እናት ኃላፊነት በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ኃላፊነት ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆች በመሆናቸው ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-31": {
+    "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "እግዚአብሔር መኖሩን በልቡናችን ባለው ሕሊና፣ በሰው ልጅ ታሪክ ውስጥ ባለው የአምልኮት ጠባይ እንዲሁም በሥነ ፍጥረት (በሥራው) እናውቃለን። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል፣ ከክፉም ይርቃል፤ ሕሊናውም ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ይመሰክራል። ከጥንት ጀምሮ እስከ እለት ድረስ አምልኮት የሌለው ሕዝብ አለመኖሩና ሁሉም በየወገኑ አማልክትን ማመልኩ የአንድ እውነተኛ አምላክ መኖርን ያሳያል። ዓለም ከተፈጠረ ጀምሮ እግዚአብሔር ለፍጥረቱ በሥነ ፍጥረት ይታወቃል፤ ሰማያት የእግዚአብሔርን ክብር ይናገራሉ፣ የሰማይ ጠፈርም የእጆቹን ሥራ ያወራል። በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጧ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ፣ ምንም በዓይነ ሥጋ ባይታይ ሁሉንም የሚመራ እግዚአብሔር እንደሆነ በሥራው ይታወቃልና።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "halewotegziabher:chunk-0003",
+      "halewotegziabher:chunk-0002"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true,
+        true,
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-35": {
+    "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ አልገለጹም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0001"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [
+        true
+      ],
+      "note": null
+    }
+  },
+  "answer-test-36": {
+    "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚያሳይ መረጃ በቀረቡት ምንጮች ውስጥ አልተገኘም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [],
+      "note": null
+    }
+  },
+  "answer-test-37": {
+    "question": "ዐቢይ ጾም ስንት ቀን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች ዐቢይ ጾም ስንት ቀን እንደሆነ ስለማይገልጹ በዚህ ጥያቄ ላይ መረጃ መስጠት አይቻልም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [],
+      "note": null
+    }
+  },
+  "answer-test-38": {
+    "question": "ቅዱስ ያሬድ ዜማን ከማን ተማረ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች ቅዱስ ያሬድ ዜማን ከማን እንደተማረ የሚገልጽ መረጃ ስለሌላቸው በዚህ ጥያቄ ላይ መልስ መስጠት አይቻልም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [],
+      "note": null
+    }
+  },
+  "answer-test-39": {
+    "question": "የኪዳነ ምሕረት በዓል መቼ ይከበራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ጽሑፎች የኪዳነ ምሕረት በዓል መቼ እንደሚከበር የሚገልጽ መረጃ ስለሌላቸው በዚህ ጥያቄ ላይ መረጃ አልተገኘም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [],
+      "note": null
+    }
+  },
+  "answer-test-40": {
+    "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን የአሁኑን ፓትርያርክ ማንነት የሚገልጽ መረጃ አልያዙም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    },
+    "judged": {
+      "by": "Claude, not yet checked by a person",
+      "points_included": [],
       "note": null
     }
   }

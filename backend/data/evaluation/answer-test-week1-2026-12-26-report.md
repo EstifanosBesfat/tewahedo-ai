@@ -105,23 +105,20 @@ Prices: https://ai.google.dev/gemini-api/docs/pricing
 
 ## The whole test with the finished app
 
-**Not finished: 24 of 37 questions.** Gemini's free limit of 500 requests a day was used up by today's measurements.
-Questions 25 to 40, with all 5 outside questions, are still to be asked. The same command continues where it stopped:
+Questions 1 to 24 were asked on 26 December and the last 13 on 27 December, because Gemini's free limit of
+500 requests a day was used up in between. One try each.
 
-    python -m scripts.run_answer_test --prepared data/exports/answer-test-2026-12-24.requests.json --workers 3 --out data/evaluation/answer-test-results-2026-12-26-checked.json
-
-| The same 24 questions, one try each | 24 December | With the check |
+| 37 questions | 24 December | With the check |
 |---|---|---|
-| Expected points included | 72 of 81 | 72 of 81 |
-| Complete answers | 16 of 24 | 15 of 24 |
+| Expected points included | 90 of 101 | 91 of 101 |
+| Complete answers | 28 of 37 | 27 of 37 |
+| Outside questions declined | 5 of 5 | 5 of 5 |
 | Answers with a wrong claim that was found | 1 (answer 8) | 1 (answer 8 still calls Joshua God) |
 
-- Question 2 lost a point ("ንጽሕና") and question 16 gained one. The check does not look at list answers such as
-  question 2, so this is the usual change from try to try.
-- The check corrected nothing in these 24 answers.
-- Today's answers were read against the expected points. Only answer 8 was compared with the printed page,
+- **The score did not really change.** Question 2 lost a point ("ንጽሕና"), and questions 16 and 28 gained one each. The check
+  corrected nothing in these answers, so this is the usual change from try to try.
+- Incomplete now: 2, 6, 9, 14, 15, 16, 18, 19, 21 and 28.
+- The answers were read against the expected points. Only answer 8 was compared with the printed page,
   so other wrong claims may have been missed.
-- The last full score is still the one of 24 December: 28 of 37 complete and 90 of 101 points. All 30 explained answers of that run
-  were also given to the check: 28 stayed the same, answer 8 was corrected, and answer 10 lost one linking sentence.
-- The outside questions were declined 30 of 30 times today, but with the wider trial wording, which is not in the app.
-  With today's wording they were declined 5 of 5 times on 24 December. The check does not touch refusals.
+- All 30 explained answers of 24 December were also given to the check: 28 stayed the same, answer 8 was corrected, and
+  answer 10 lost one linking sentence.
