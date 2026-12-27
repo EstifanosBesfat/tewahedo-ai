@@ -94,9 +94,10 @@ Render builds the new version and switches to it when it is healthy. The testers
 
 ## Go back
 
-In Render open **Deploys**, find the last good version and choose **Rollback**. The books go back together with the code. Render
-keeps the free version's old builds for 7 days, and it stops updating by itself after a rollback: turn **Auto-Deploy** on again
-later. For an older version, take back the change in `deploy/` with `git revert` and push.
+In Render open **Deploys**, find the last good version and choose **Rollback**. The books go back together with the code. A free
+service can go back only to its two latest earlier versions, and old builds are kept for 7 days. After a rollback Render stops
+updating by itself: turn automatic deploys on again in **Settings** when the problem is solved. For an older version, take back the
+change in `deploy/` with `git revert` and push.
 
 ## Testers
 

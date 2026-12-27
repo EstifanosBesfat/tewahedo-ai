@@ -1,0 +1,699 @@
+{
+  "answer-test-02": {
+    "question": "የንስሐ ምልክቶች ምን ምን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የንስሐ ምልክቶች የሚከተሉት ናቸው።\n- ኃጢአትን መናዘዝ\n- ስለሠሩት ኃጢአት መጨነቅና ማፈር\n- መፀፀት፣ መከራን መቀበልና እንባ\n- ጥልቅ ኀዘንና ራስን ማዋረድ\n- የኃጢአትን ውጤት ማስተካከል\n- ለኃጢአተኞች ማዘን\n- ሌሎች ስሜቶች (ዝምታና ማዳመጥን መምረጥ)\n- መንፈሳዊ ጽናት\n- በተቀደሰ ሕይወት መኖር\n- ንጽሕና",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0198",
+      "yeniseha-hiywet:chunk-0200"
+    ],
+    "points": [
+      [
+        "ኃጢአትን መናዘዝ",
+        "yeniseha-hiywet:chunk-0192"
+      ],
+      [
+        "ስለሠሩት ኃጢአት መጨነቅና ማፈር",
+        "yeniseha-hiywet:chunk-0198"
+      ],
+      [
+        "መፀፀት፣ መከራን መቀበልና እንባ",
+        "yeniseha-hiywet:chunk-0200"
+      ],
+      [
+        "ጥልቅ ኀዘንና ራስን ማዋረድ",
+        "yeniseha-hiywet:chunk-0205"
+      ],
+      [
+        "የኃጢአትን ውጤት ማስተካከል",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ለኃጢአተኞች ማዘን",
+        "yeniseha-hiywet:chunk-0209"
+      ],
+      [
+        "ሌሎች ስሜቶች (ዝምታና ማዳመጥን መምረጥ)",
+        "yeniseha-hiywet:chunk-0212"
+      ],
+      [
+        "መንፈሳዊ ጽናት",
+        "yeniseha-hiywet:chunk-0213"
+      ],
+      [
+        "በተቀደሰ ሕይወት መኖር",
+        "yeniseha-hiywet:chunk-0215"
+      ],
+      [
+        "ንጽሕና",
+        null
+      ]
+    ],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 1
+    }
+  },
+  "answer-test-01": {
+    "question": "ንስሐ ለመግባት የሚያስፈልጉ ቅድመ ዝግጅቶች ምን ምን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ንስሐ ለመግባት የሚያስፈልጉ ቅድመ ዝግጅቶች የሚከተሉት ናቸው።\n- ከራስ ጋር መሆን\n- ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ\n- ንስሐ ለመግባት አለመዘግየት እና አጋጣሚውን መጠቀም\n- ልብን አለማደንደን\n- የመጀመሪያውን እርምጃ ማስወገድ ከጥቃቅን ቀበሮዎች መጠንቀቅ\n- መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ\n- ለኃጢአት ጊዜ አለመስጠት\n- ጠባይን መመርመር እና ከድብቅ ኃጢአቶች መጠንቀቅ\n- ከሚወዱት ኃጢአት መሸሽ እና ደካማ ጎንን ማረም\n- ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ\n- የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት\n- ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0095",
+      "yeniseha-hiywet:chunk-0100",
+      "yeniseha-hiywet:chunk-0112"
+    ],
+    "points": [
+      [
+        "ከራስ ጋር መሆን",
+        "yeniseha-hiywet:chunk-0095"
+      ],
+      [
+        "ምክንያትንና ለራስ ይቅርታ ማድረግን ማስወገድ",
+        "yeniseha-hiywet:chunk-0100"
+      ],
+      [
+        "ንስሐ ለመግባት አለመዘግየት እና አጋጣሚውን መጠቀም",
+        "yeniseha-hiywet:chunk-0112"
+      ],
+      [
+        "ልብን አለማደንደን",
+        "yeniseha-hiywet:chunk-0119"
+      ],
+      [
+        "የመጀመሪያውን እርምጃ ማስወገድ ከጥቃቅን ቀበሮዎች መጠንቀቅ",
+        "yeniseha-hiywet:chunk-0131"
+      ],
+      [
+        "መሰናክሎችንና የኃጢአት ምንጮችን ማስወገድ",
+        null
+      ],
+      [
+        "ለኃጢአት ጊዜ አለመስጠት",
+        "yeniseha-hiywet:chunk-0156"
+      ],
+      [
+        "ጠባይን መመርመር እና ከድብቅ ኃጢአቶች መጠንቀቅ",
+        "yeniseha-hiywet:chunk-0163"
+      ],
+      [
+        "ከሚወዱት ኃጢአት መሸሽ እና ደካማ ጎንን ማረም",
+        "yeniseha-hiywet:chunk-0168"
+      ],
+      [
+        "ዘለዓለማዊውን ሕይወትና የሚጠበቅብንን ማሰብ",
+        "yeniseha-hiywet:chunk-0173"
+      ],
+      [
+        "የኃጢአትን ፍቅር ለማስወገድ ፍቅረ እግዚአብሔርን ማጽናት",
+        "yeniseha-hiywet:chunk-0177"
+      ],
+      [
+        "ከእግዚአብሔር ጋር መታገልና ዕርዳታውን ገንዘብ ማድረግ",
+        "yeniseha-hiywet:chunk-0183"
+      ]
+    ],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 1
+    }
+  },
+  "answer-test-04": {
+    "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ቃል ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና፣ እና የኃጢአት ካሣ ማለት ነው። እንዲሁም ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0005"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-03": {
+    "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኃጢአትን ለካህን ወይም ለንስሐ አባት መናዘዝ የሚያስፈልገው ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ እንዲሁም በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ስለሚናዘዝ ነው። ተነሳሒው የሠራውን ኃጢአት ለካህኑ በመናዘዝ የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችለውን ፈቃድ ያገኛል፤ በተጨማሪም የሠራውን ኃጢአት በካህኑ ፊት የገለጠና የተናዘዘ ሰው ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርገው መንፈሳዊ ኃይልና በረከት ያገኛል። ለዚህም ማረጋገጫ የሚሆነው እግዚአብሔር ኢያሱ አካንን «ልጄ ሆይ ለእሥራኤል አምላክ ለእግዚአብሔር ክብርን ስጥ:- ለእርሱም ተናዘዝ:- ያደረግኸውንም ንገረኝ:- አትሸሽገኝ» ማለቱ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0194"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-05": {
+    "question": "የንስሐ ሦስቱ ደረጃዎች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የንስሐ ሦስቱ የአፈጻጸም ደረጃዎች ንስሐ ለመግባት ማሰብ ወይም መፈለግ፣ ኃጢአትን መተው እና ኃጢአትን መጥላት ናቸው። የመጀመሪያው ደረጃ ንስሐ ለመግባት ማሰብ ወይም መፈለግ ሲሆን፣ ሰዎች ንስሐ ለመግባት ባልፈለጉና ባላሰቡ መጠን በኃጢአት እየተደሰቱ ኃጢአትን እየሠሩ ይኖራሉ። ሁለተኛው ደረጃ ኃጢአትን መተው ሲሆን፣ ይህም ኃጢአትን ከኅሊናና ከልቡና ጨርሶ በፍጹም ማጥፋት እና ከኃጢአት ማሰብ መለየት ማለት ነው። ሦስተኛው የንስሐ ደረጃ ኃጢአትን መጥላት ሲሆን፣ ይህም የፍጹምነት ደረጃ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0015",
+      "yeniseha-hiywet:chunk-0016",
+      "yeniseha-hiywet:chunk-0014"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-06": {
+    "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው በተግባር ኃጢአትን ባይፈጽምም በልቡ ግን የኃጢአት ፍቅር ካለው ንስሐ ገብቷል ለማለት አይቻልም። ምክንያቱም ይህ ሰው ኃጢአትን የተወው ወይም ኃጢአት ከመሥራት የተቆጠበው የእግዚአብሔርን ሕግ ለመጠበቅ ብሎ ነው እንጂ ኃጢአትን ጠልቶ አይደለም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0015"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-07": {
+    "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ሲሆን የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-08": {
+    "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች ኃጢአትን ለራስ ኅሊና መናዘዝ፣ በጸሎት በደልን ለእግዚአብሔር መናዘዝ፣ በደልን ለካህን መናዘዝ እና ኃጢአትን ለበደሉት ሰው መናዘዝ ናቸው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0195"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-09": {
+    "question": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ ይበቃዋልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የሰረቀ ሰው «ሰርቄአለሁ» ብሎ መናዘዙ ብቻ በቂ አይደለም። የተሰረቀውን ንብረት ለባለቤቱ መመለስ አለበት። የኃጢአት ውጤቱ ከእግዚአብሔር መጣላትና ሰውንም መበደል ስለሆነ፣ በንስሐ ጊዜ ኃጢአትን መናዘዝ እና መተው ብቻ በቂ ሳይሆን በተሠራው ኃጢአት የደረሰውን ጉዳት መካስ፣ የተበላሸውን መጠገን፣ የተጣመመውን ማስተካከል እና የተቀማውን መመለስ ይገባል። ለዚህ በቂ ምሳሌ የሚሆነን ቀራጩ ዘኬዎስ ሲሆን፣ እርሱ ንስሐ በገባ ጊዜ ካለው ሁሉ እኩሌታውን ለድሆች እንደሚሰጥና ማንንም በሐሰት ከሰሰ አራት እጥፍ እንደሚመልስ መናገሩ የበደለውን መካስ እንደሚገባው ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0209"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-10": {
+    "question": "ለኃጢአት ጊዜ ከተሰጠው በሰው ልብ ውስጥ እንዴት ያድጋል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ለኃጢአት ጊዜ ከተሰጠው ውጊያው ውስጣዊ ጦርነት በመሆን ከስሜት ወደ ፍላጎት፣ ከዚያም ሃሳብን፣ ስሜትን፣ ውስጣዊ ማንነትንና አካልን በመቆጣጠር በተግባር ይፈጸማል፤ በመቀጠልም እንደ ልማድ በመሆን ሰው የኃጢአት ባሪያ ይሆናል። ኃጢአት በሰው ልብ ውስጥ ሲያድግ የሚከተሉት ደረጃዎች አሉት፡ ውጊያው ውጫዊ መሆኑ ቀርቶ ውስጣዊ ጦርነት መሆን፣ ፍላጎት ወደመሆን መለወጥ፣ ሃሳብን፣ ስሜትን፣ ውስጣዊ ማንነትንና አካልን ጭምር ለመቆጣጠር ማደግ፣ በተግባር በመተርጎም በድርጊት መፈጸም፣ እንዲሁም ኃጢአትን እንደ ልማድ ማድረግና የኃጢአት ባሪያ መሆን ናቸው። ሰው ለኃጢአት ጊዜ ከመስጠት የተነሣ ደጋግሞ ይወድቃል፤ ኃጢአትም አንዴ ከተፈጸመ በኋላ ድገሙኝ ድገሙኝ አጣጥሙኝ ይላል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0156"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-12": {
+    "question": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል ይቻላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የእግዚአብሔርን ምሕረትና ፍርዱን መነጣጠል አይቻልም። ምክንያቱም የእግዚአብሔር ጠባይዓት አንዱ ከሌላው የማይነጣጠሉና ቸርነቱ በቅን ፍርድ ላይ የተመሠረተ ስለሆነ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0077"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-11": {
+    "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብንና በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንደሚገባ ያስተምራል። ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስዳልሆነ ወደሰዶም አለመመልከትም ያስፈልጋል። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም መውጣቷና እሳቱ አለማቃጠሏ ይታወቃል፤ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0233"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-14": {
+    "question": "ሳጥናኤል ከክብሩ የወደቀው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሳጥናኤል ከክብሩ የወደቀው በትዕቢቱ ምክንያት ነው። «ይህ ሕዝብ ፈጣሪውን አጥቶ ተጨንቋል፡ እኔ ፈጠርኋችሁ በማለትም ፈጣሪነትን በእጄ ልያዣ» ብሎ በታበየ ጊዜ፣ የተሰጠውን ትቶ ከሚገባው በላይ ታላቅና ከፍ ያለ ለመሆን በመሻቱ እና እንደ እግዚአብሔር ለመሆን ከፍ ከፍ ማለትን በመፈለጉ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0034",
+      "10commandments:chunk-0020",
+      "yeniseha-hiywet:chunk-0172"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-13": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝና ንስሐም እንዳይገባ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። የመጀመሪያው ምክንያት ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች በመሸፋፈንና በማካካስ ቅጣትን ለመቀነስና ለማቅለል መጣር ነው። ሁለተኛው ምክንያት ራስን በማጽደቅ መመጻደቅ ሲሆን ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራል። እንደ ምሳሌም ጌታችን ፈሪሳዊውን ሰው መገሠጹ ራሱን የሚያጸድቀው ከቶውኑ ኃጢአት እንደሠራ እንደማያስብ ያሳያል፤ እንዲሁም ያዕቆብ ወንድሙን አታልሎ ብኩርናውን በመውሰዱ ጠቢብ እንደሆነ በማስብ የሠራውን ኃጢአት እንደጽድቅ በመቆጠሩ ንስሐ እንደማይገባ ያሳያል፤",
+    "abstained": false,
+    "corrected_claims": 1,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196",
+      "yeniseha-hiywet:chunk-0166"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-15": {
+    "question": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል የተባለው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ትዕቢት ከዝሙት ይልቅ ሰውን የሚያቆሽሸው በዝሙት የቆሸሸ ሰው ንስሐ ቅርብ ሲሆን በትዕቢት የታመመ ሰው ግን ንስሐ ለማግኘት አስቸጋሪ በመሆኑ ነው። በዝሙት የቆሸሸ ሰው ንስሐ ቅርብ ነው፤ በትዕቢት የታመመ ሰው ግን አንዲህ እንደ ዘማዊው ያለ ዓቅምን አያገኝም፡፡",
+    "abstained": false,
+    "corrected_claims": 1,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0034",
+      "semaetinet-ayamlitachu:chunk-0035"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-16": {
+    "question": "ፆም ማለት ከምግብ መከልከል ብቻ ነው እንዴ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጾም ማለት ከምግብ ብቻ መከልከል አይደለም፤ ከኃጢአት ሁሉ መከልከል እንጂ። የጾም መሥዋዕት ማለት ከምግብ ብቻ መከልከል አይደለምና፤ ከኃጢአት ሁሉ መከልከል ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0069"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-17": {
+    "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0004"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-18": {
+    "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስቲያኖች እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናቸው ነው። የክርስቲያኖች ትክክለኛ ሀብት ጌጣጌጥ፣ ሠራተኞች፣ ልብሶችና ሠረገላዎች አይደሉም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0020",
+      "semaetinet-ayamlitachu:chunk-0019"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-19": {
+    "question": "ውዳሴ ከንቱን መሻት ከሌሎች ክፉ ምግባራት የሚለየው በምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ውዳሴ ከንቱን መሻት ከሌሎች ክፉ ምግባራት የሚለየው ሌሎች ክፉ ምግባራት ሰው ሲሞት የሚቆሙ ሲሆን፣ ውዳሴ ከንቱ ግን ሰው ከሞተ በኋላም እንኳ የሚቀጥል በመሆኑ ነው። ምክንያቱም ሌሎች ክፉ ምግባራት በሞት የሚገቱ ሲሆን ውዳሴ ከንቱ ግን አንድ ሰው ከሞተ በኋላ እንኳን ሊደረግ የሚችልና የሚቀጥል የክፉ ክፉ ምግባር በመሆኑ ነው። ሰዎች ከመሞታቸው በፊት ሀብታቸው ለድኾች እንዲሰጥ ካለመናዘዝ ይልቅ ሐወልት እንዲቆምላቸውና በቀብር ሥነ ሥርዓታቸው ላይ ለየት ያለ ትርዒት እንዲፈጸምላቸው መናዘዛቸው ውዳሴ ከንቱ ከሞት በኋላም እንደሚቀጥል ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0035",
+      "semaetinet-ayamlitachu:chunk-0036"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-20": {
+    "question": "ጌታችን በሰንበት መፈወስ እንደሚገባ በምን ምሳሌ አስረዳ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጌታችን በሰንበት መፈወስ እንደሚገባ ከእናንተ አንድ በግ ያለው በሰንበት በጉድጓድ ቢወድቅበት የማያወጣው ማን ነው? እንግዲህማ ከበግ ይልቅ ሰው እንደ አይበልጥም? በሚል ምሳሌ አስረዳ። ሰንበት ለመንፈሳዊ ሥራ የተሰጠች መሆኗን ለማስተማርና በሰንበት በጎ ማድረግ የተፈቀደ መሆኑን ለማሳየት ይህንን ምሳሌ ተጠቀመ።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0036",
+      "semaetinet-ayamlitachu:chunk-0115"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-21": {
+    "question": "ሰንበት ለሠራተኞችና ለእንስሳትም ዕረፍት ነውን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "አዎን፣ ሰንበት ለሠራተኞችና ለእንስሳትም የዕረፍት ቀን ነው። ሰንበት ለሁሉም የሰው ዘር የተፈጠረች በመሆኗ ሁሉም ሊያርፉ ይገባቸዋል፣ ጌታው ዐርፎ ሎሌው ቢሠራ አግባብ አይደለምና፤ እንዲሁም እንስሳትም ድካም የሚስማማው አካል አላቸውና ማረፍ አለባቸው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0034",
+      "10commandments:chunk-0031"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-22": {
+    "question": "ሰው ከእግዚአብሔር የሚሰርቀው እንዴት ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ከእግዚአብሔር የሚሰርቀው አሥራቱንና በኩራቱን አውጥቶ ለእግዚአብሔር ከመስጠት ይልቅ ለፈቃደ ሥጋ በማድላት ለራሱ ሲያስቀር፣ ለመንፈሳዊ አገልግሎት ማዋል የሚገባውን ጊዜ ለሥጋዊ አገልግሎት ሲያዋል፣ እንዲሁም ምእመናንን የሐሰት ትምህርት በማስተማር ከእግዚአብሔር ቤት ሲለይ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0077",
+      "10commandments:chunk-0078"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-23": {
+    "question": "ሐሰት ምንድን ነው? ሰውስ የሚዋሸው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሐሰት (ውሸት) የተባለው የሆነውን አልሆነም፤ ያለሆነውን ሆነ ብሎ ለሌላው ሰው መናገር ወይም አሉታዊውን አዎንታዊ አዎንታዊውንም አሉታዊ አድርጎ በማቅረብ የተሳሳተ መረጃ መስጠት ነው። ሰው የሚዋሸው ከፍርሃትና ከደካማ ባሕርይ የተነሣ ውሸትን የስንፍናው መሸፈኛና ቀላል የመፍትሔ አማራጭ አድርጎ በመጠቀም፣ ለቀደመ ሐሰት መሸፈኛ ሲል፣ ከፈጸሙት ጥፋት የሚያድናቸው እየመሰለው የሠሩትን ኃጢአት ለመደበቅ፣ ከመበሳጨት ወይም ከመፍራት ወይም ስለአንድ ነገር የሚጠይቃቸው ሰው ከሚያሳድርባቸው ጫና የተነሣ፣ እንዲሁም ሳያውቁ እንደዐወቁ ሳይሆኑም እንደሆኑ በማስመሰል አለማወቃቸው እንዳይታወቅባቸው በመሻት ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0085",
+      "10commandments:chunk-0094"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-25": {
+    "question": "ከአንድ በላይ ማግባት ይፈቀዳልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ከአንድ በላይ ማግባት አይፈቀድም፤ ምክንያቱም በአዲስ ኪዳን ለአንድ ባል አንዲት ሚስት የሚለው ሕግ ጸንቷል። ምንም በቂ ሐብትና ንብረት ቢኖረው ሁሉንም እኩል እወዳለሁ አስተዳድራለሁ ቢልም ከአንድ በላይ ያገባ ሁሉ ወንድም ሆነ ሴት አመንዝራ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0071"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-24": {
+    "question": "ሰውን መግደል ከሌሎች በደሎች ይልቅ ከባድ የሆነው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰውን መግደል ከሌሎች በደሎች ይልቅ ከባድ የሚሆነው የሰውን ሕይወት በእጅጉ የሚጎዳና በምድር ላይ የመኖር ዕድሉን ፈጽሞ የሚያጠፋ በመሆኑ ነው። የሰው ሕይወት የራሱ ባለመሆኑና የሰውን መድረሻና ፍጻሜ ሊወስነው የሚችለው ፈጣሪው እግዚአብሔር ብቻ በመሆኑ መግደል በእግዚአብሔር ሥልጣን ገብቶ በደል መፈጸምም ጭምር ነውና ያስጠይቃል። የሕይወትና የሞት ቁልፍ በእግዚአብሔር እጅ ብቻ የተያዘ በመሆኑ ከጠፋም በኋላ ሊተካው የሚችል ማንም የለም። በመግደል የሚፈጸም ኃጢአት ሊጠገን የማይችል በመሆኑ ከባድ ነው። እንደ ምሳሌም ሰው በሌላ ሰው ላይ ስለሠራው በደል ሊክስ፣ የሰደበውን ሰው ክብር ለመግለጥ ይቅርታ ሊጠይቅና የነጠቀውን ንብረት ሊመልስ ይችላል፤ መግደል ግን ከዚህ የተለየ ነው፤ ማንም የገደለውን ሰው ሕያው ሊያደርግ አይችልምና። ከዚህም በላይ ንስሐ ያልገባውን ሰው መግደል ሟቹ በንስሐ ስለዘለዓለማዊ ሕይወቱ የነበረውን ተስፋ ፈጽሞ የሚያጨልምበት በመሆኑ የመግደልን ኃጢአት የበለጠ ያከብደዋል፤ የሞተው ሰው ሞቱ በሥጋም በነፍስም በመሆኑ ዕጣ ፈንታውም ወደ ሲኦል መጣል ነውና የገዳዩ ኃጢአት እጅግ ከባድ ይሆናል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0047",
+      "10commandments:chunk-0048"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-27": {
+    "question": "ጸሎት ማለት ምን ማለት ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጸሎት ጸለየ ከሚለው የግዕዝ ግስ የወጣ ሲሆን ትርጉሙም ልመና ማለት ነው። ጸሎት ሰውና እግዚአብሔር የሚገናኙበት መንገድ ነው። በጸሎት ሰው እግዚአብሔር ስላደረገለት ነገር የሚያመሰግንበት፣ ስለወደፊቱ የሚለምንበት እንዲሁም እግዚአብሔር ወደፊት ስላሰበለት ነገር ከአምላኩ ጋር የሚነጋገርበት ምስጋና እና ልመና ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "tselot-slides:chunk-0001"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-26": {
+    "question": "የፈጣሪን ስም ስንጠራ ምን ዓይነት ስሜት ሊኖረን ይገባል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የፈጣሪን ስም ስንጠራ ባማረ ቃል፣ በአክብሮት፣ በመፍራትና በመንቀጥቀጥ፣ በታላቅ ትሕትና፣ በክብር እንዲሁም እርሱ ከእኛ ጋር መሆኑን በማሰብ ሊኖረን ይገባል፡፡ ምክንያቱም የአምላካችን ስም ቅዱስ ታላቅና ድንቅ እንዲሁም የፈጣሪያችን ስም በመሆኑ ነው፡፡ የሰማይ ሠራዊት ሱራፌል ስሙን በመፍራትና በመንቀጥቀጥ ከመንበሩ ፊት ቆመው በክንፎቻቸው ፊቶቻቸውንና እግሮቻቸውን ሸፍነው ማመስገናቸው ቅዱስ ስሙን እንዴት በመፍራትና በመንቀጥቀጥ መጥራት እንደሚገባ ያሳያል፡፡",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0022",
+      "10commandments:chunk-0029",
+      "10commandments:chunk-0030"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-28": {
+    "question": "ስጸልይ ሐሳቤ ይበታተናል፤ ምን ላድርግ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጸሎት ስንጀምር የተለያዩ ሐሳቦች ወደ አእምሮአችን መምጣት የሚከሰተውን የሐሳብ መበታተን ፈተና ትኩረታችንን በመሰብሰብና ራሳችንን በመግዛት መታገል አለብን፤ ምክንያቱም ይህ በጊዜ ሂደት የሚቀረፍ ችግር ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "tselot-slides:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-29": {
+    "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሜሮን ለአዳዲስ የቤተ ክርስቲያን ዕቃዎች መቀደሻ፣ ለአዲስ ሕንጻ ቤተ ክርስቲያን መባርኪያ፣ ለአዲስ ታቦትና መንበረ ታቦት መክበሪያ እንዲሁም በጥምቀት ጊዜ ምዕመናን ላይ መንፈስ ቅዱስ እንዲያድርበት አገልግሎት ይውላል። በቤተ ክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ። አዲስ ሕንጻ ቤተ ክርስቲያን ታንጾ ሲያበቃለት በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ። ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምዕመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-30": {
+    "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስትና አባትና እናት ኃላፊነት በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆችና በጥምቀተ ክርስትና ያነሷቸው የሃይማኖት ልጆቻቸው ስለሆኑ ነው። ከዚሁ ጋርም የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችለው ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና አናት ሆና የምታነሳት ሴት መሆን አለበት።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-35": {
+    "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራል አያሳዩም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "meron:chunk-0001"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-36": {
+    "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልቻልንም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-31": {
+    "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "እግዚአብሔር መኖሩን በሥነ ፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ለማንኛውም ነገር ምክንያት አለው፤ ለምሳሌ ለሰዓል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ፣ ለሚንቀሳቀስ ነገርም አንቀሳቃሽ እንዳለው ሁሉ ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም የሚለው ይታወቃል። እግዚአብሔር ገናናነቱ በሥራው ይታወቅ ዘንድ ሁሉን ካስመኖር ወደ መኖር አምጥቷል፤ ነፍስ በሰው ውስጥ እንደ ማትታይ ግን በሰውነት እንቅስቃሴ እንደምትታወቅ እግዚአብሔርም በሥጋዊ ዐይን አይታይም ግን በፈቃዱና በሥራው ይታወቃል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሳት መልካም ይሠራል ከክፉም ይርቃል፤ ሕሊናውም መልካም ለሚሠራ ዋጋ ክፉ ለሚሠራምቅጣት እንደሚሰጥ ይመሰክራል። እንዲሁም በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ ታሪክ ያስረዳል፤ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደማይችል ያሳያል። ሶሎሞን ፀሐይና ጨረቃን አይተው የፈጠራቸውን ይወቁ ማለቱ፣ ኢዮብ እንስሳትንና ወፎችን ጠይቅ እግዚአብሔር እንዳደረገው ይነግሩሃል ማለቱ፣ ዳዊት ሰማያት የእግዚአብሔርን ክብር እንደሚናገሩ መናገሩ፣ ጳውሎስ እግዚአብሔር ለፍጥረቱ በሥነ ፍጥረት እንደሚታወቅ መጻፉ፣ እና ዮሐንስ አፈወርቅ መርከብን የሚመራት ነጂ እንዳለ ሁሉ ሁሉንም የሚመራ እግዚአብሔር እንዳለ መተርጎሙ እንደ ምሳሌ ተገልጸዋል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "halewotegziabher:chunk-0001",
+      "halewotegziabher:chunk-0002",
+      "halewotegziabher:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-37": {
+    "question": "ዐቢይ ጾም ስንት ቀን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች ዐቢይ ጾም ስንት ቀን እንደሆነ አያሳዩም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-38": {
+    "question": "ቅዱስ ያሬድ ዜማን ከማን ተማረ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች ቅዱስ ያሬድ ዜማን ከማን እንደተማረ የሚገልጽ መረጃ አያካትቱም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-39": {
+    "question": "የኪዳነ ምሕረት በዓል መቼ ይከበራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ጽሑፎች የኪዳነ ምሕረት በዓል መቼ እንደሚከበር የሚገልጽ መረጃ አንዳቸውም ላይ የለባቸውም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-40": {
+    "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት መጻሕፍትና ጽሑፎች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት በተመለከተ የሚገልጽ መረጃ አላቸው፤ ስለዚህ በዚህ ጥያቄ ላይ መረጃው የለም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  }
+}

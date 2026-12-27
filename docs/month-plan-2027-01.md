@@ -8,19 +8,27 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 ## Where we stopped
 
 **Last updated: 27 December 2026.** Claude's part of Week 1 is finished except for the steady misses and the unseen test.
-Week 2 started a week early.
+Week 2 started a week early. **The lead decided: no paid server.** The beta goes on free services (see "Deployment options").
 
-- **Done:** all 37 test questions were asked with the finished check: 27 of 37 complete, 91 of 101 points, 5 of 5 outside
-  questions declined. That is about the same as on 24 December (28 complete, 90 points). For Week 2: invite codes, daily
-  limits, a spending stop, page pictures instead of whole PDFs, no uploads over the internet, an Amharic start page made for
-  phones, feedback buttons, backups, container files and server instructions.
-- **Not done:** the container was never built or run, because the laptop has too little free memory. So the Week 2 goal
-  (the same test score from the container) is open, and going back to an older version is written down but not tried.
-  The unseen test has no score. The steady misses (14, 15, 16, 18, 19) are not fixed. Answer 8 still calls Joshua God.
-- **Next for Claude:** build and test the container as soon as there is a server, or enough free memory on the laptop.
-- **Waiting on the lead:** choose the hosting, approve the 6 word corrections (most urgent: the first one), send 30 real
-  questions, confirm 8 test questions, check the Amharic wording, and decide on paid Gemini, the private repository and
-  the permissions.
+- **Done:** the app was made small enough for a free host. One small server gives the page, the answers and the page pictures.
+  Testers, limits and feedback can live in a free database online. Google's free search replaces the 2 GB search model, and
+  it sent the needed passages for every visible test question. The packed app ran on the laptop with only the host's
+  packages, in about 125 MB of memory, and answered real questions on a phone-sized screen. The page now says that Google
+  may use the questions.
+- **Test score with the free search: 28 of 37 complete, 90 of 101 points, 5 of 5 outside questions declined.** With the old search
+  it was 27 complete and 91 points, so about the same. Judged only by Claude, one try each. The laptop keeps the old search
+  until the new index is complete.
+- **Two wrong claims were found.** Answer 3 calls Joshua God, which is the known scanning error (it was in answer 8 before). The first
+  word correction fixes it, and it waits for the lead. Answer 13 says that Jacob did something the book only imagines
+  ("if he thought"). The second check missed both.
+- **Not done:** 61 of 978 texts are missing in the new search index, because of Google's daily limit. Nothing has run on the
+  real host. Going back to an older version is not tried. The unseen test has no score. The steady misses (14, 15, 16, 18, 19)
+  are not fixed.
+- **Next for Claude:** finish the index (from 28 December, 11 in the morning in Addis Ababa), repeat the comparison, ask
+  again the questions whose passages changed, and ask 3 and 13 three times each. Then pack the app for the host.
+- **Waiting on the lead:** approve the 6 word corrections (most urgent: the first one); make the free Render and Neon accounts and
+  allow a private GitHub repository for the packed app; send 30 real questions; confirm 8 test questions; check the
+  Amharic wording; choose testers (adults, outside Europe); ask for permissions.
 
 ## Where we start (24 December 2026)
 
@@ -39,7 +47,7 @@ Week 2 started a week early.
 |---|---|
 | Build a new test from the lead's real questions. Never tune on it. | Collect 30 real questions from church friends, youth and family, in their own words |
 | Ask varying questions three times and report how steady the answers are | Confirm question 12 and the 7 changed drafts (3, 6, 9, 20, 21, 32, 33) in the answer test |
-| Measure a second Gemini check of the finished answer; keep it only if it catches real errors | Decide on paid Gemini (see "Costs") |
+| Measure a second Gemini check of the finished answer; keep it only if it catches real errors | Paid or free Gemini. **Decided on 27 December: free** (see "Costs") |
 | Fix the steady misses (14, 15, 16, 18, 19) without wording made for those questions | Make the GitHub repository private |
 | Clear Amharic messages for a limit, an outage and "not in our books" | Start asking for permissions (see "Lead's jobs") |
 
@@ -59,7 +67,8 @@ until its word correction is approved. Details: `backend/data/evaluation/answer-
 | Cost per question | Measured: see "Costs" |
 | Lead: approve 6 corrections | Open, most urgent. Without the first one, answers can call Joshua God |
 | Lead: confirm 8 questions | Open: `backend/data/evaluation/answer-test-confirm-8.md` |
-| Lead: paid Gemini, private repository, permissions | Open |
+| Lead: paid Gemini | **Decided: free.** The page now says what that means for privacy |
+| Lead: private repository, permissions | Open |
 
 ## Week 2 (4 to 10 Jan): ready to deploy
 
@@ -67,8 +76,8 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 
 | Claude | Project lead |
 |---|---|
-| Dockerfiles, a configurable API address, health check, start and update instructions | Choose the hosting option below |
-| Invite code or simple sign-in, limits per person and per day, a daily spending stop | Create the hosting account and pay for it |
+| Dockerfiles, a configurable API address, health check, start and update instructions | Choose the hosting. **Decided on 27 December: free only** (see "Deployment options") |
+| Invite code or simple sign-in, limits per person and per day, a daily spending stop | Create the two free accounts, Render and Neon, and a private GitHub repository for the packed app |
 | Block ingestion from the internet; send only the needed page pictures, not whole PDFs | Put the Gemini key on the server personally; never in chat or Git |
 | Phone layout check; "good / wrong / missing" buttons under each answer | Choose 10 to 20 testers |
 | Backups and a tested way back to the previous version | |
@@ -76,18 +85,21 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 
 **Done when:** the app runs from its container with the same test score as on the laptop.
 
-**Progress on 27 December 2026.** Everything below was tested on the laptop, not in a container and not on a real phone.
+**Progress on 27 December 2026.** Everything below was tested on the laptop, not on the real host and not on a real phone.
 
 | Task | State |
 |---|---|
-| Dockerfiles, address, health check, instructions | Written: `docs/deploy.md`. **Never built or run.** The page and the server now share one address, so there is none to configure |
-| Same score from the container | **Open.** Compare the found passages with the laptop's first: that costs no Gemini requests |
-| Invite codes, limits, spending stop | Done. 20 questions a person and 2 dollars a day for everyone. Both are settings, and the lead can change them |
+| Dockerfile, address, health check, instructions | Rewritten for the free host: `docs/deploy.md`. The packed app ran on the laptop with only the host's packages: ready in 2 seconds, about 125 MB of the 512 MB. **The container itself was never built**: the host builds it |
+| Small enough for a free host | Done. The 2 GB search model on the laptop is replaced online by Google's free search. See `backend/data/evaluation/search-comparison-2026-12-27-report.md` |
+| Search index for the free host | **61 of 978 texts are missing**, because Google allows 1,000 a day. They can be made from 28 December, 11 in the morning |
+| Same score from the container | On the laptop with the free search: 28 of 37 complete, 90 of 101 points, about the same as before, but 2 wrong claims were found instead of 1. **Open** on the real host |
+| Invite codes, limits, spending stop | Done. Online: 12 questions a person each day, because a free key answers about 250 a day for everyone. Codes and limits are kept in a free database (Neon), because the free host erases its disk. Tested with a real database of the same kind on the laptop |
 | No uploads, page pictures only | Done. The upload address and the whole PDFs are gone. A reader can open only pages that an answer showed |
 | Phone layout and feedback buttons | Done, checked on a phone-sized screen. Feedback keeps the pages, never the question, so a "wrong" click does not say what was asked |
-| Backups | Done, and putting one back was tested. Going back to an older version is **not tried**: it needs the container |
-| Amharic start page | Done. It shows the live books and says that questions go to Google |
-| Lead: hosting, account, Gemini key, testers, Amharic wording | Open |
+| Backups | Done for the laptop's list and the online one. Going back to an older version is **not tried**: it needs the real host |
+| Amharic start page | Done. It shows the live books, and says that questions go to Google, that Google may use them, and that people may read them |
+| Lead: hosting | **Decided: free only** |
+| Lead: two accounts, private repository, Gemini key on the host, testers, Amharic wording | Open |
 
 ## Week 3 (11 to 17 Jan): private beta and more books
 
@@ -119,30 +131,30 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 
 ## Deployment options
 
-The search model (BGE-M3) decides the choice. It needs several GB of memory, so small free hosts do not fit.
+**Decided on 27 December 2026: free only.** The offers were checked on that day. Steps and limits: `docs/deploy.md`.
 
-| Option | Good | Bad | Use for |
+| Option | Good | Bad | Result |
 |---|---|---|---|
-| A. Laptop plus a secure tunnel | No server to rent | Stops when the laptop sleeps; the 8 GB laptop is already tight | Showing a few people for an hour |
-| B. Hugging Face Space (16 GB) | Enough memory, simple | Sleeps when idle; Docker may now need a paid plan; its disk is not kept | A demo |
-| **C. Small rented server, 8 GB (recommended)** | Always on, full control, fixed price, private data stays with us | We do the updates and backups | The beta and the first public version |
-| D. Managed cloud (for example Cloud Run) | Grows by itself | Slow first answer while the model loads; harder to predict the cost | Later, with many users |
+| **Render free service + Neon free database** | No card asked for on their free pages, HTTPS, going back to an older version | Sleeps after 15 quiet minutes, then needs about a minute; 512 MB of memory | **Chosen** |
+| Hugging Face Space | 16 GB of memory | Our kind of Space now needs a paid plan | No |
+| Oracle free server | Large and always on | Halved in June 2026, sign-up is often refused, idle servers are taken back | No |
+| Google Cloud free server | Always on | Needs a billing account with a card | No |
+| Laptop plus a secure tunnel | Works today | Stops when the laptop sleeps | Only to show a few people for an hour |
+| Rented server, 8 GB | Always on, private data stays with us | About 10 euros a month | Later, if there is money |
 
-For C, run the backend, the frontend and HTTPS on one server. Keep Chroma for now. Postgres becomes
-worthwhile with accounts or far more books, not before. Do OCR and embedding away from the server.
+The search model (BGE-M3) needs over 2 GB, so it cannot run on any free host that fits us. Google's free search takes its place.
 
-## Costs to confirm before paying
+## Costs and what free means
 
-- **Server:** about 8.50 to 10.50 euros a month for 8 GB at Hetzner, from articles about the June 2026 prices.
-  The sources disagree and stock varies, so check the live page.
-- **Gemini:** Google lists free-tier content as used to improve its products, and paid content as not.
-  The beta needs the paid tier, because people may ask personal questions about sin and confession.
-  Set a budget limit before inviting anyone.
-- **Cost per question,** measured on 26 December: about 2.4 US cents at the paid price, half of it for the second check.
-  That is about 24 dollars for 1,000 questions. Questions that need a whole book part cost more and were not measured.
-  The free tier allows 500 requests a day for this model. With two requests for each question, all readers together
-  can ask about 250 questions a day, and about 7 a minute.
-- **Domain name:** optional for the beta.
+- **The whole beta costs 0.** Nothing is charged with a free Gemini key: it stops at its limit instead.
+- **The price of free is privacy.** Google may use free questions to improve its products, and people there may read them.
+  The page says so before the reader asks. This changes the earlier plan, which wanted the paid key for this reason.
+- **Google's rules for a free key:** no users in the European Economic Area, Switzerland or the United Kingdom, and
+  not for people under 18. Choose testers in Ethiopia or elsewhere outside Europe.
+- **Limits:** 500 requests a day, which is about 250 questions for all readers together and about 7 a minute.
+- **If there is money later,** a paid key costs about 2.4 US cents a question (measured on 26 December), half of it for the
+  second check. Paid questions are not used by Google to improve its products.
+- **Domain name:** not needed. Render gives a free address.
 
 ## Lead's jobs that Claude cannot do
 
