@@ -117,11 +117,14 @@ class GeminiTransportError(Exception):
         kind: str,
         status_code: int | None = None,
         retry_after: float | None = None,
+        daily: bool = False,
     ) -> None:
         super().__init__(kind)
         self.kind = kind
         self.status_code = status_code
         self.retry_after = retry_after
+        # A free key's requests for the whole day are used up, so waiting minutes is useless.
+        self.daily = daily
 
 
 class GeminiAnswerProvider:
@@ -257,7 +260,7 @@ class GeminiAnswerProvider:
                 mapped = map_gemini_error(exc)
                 if mapped.code == "timeout":
                     record_usage(None)
-                delay = _retry_delay(exc, mapped.code, attempt)
+                delay = retry_delay(exc, mapped.code, attempt)
                 if attempt + 1 >= self._max_attempts or delay is None:
                     raise mapped from exc
                 self._sleeper(delay)
@@ -285,14 +288,17 @@ def build_gemini_client(api_key: str, timeout_seconds: float) -> "GeminiHttpClie
 
 
 class GeminiHttpClient:
-    """Call generateContent with the key in a header, never in the URL."""
+    """Call the Gemini API with the key in a header, never in the URL."""
 
     def __init__(self, api_key: str, timeout_seconds: float) -> None:
         self._api_key = api_key
         self._timeout_seconds = timeout_seconds
 
     def generate(self, model_name: str, body: dict[str, object]) -> dict[str, object]:
-        url = f"{_API_ROOT}/{quote(model_name, safe='')}:generateContent"
+        return self.post(model_name, "generateContent", body)
+
+    def post(self, model_name: str, method: str, body: dict[str, object]) -> dict[str, object]:
+        url = f"{_API_ROOT}/{quote(model_name, safe='')}:{method}"
         request = urllib.request.Request(
             url,
             data=json.dumps(body).encode("utf-8"),
@@ -310,6 +316,7 @@ class GeminiHttpClient:
                 "http",
                 status_code=exc.code,
                 retry_after=_header_retry_after(exc.headers),
+                daily=exc.code == 429 and b"PerDay" in exc.read(),
             ) from exc
         except TimeoutError as exc:
             raise GeminiTransportError("timeout") from exc
@@ -492,6 +499,8 @@ def _transport_error(exc: GeminiTransportError) -> GeminiAnswerError:
     status = exc.status_code
     if status in {401, 403}:
         return GeminiAnswerError("authentication", "Gemini rejected the API key.")
+    if status == 429 and exc.daily:
+        return GeminiAnswerError("daily_limit", "Today's Gemini requests are used up.")
     if status == 429:
         return GeminiAnswerError("rate_limit", _rate_limit_message(exc.retry_after))
     if status == 404:
@@ -637,7 +646,7 @@ def _rate_limit_message(retry_after: float | None) -> str:
     )
 
 
-def _retry_delay(exc: BaseException, code: str, attempt: int) -> float | None:
+def retry_delay(exc: BaseException, code: str, attempt: int) -> float | None:
     if code not in _RETRYABLE_CODES:
         return None
     retry_after = getattr(exc, "retry_after", None)

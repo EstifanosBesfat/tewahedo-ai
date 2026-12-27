@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
@@ -81,11 +82,11 @@ def test_live_answers_use_the_approved_corrections(tmp_path: Path, monkeypatch) 
         CorrectionList(corrections=[_correction()]).model_dump_json(), encoding="utf-8"
     )
     monkeypatch.setattr(live, "CORRECTIONS_PATH", path)
-    monkeypatch.setattr(live, "_corpus", None)
-    monkeypatch.setattr(live, "_service", object())
+    monkeypatch.setattr(live, "_resources", None)
     monkeypatch.setattr(live, "_state", "idle")
+    monkeypatch.setattr(live, "open_search", lambda folder: SimpleNamespace(texts=lambda: []))
     monkeypatch.setattr(live.ParentCorpus, "load_many", lambda paths: _corpus())
-    corpus, _service = live._retrieval_resources()
+    corpus = live._loaded_resources().corpus
     assert "መወለዱ" in corpus.text("meron:chunk-0001")
 
 

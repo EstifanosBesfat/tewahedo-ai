@@ -14,7 +14,7 @@ tewahedo-ai/
 │   ├── tests/               Backend tests
 │   └── requirements.txt     Python dependencies
 ├── frontend/                Client application
-├── docker-compose.yml       Local backend and frontend services
+├── render.yaml              Settings for the free host (see docs/deploy.md)
 └── README.md
 ```
 
@@ -81,8 +81,8 @@ If Gemini rejects the key, the process exits with `authentication`. A rate limit
 
 The Amharic page lives in `frontend/`. Start the server first, then run `npm run dev` there and open http://localhost:3000. The page reaches the server under its own address, at `/api`.
 
-On your own computer no invite code is needed. In the container, `TEWAHEDO_REQUIRE_INVITE=1` closes everything to people without one.
+On your own computer no invite code is needed. On the internet, `TEWAHEDO_REQUIRE_INVITE=1` closes everything to people without one.
 
-## Run on a server
+## Put it on the internet
 
-See [docs/deploy.md](docs/deploy.md) for starting, updating, going back, testers, limits and backups.
+See [docs/deploy.md](docs/deploy.md) for the free host: starting, updating, going back, testers, limits and backups.

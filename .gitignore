@@ -36,3 +36,6 @@ backend/data/positions/books/
 
 # Questions from real people. This repository is public, so they stay on this computer.
 backend/data/private/
+
+# Packed for the free host by scripts/prepare_deploy.py. It holds book text and has its own private repository.
+deploy/

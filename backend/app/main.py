@@ -14,7 +14,6 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-import pymupdf
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
@@ -23,25 +22,23 @@ from pydantic import BaseModel, Field, field_validator
 from app.answers.gemini import GeminiAnswerError, GeminiConfigError
 from app.answers.live import answer_live_question, live_document_ids, readiness, start_warm_up
 from app.answers.schemas import GeneratedAnswer
-from app.beta import BetaStore, LimitReached, Limits, Verdict, state_dir
+from app.beta import BetaStore, LimitReached, Limits, Verdict, beta_location
 from app.logging_config import configure_logging
+from app.pictures import draw_page
 from app.sources.positions import Box, PositionStore
 from app.sources.registry import SourceRegistry
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = BACKEND_ROOT / "data" / "raw"
+# Ready-made page pictures. The app on the internet has these and no PDFs.
+PICTURES_DIR = BACKEND_ROOT / "data" / "pictures"
 REGISTRY = SourceRegistry.load(BACKEND_ROOT / "data" / "sources" / "documents.json")
 _verified_files: dict[str, bool] = {}
 _verify_lock = threading.Lock()
 POSITIONS = PositionStore(BACKEND_ROOT / "data" / "positions")
-PAGE_IMAGE_DPI = 130
-# Up to ten times smaller than PNG for a scanned page, which matters on a phone.
-PAGE_IMAGE_QUALITY = 70
-# PyMuPDF must not render from two request threads at once.
-_render_lock = threading.Lock()
 
 MAX_QUESTION_LENGTH = 500
-BETA = BetaStore(state_dir() / "beta.db")
+BETA = BetaStore(beta_location())
 OPEN_PATHS = {"/health", "/session"}
 SIGN_IN_COOKIE = "tewahedo_sign_in"
 SIGN_IN_SECONDS = 60 * 24 * 3600
@@ -74,6 +71,10 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
     configure_logging()
     limits()
+    if invite_required() and not (
+        os.environ.get("TEWAHEDO_DATABASE_URL") or os.environ.get("TEWAHEDO_STATE_DIR")
+    ):
+        raise RuntimeError("Set TEWAHEDO_DATABASE_URL: this disk would lose the testers' codes.")
     if os.environ.get("TEWAHEDO_WARMUP", "1").strip() != "0":
         start_warm_up()
     yield
@@ -101,7 +102,9 @@ async def only_invited_people(
     if invite_required():
         token = request.cookies.get(SIGN_IN_COOKIE)
         request.state.person = await run_in_threadpool(BETA.person, token)
-        if request.state.person is None and request.url.path not in OPEN_PATHS:
+        # Online the server sits under /api, which is not part of the names in OPEN_PATHS.
+        path = request.scope["path"].removeprefix(request.scope.get("root_path", ""))
+        if request.state.person is None and path not in OPEN_PATHS:
             return JSONResponse({"detail": {"code": "sign_in"}}, status_code=401)
     return await call_next(request)
 
@@ -267,7 +270,7 @@ def _citation_response(citation) -> CitationResponse:
 def _answer_http_error(exc: GeminiConfigError | GeminiAnswerError) -> HTTPException:
     if isinstance(exc, GeminiConfigError):
         status_code = 503
-    elif exc.code == "rate_limit":
+    elif exc.code in {"rate_limit", "daily_limit"}:
         status_code = 429
     else:
         status_code = 502
@@ -354,12 +357,10 @@ def document_page_image(document_id: str, page: int, key: str = "") -> Response:
 
     if not hmac.compare_digest(key.encode(), BETA.page_key(document_id, page).encode()):
         raise _error(403, "page_not_cited")
-    path = _verified_pdf(document_id)
-    with _render_lock, pymupdf.open(path) as document:
-        if not 1 <= page <= document.page_count:
-            raise HTTPException(status_code=404, detail="unknown page")
-        picture = document[page - 1].get_pixmap(dpi=PAGE_IMAGE_DPI, alpha=False)
-        image = picture.tobytes("jpeg", jpg_quality=PAGE_IMAGE_QUALITY)
+    ready = PICTURES_DIR / document_id / f"{page}.jpg"
+    image = ready.read_bytes() if ready.is_file() else draw_page(_verified_pdf(document_id), page)
+    if image is None:
+        raise HTTPException(status_code=404, detail="unknown page")
     return Response(
         image, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"}
     )

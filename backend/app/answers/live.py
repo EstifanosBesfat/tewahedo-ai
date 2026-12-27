@@ -13,10 +13,12 @@ import logging
 import os
 import threading
 import time
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from app.answers.env import load_backend_env
 from app.answers.gemini import GeminiAnswerProvider, gemini_provider_from_env
 from app.answers.passages import (
     ParentCorpus,
@@ -28,10 +30,10 @@ from app.answers.sections import (
     Section,
     choose_section,
     find_sections,
-    is_list_question,
     section_passages,
 )
-from app.retrieval.runtime import create_bge_m3_service
+from app.retrieval.gemini_search import GeminiSearch, gemini_search_from_env
+from app.retrieval.live_index import LiveIndex
 from app.retrieval.service import RetrievalService
 from app.retrieval.store import stored_document_ids
 from app.retrieval.words import WordIndex
@@ -84,7 +86,25 @@ def vector_store_path() -> Path:
 def live_document_ids() -> frozenset[str]:
     """The books readers can search. Known before the search model has loaded."""
 
-    return stored_document_ids(vector_store_path())
+    folder = vector_store_path()
+    if LiveIndex.is_saved_in(folder):
+        return LiveIndex.load(folder).document_ids
+    return stored_document_ids(folder)
+
+
+Search = RetrievalService | GeminiSearch
+
+
+def open_search(folder: Path) -> Search:
+    """A small index made with Gemini needs no search model; a Chroma folder needs BGE-M3."""
+
+    if LiveIndex.is_saved_in(folder):
+        load_backend_env()
+        return gemini_search_from_env(LiveIndex.load(folder))
+    # Only here: the small server online has no search model.
+    from app.retrieval.runtime import create_bge_m3_service
+
+    return create_bge_m3_service(persist_path=folder)
 
 
 ResourceState = Literal["idle", "loading", "ready", "failed"]
@@ -94,10 +114,19 @@ logger = logging.getLogger("tewahedo.answers")
 _lock = threading.Lock()
 _state: ResourceState = "idle"
 _provider: GeminiAnswerProvider | None = None
-_corpus: ParentCorpus | None = None
-_service: RetrievalService | None = None
-_sections: list[Section] | None = None
-_words: WordIndex | None = None
+
+
+@dataclass(frozen=True)
+class Resources:
+    """Everything that is slow to make. It is made once, before the first question."""
+
+    corpus: ParentCorpus
+    search: Search
+    words: WordIndex
+    sections: list[Section]
+
+
+_resources: Resources | None = None
 
 
 def readiness() -> ResourceState:
@@ -112,7 +141,7 @@ def warm_up() -> None:
     global _state
     started = time.perf_counter()
     try:
-        _retrieval_resources()
+        _loaded_resources()
     except Exception:
         _state = "failed"
         logger.exception("retrieval warm-up failed")
@@ -132,13 +161,15 @@ def build_request(question: str) -> AnswerGenerationRequest:
     cleaned = question.strip()
     if not cleaned:
         raise ValueError("question must not be empty")
-    corpus, service = _retrieval_resources()
-    hits = service.search(cleaned, top_k=SEARCH_TOP_K)
+    resources = _loaded_resources()
+    corpus = resources.corpus
+    asked = resources.search.embed_query(cleaned)
+    hits = resources.search.search_vector(asked, top_k=SEARCH_TOP_K)
     ranked = passages_from_search_results(hits, corpus, width=MEANING_MATCHES)
     passages = ranked[:5]
-    section = _whole_section(cleaned, passages, corpus, service)
+    section = _whole_section(cleaned, asked, passages, resources)
     word_matches = _word_matches(
-        cleaned, corpus, service, WORD_MATCHES_WITH_SECTION if section else WORD_MATCHES
+        cleaned, resources, WORD_MATCHES_WITH_SECTION if section else WORD_MATCHES
     )
     return AnswerGenerationRequest(
         question_id="ad-hoc",
@@ -179,56 +210,47 @@ def answer_live_question(question: str) -> GeneratedAnswer:
     return answer
 
 
-def _word_matches(
-    question: str,
-    corpus: ParentCorpus,
-    service: RetrievalService,
-    limit: int,
-) -> list[SourcePassage]:
+def _word_matches(question: str, resources: Resources, limit: int) -> list[SourcePassage]:
     """Passages that share words with the question. They never replace the others."""
 
-    global _words
-    if _words is None:
-        _words = WordIndex(service.vector_store.texts())
-    parent_ids = _words.parents(question, limit)
-    return [corpus.passage(rank, item, []) for rank, item in enumerate(parent_ids, start=1)]
+    parent_ids = resources.words.parents(question, limit)
+    return [resources.corpus.passage(rank, item, []) for rank, item in enumerate(parent_ids, start=1)]
 
 
 def _whole_section(
     question: str,
+    question_vector: list[float],
     passages: list[SourcePassage],
-    corpus: ParentCorpus,
-    service: RetrievalService,
+    resources: Resources,
 ) -> list[SourcePassage]:
-    global _sections
-    if not is_list_question(question):
-        return []
-    if _sections is None:
-        _sections = find_sections(corpus)
     chosen = choose_section(
-        question, passages, _sections, service.embedding_provider.embed_query
+        question,
+        passages,
+        resources.sections,
+        question_vector,
+        resources.search.embed_title,
+        resources.search.min_title_similarity,
     )
-    return section_passages(chosen, corpus) if chosen else []
+    return section_passages(chosen, resources.corpus) if chosen else []
 
 
-def _retrieval_resources() -> tuple[ParentCorpus, RetrievalService]:
-    global _state, _corpus, _service
+def _loaded_resources() -> Resources:
+    global _state, _resources
     with _lock:
-        if _corpus is None or _service is None:
+        if _resources is None:
             _state = "loading"
             try:
-                if _corpus is None:
-                    stored = ParentCorpus.load_many(
-                        corpus_paths(SourceRegistry.load(REGISTRY_PATH))
-                    )
-                    _corpus = CorrectionList.load(CORRECTIONS_PATH).apply(stored)
-                if _service is None:
-                    _service = create_bge_m3_service(persist_path=vector_store_path())
+                stored = ParentCorpus.load_many(corpus_paths(SourceRegistry.load(REGISTRY_PATH)))
+                corpus = CorrectionList.load(CORRECTIONS_PATH).apply(stored)
+                search = open_search(vector_store_path())
+                _resources = Resources(
+                    corpus, search, WordIndex(search.texts()), find_sections(corpus)
+                )
             except Exception:
                 _state = "failed"
                 raise
         _state = "ready"
-        return _corpus, _service
+        return _resources
 
 
 def _answer_provider() -> GeminiAnswerProvider:

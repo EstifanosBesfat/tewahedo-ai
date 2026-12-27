@@ -182,3 +182,18 @@ def test_page_image_is_a_small_picture_of_an_existing_page(registry: Path, monke
     assert client.get(main.image_url("meron", 0)).status_code == 404
     assert client.get(main.image_url("meron", 2)).status_code == 404
     assert client.get(main.image_url("changed", 1)).status_code == 409
+
+
+def test_a_ready_picture_is_used_instead_of_the_pdf(
+    registry: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Online there are only pictures: drawing is slow there, and whole books stay at home."""
+
+    (tmp_path / "pictures" / "missing").mkdir(parents=True)
+    (tmp_path / "pictures" / "missing" / "1.jpg").write_bytes(b"\xff\xd8 ready")
+    monkeypatch.setattr(main, "PICTURES_DIR", tmp_path / "pictures")
+    client = TestClient(main.app)
+    response = client.get(main.image_url("missing", 1))
+    assert (response.status_code, response.content) == (200, b"\xff\xd8 ready")
+    assert response.headers["content-type"] == "image/jpeg"
+    assert client.get(main.image_url("missing", 2)).status_code == 404

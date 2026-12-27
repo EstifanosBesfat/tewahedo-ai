@@ -161,3 +161,16 @@ def test_only_pages_an_answer_showed_can_be_opened(
 def test_the_book_list_holds_only_books_that_can_be_searched(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(main, "live_document_ids", lambda: {"meron"})
     assert [book["document_id"] for book in TestClient(main.app).get("/documents").json()] == ["meron"]
+
+
+def test_the_online_app_refuses_to_start_where_testers_would_be_lost(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The free host erases its disk whenever it sleeps, and the codes would go with it."""
+
+    monkeypatch.setenv("TEWAHEDO_REQUIRE_INVITE", "1")
+    monkeypatch.setenv("TEWAHEDO_WARMUP", "0")
+    monkeypatch.delenv("TEWAHEDO_STATE_DIR")
+    with pytest.raises(RuntimeError, match="TEWAHEDO_DATABASE_URL"), TestClient(main.app):
+        pass
+    monkeypatch.setenv("TEWAHEDO_DATABASE_URL", "postgresql://example/beta")
+    with TestClient(main.app):
+        pass

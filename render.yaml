@@ -1,0 +1,21 @@
+# The free host's settings. The host asks for the two secret values once; they are never in Git.
+services:
+  - type: web
+    name: tewahedo-beta
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TEWAHEDO_DATABASE_URL
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # A free Gemini key answers about 250 questions a day: 12 each for 20 people.
+      - key: TEWAHEDO_QUESTIONS_PER_PERSON
+        value: "12"
+      # A free key costs nothing. This stops the day if the key ever becomes a paid one.
+      - key: TEWAHEDO_DAILY_USD
+        value: "6"

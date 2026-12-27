@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     port: 3000,
     strictPort: true,
-    // One address for the page and the server, as on the internet (see Caddyfile).
+    // One address for the page and the server, as on the internet (see backend/app/site.py).
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8000",

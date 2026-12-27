@@ -128,7 +128,7 @@ function Ask({ onSignInNeeded }: { onSignInNeeded: () => void }) {
           ))}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-ink/80">
-          ጥያቄዎን እኛ አናስቀምጥም። መልሱን ለማዘጋጀት ግን ወደ ጉግል ይላካል፤ ስለዚህ ስምዎንና የግል ምስጢርዎን አይጻፉ።
+          ጥያቄዎን እኛ አናስቀምጥም። መልሱን ለማዘጋጀት ግን ወደ ጉግል ይላካል። ጉግል አገልግሎቱን ለማሻሻል ሊጠቀምበት፣ ሰዎችም ሊያነቡት ይችላሉ። ስለዚህ ስምዎንና የግል ምስጢርዎን አይጻፉ።
         </p>
       </section>
       <div aria-live="polite" className="empty:hidden">

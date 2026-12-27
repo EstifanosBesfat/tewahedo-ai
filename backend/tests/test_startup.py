@@ -7,12 +7,17 @@ from __future__ import annotations
 
 import logging
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
 import app.answers.live as live
 from app.answers.schemas import GeneratedAnswer
 from app.main import app
+from app.retrieval import runtime
+from app.retrieval.gemini_search import DIMENSION, EMBEDDING_MODEL, GeminiSearch
+from app.retrieval.live_index import IndexUnit, LiveIndex
+from app.retrieval.words import WordIndex
 
 
 @pytest.fixture(autouse=True)
@@ -20,8 +25,7 @@ def fresh_live_state(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     no_corrections = tmp_path / "corrections.json"
     no_corrections.write_text('{"corrections": []}', encoding="utf-8")
     monkeypatch.setattr(live, "CORRECTIONS_PATH", no_corrections)
-    monkeypatch.setattr(live, "_corpus", None)
-    monkeypatch.setattr(live, "_service", None)
+    monkeypatch.setattr(live, "_resources", None)
     monkeypatch.setattr(live, "_provider", None)
     monkeypatch.setattr(live, "_state", "idle")
 
@@ -55,7 +59,8 @@ def test_warm_up_marks_ready_without_building_the_llm_provider(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(live.ParentCorpus, "load_many", lambda paths: object())
-    monkeypatch.setattr(live, "create_bge_m3_service", lambda **kwargs: object())
+    monkeypatch.setattr(live, "find_sections", lambda corpus: ["part"])
+    monkeypatch.setattr(live, "open_search", lambda folder: _FakeSearch())
 
     def no_provider() -> None:
         raise AssertionError("warm-up must not need a Gemini key")
@@ -64,6 +69,8 @@ def test_warm_up_marks_ready_without_building_the_llm_provider(
     assert live.readiness() == "idle"
     live.warm_up()
     assert live.readiness() == "ready"
+    # All slow work is done now, not while the first reader waits.
+    assert live._resources is not None and live._resources.sections == ["part"]
 
 
 def test_warm_up_failure_is_reported_not_raised(
@@ -71,24 +78,31 @@ def test_warm_up_failure_is_reported_not_raised(
 ) -> None:
     monkeypatch.setattr(live.ParentCorpus, "load_many", lambda paths: object())
 
-    def broken_service(**kwargs) -> None:
+    def broken_search(folder) -> None:
         raise RuntimeError("model files missing")
 
-    monkeypatch.setattr(live, "create_bge_m3_service", broken_service)
+    monkeypatch.setattr(live, "open_search", broken_search)
     live.warm_up()
     assert live.readiness() == "failed"
 
 
-class _FakeStore:
+class _FakeSearch:
+    min_title_similarity = 0.7
+
+    def embed_query(self, question: str) -> list[float]:
+        return [1.0]
+
+    embed_title = embed_query
+
+    def search_vector(self, vector: list[float], top_k: int) -> list:
+        return []
+
     def texts(self) -> list:
         return []
 
 
-class _FakeService:
-    vector_store = _FakeStore()
-
-    def search(self, question: str, top_k: int) -> list:
-        return []
+def _resources() -> live.Resources:
+    return live.Resources(object(), _FakeSearch(), WordIndex([]), [])
 
 
 class _FakeProvider:
@@ -111,10 +125,8 @@ def test_answer_logs_outcome_but_never_the_question(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    monkeypatch.setattr(live, "_corpus", object())
-    monkeypatch.setattr(live, "_service", _FakeService())
+    monkeypatch.setattr(live, "_resources", _resources())
     monkeypatch.setattr(live, "_provider", _FakeProvider())
-    monkeypatch.setattr(live, "_words", None)
     monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus, width: [])
     question = "ሜሮን ምንድን ነዉ?"
     with caplog.at_level(logging.INFO, logger="tewahedo"):
@@ -125,16 +137,14 @@ def test_answer_logs_outcome_but_never_the_question(
     assert question not in caplog.text
 
 
-def test_passages_are_found_without_a_gemini_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    """An answer test saves its passages once, then closes the search model."""
+def test_passages_are_found_without_asking_for_an_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An answer test finds and saves its passages once, before any answer is written."""
 
     def no_provider() -> None:
-        raise AssertionError("finding passages must not need a Gemini key")
+        raise AssertionError("finding passages must not ask for an answer")
 
     monkeypatch.setattr(live, "gemini_provider_from_env", no_provider)
-    monkeypatch.setattr(live, "_corpus", object())
-    monkeypatch.setattr(live, "_service", _FakeService())
-    monkeypatch.setattr(live, "_words", None)
+    monkeypatch.setattr(live, "_resources", _resources())
     monkeypatch.setattr(live, "passages_from_search_results", lambda hits, corpus, width: [])
     request = live.build_request("  ሜሮን ምንድን ነዉ? ")
     assert request.question == "ሜሮን ምንድን ነዉ?"
@@ -182,3 +192,27 @@ def test_index_path_defaults_to_live_and_can_be_overridden(monkeypatch: pytest.M
     assert live.vector_store_path() == live.BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-6-books"
     monkeypatch.setenv("TEWAHEDO_VECTOR_STORE", "data/vectorstore/bge-m3-candidate")
     assert live.vector_store_path() == live.BACKEND_ROOT / "data" / "vectorstore" / "bge-m3-candidate"
+
+
+def test_the_folder_decides_which_search_answers(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A small index made with Gemini needs no search model on this computer."""
+
+    unit = IndexUnit(
+        chunk_id="meron:chunk-0001:unit-01", document_id="meron", page_start=1, page_end=1,
+        text="ሜሮን", extraction_method="ocr", source_quality_score=90.0,
+    )
+    vectors = np.eye(1, DIMENSION, dtype=np.float32)
+    LiveIndex(EMBEDDING_MODEL, [unit], vectors, {}).save(tmp_path / "small")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(live, "load_backend_env", lambda: None)
+    assert isinstance(live.open_search(tmp_path / "small"), GeminiSearch)
+
+    monkeypatch.setenv("TEWAHEDO_VECTOR_STORE", str(tmp_path / "small"))
+    live.live_document_ids.cache_clear()
+    try:
+        assert live.live_document_ids() == {"meron"}
+    finally:
+        live.live_document_ids.cache_clear()
+
+    monkeypatch.setattr(runtime, "create_bge_m3_service", lambda persist_path: persist_path)
+    assert live.open_search(tmp_path / "chroma") == tmp_path / "chroma"

@@ -5,7 +5,8 @@ from __future__ import annotations
 import pytest
 
 from app.answers.passages import ParentCorpus
-from app.answers.sections import choose_section, find_sections, is_list_question
+from app.answers import sections as parts
+from app.answers.sections import find_sections, is_list_question
 
 TEXTS = [
     "መግቢያ",
@@ -37,6 +38,10 @@ def embed(text: str) -> list[float]:
     if "እንዴት" in text or "ዝግጅቶች" in text:
         return [1.0, 0.0]
     return [0.6, 0.8] if "የሚያበረታቱ" in text else [0.0, 1.0]
+
+
+def choose_section(question, passages, sections, embed):
+    return parts.choose_section(question, passages, sections, embed(question), embed, 0.70)
 
 
 def passages(corpus: ParentCorpus, *numbers: int):

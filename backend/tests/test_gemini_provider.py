@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import io
 import json
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -615,3 +617,30 @@ def test_a_long_answer_leaves_room_for_its_check() -> None:
     client = FakeGemini(_gemini_payload(_model_json()))
     _checking_provider(client).generate(_request())
     assert client.checks[0]["generationConfig"]["maxOutputTokens"] >= 2 * 9_500
+
+
+@pytest.mark.parametrize(
+    ("quota", "code", "requests"),
+    [
+        ("GenerateRequestsPerDayPerProjectPerModel-FreeTier", "daily_limit", 1),
+        ("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", "rate_limit", 3),
+    ],
+)
+def test_a_used_up_day_is_told_apart_from_a_busy_minute(
+    monkeypatch: pytest.MonkeyPatch, quota: str, code: str, requests: int
+) -> None:
+    """A free key has a number of requests a day. Waiting a few minutes does not help then."""
+
+    asked: list[str] = []
+
+    def refuse(request, timeout: float):
+        asked.append(request.full_url)
+        body = json.dumps({"error": {"details": [{"violations": [{"quotaId": quota}]}]}}).encode()
+        raise urllib.error.HTTPError(request.full_url, 429, "", None, io.BytesIO(body))
+
+    monkeypatch.setattr("app.answers.gemini.urllib.request.urlopen", refuse)
+    provider = GeminiAnswerProvider(FAKE_KEY, "gemini-3.8-flash", sleeper=lambda seconds: None)
+    with pytest.raises(GeminiAnswerError) as caught:
+        provider.generate(_request())
+    assert caught.value.code == code
+    assert len(asked) == requests

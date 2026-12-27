@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterator
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pixeltable_pgserver
+import psycopg
 import pytest
 
 from app.answers.cost import record_usage
@@ -28,9 +31,29 @@ def clock() -> Clock:
     return Clock()
 
 
+@pytest.fixture(scope="session")
+def postgres(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
+    server = pixeltable_pgserver.get_server(tmp_path_factory.mktemp("postgres"), cleanup_mode="stop")
+    yield server.get_uri()
+    server.cleanup()
+
+
+@pytest.fixture(params=["file", "postgres"])
+def where(request: pytest.FixtureRequest, tmp_path: Path) -> Path | str:
+    """Every rule must hold in the laptop's file and in the online database."""
+
+    if request.param == "file":
+        return tmp_path / "state" / "beta.db"
+    url = request.getfixturevalue("postgres")
+    with psycopg.connect(url, autocommit=True) as db:
+        db.execute("DROP SCHEMA public CASCADE")
+        db.execute("CREATE SCHEMA public")
+    return url
+
+
 @pytest.fixture()
-def store(tmp_path: Path, clock: Clock) -> BetaStore:
-    return BetaStore(tmp_path / "state" / "beta.db", clock)
+def store(where: Path | str, clock: Clock) -> BetaStore:
+    return BetaStore(where, clock)
 
 
 def _person(store: BetaStore, name: str = "tester-01") -> int:
@@ -80,10 +103,11 @@ def test_a_name_is_used_once(store: BetaStore) -> None:
         store.invite("tester-01")
 
 
-def test_the_file_holds_no_code_and_no_sign_in(store: BetaStore, tmp_path: Path) -> None:
+def test_no_code_and_no_sign_in_is_kept(store: BetaStore, tmp_path: Path) -> None:
     code = store.invite("tester-01")
     token = store.sign_in(code)
-    content = (tmp_path / "state" / "beta.db").read_bytes()
+    content = store.backup(tmp_path / "backups").read_bytes()
+    assert b"tester-01" in content
     assert code.encode() not in content
     assert code.replace("-", "").encode() not in content
     assert token.encode() not in content
@@ -145,7 +169,7 @@ def test_feedback_is_kept_without_the_person(store: BetaStore, tmp_path: Path) -
     assert store.record_feedback(answer_id, "wrong") is True
     assert store.record_feedback("made-up", "wrong") is False
     assert store.report()[0].wrong == ["meron:1"]
-    with sqlite3.connect(tmp_path / "state" / "beta.db") as db:
+    with sqlite3.connect(store.backup(tmp_path / "backups")) as db:
         columns = {row[1] for row in db.execute("PRAGMA table_info(answers)")}
     db.close()
     assert columns == {"id", "day", "result", "pages", "verdict"}
@@ -168,20 +192,33 @@ def test_the_report_counts_declined_answers_and_each_kind_of_feedback(store: Bet
     assert (today.good, today.missing, today.declined) == (1, ["meron:2"], 1)
 
 
-def test_a_page_key_opens_only_its_own_page(store: BetaStore, tmp_path: Path, clock: Clock) -> None:
+def test_a_page_key_opens_only_its_own_page(store: BetaStore, where: Path | str) -> None:
     key = store.page_key("meron", 1)
     assert store.page_key("meron", 2) != key
     assert store.page_key("tselot-slides", 1) != key
     # Pictures keep opening after the server restarts.
-    assert BetaStore(tmp_path / "state" / "beta.db", clock).page_key("meron", 1) == key
+    assert BetaStore(where).page_key("meron", 1) == key
 
 
-def test_a_backup_can_be_put_back(store: BetaStore, tmp_path: Path, clock: Clock) -> None:
+def test_a_backup_is_a_working_copy(store: BetaStore, tmp_path: Path, clock: Clock) -> None:
     code = store.invite("tester-01")
-    copy = store.backup(tmp_path / "backups")
+    person = store.person(store.sign_in(code))
+    assert person is not None
+    _ask(store, person)
+    store.record_feedback(store.record_answer("none", ["meron:1"]), "wrong")
+    copy = BetaStore(store.backup(tmp_path / "backups"), clock)
     store.remove("tester-01")
-    copy.replace(tmp_path / "state" / "beta.db")
-    assert BetaStore(tmp_path / "state" / "beta.db", clock).sign_in(code) is not None
+    assert copy.people() == [("tester-01", 1)]
+    assert copy.report()[0].wrong == ["meron:1"]
+    assert copy.person(copy.sign_in(code)) == person
+
+
+def test_a_new_person_never_gets_a_removed_persons_count(store: BetaStore) -> None:
+    first = _person(store)
+    _ask(store, first)
+    store.remove("tester-01")
+    assert _person(store, "tester-02") != first
+    assert store.people() == [("tester-02", 0)]
 
 
 def test_only_the_newest_backups_are_kept(store: BetaStore, tmp_path: Path, clock: Clock) -> None:

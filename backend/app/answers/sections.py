@@ -14,8 +14,6 @@ from dataclasses import dataclass
 from app.answers.passages import ParentCorpus
 from app.answers.schemas import SourcePassage
 
-# Measured in docs/superpowers/specs/2026-12-22-whole-section-answers-design.md.
-MIN_TITLE_SIMILARITY = 0.70
 MAX_SECTION_CHARS = 120_000
 
 _HEADING = re.compile(r"^\W*ክፍል\s+\S+\W*$")
@@ -56,7 +54,9 @@ def choose_section(
     question: str,
     passages: Sequence[SourcePassage],
     sections: Sequence[Section],
-    embed: Callable[[str], Sequence[float]],
+    question_vector: Sequence[float],
+    title_vector: Callable[[str], Sequence[float]],
+    min_similarity: float,
 ) -> Section | None:
     """The part whose title is closest to the question, if one is close.
 
@@ -70,12 +70,14 @@ def choose_section(
     candidates = [section for section in sections if retrieved.intersection(section.chunk_ids)]
     if not candidates:
         return None
-    asked = embed(question)
     similarity, best = max(
-        ((_cosine(asked, embed(section.title)), section) for section in candidates),
+        (
+            (_cosine(question_vector, title_vector(section.title)), section)
+            for section in candidates
+        ),
         key=lambda pair: pair[0],
     )
-    return best if similarity >= MIN_TITLE_SIMILARITY else None
+    return best if similarity >= min_similarity else None
 
 
 def section_passages(section: Section, corpus: ParentCorpus) -> list[SourcePassage]:

@@ -1,12 +1,6 @@
-# What the server needs. constraints.txt fixes the versions, so it answers like the laptop.
-# The +cpu build of torch: the usual one adds several GB for graphics cards.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.14.1+cpu
-sentence-transformers
-chromadb
-numpy
-pymupdf
-pillow
-pytesseract
+# What the server needs. It has 512 MB of memory, so no search model, no Chroma, no PDF tools.
+# constraints.txt fixes the versions, so it answers like the laptop.
 fastapi
 uvicorn
+numpy
+psycopg[binary]

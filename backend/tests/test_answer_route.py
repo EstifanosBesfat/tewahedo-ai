@@ -103,3 +103,13 @@ def test_create_answer_maps_missing_config(monkeypatch) -> None:
     response = TestClient(app).post("/answers", json={"question": "ሜሮን ምንድን ነዉ?"})
     assert response.status_code == 503
     assert response.json()["detail"]["code"] == "missing_api_key"
+
+
+def test_a_used_up_day_reaches_the_reader_as_a_limit(monkeypatch) -> None:
+    def used_up(question: str) -> GeneratedAnswer:
+        raise GeminiAnswerError("daily_limit", "Today's Gemini requests are used up.")
+
+    monkeypatch.setattr("app.main.answer_live_question", used_up)
+    response = TestClient(app).post("/answers", json={"question": "ሜሮን ምንድን ነዉ?"})
+    assert response.status_code == 429
+    assert response.json()["detail"]["code"] == "daily_limit"

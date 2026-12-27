@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from app.beta import BetaStore
+from app.beta import BetaStore, beta_location
 from scripts.beta import run
 
 
@@ -49,3 +49,40 @@ def test_backup_lands_next_to_the_file(state: Path, capsys: pytest.CaptureFixtur
     run(["invite", "tester-01"])
     assert run(["backup"]) == 0
     assert len(list((state / "backups").glob("beta-*.db"))) == 1
+
+
+def test_online_means_the_testers_of_the_running_app(
+    state: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Any address would do here: test_beta_store.py proves that Postgres follows the same rules.
+    online = tmp_path / "online.db"
+    opened: list[object] = []
+
+    def open_store(where: object) -> BetaStore:
+        opened.append(where)
+        return BetaStore(online)
+
+    monkeypatch.setattr("scripts.beta.BetaStore", open_store)
+    monkeypatch.setattr("scripts.beta.load_backend_env", lambda: None)
+    monkeypatch.setenv("ONLINE_DATABASE_URL", "postgresql://example/beta")
+    assert run(["--online", "invite", "tester-01"]) == 0
+    assert opened == ["postgresql://example/beta"]
+    assert BetaStore(state / "beta.db").people() == []
+
+
+def test_online_without_an_address_changes_nothing(
+    state: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("scripts.beta.load_backend_env", lambda: None)
+    monkeypatch.delenv("ONLINE_DATABASE_URL", raising=False)
+    assert run(["--online", "invite", "tester-01"]) == 1
+    assert "ONLINE_DATABASE_URL" in capsys.readouterr().out
+    assert BetaStore(state / "beta.db").people() == []
+
+
+def test_the_server_uses_the_online_database_when_it_is_named(
+    state: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert beta_location() == state / "beta.db"
+    monkeypatch.setenv("TEWAHEDO_DATABASE_URL", "postgresql://example/beta")
+    assert beta_location() == "postgresql://example/beta"

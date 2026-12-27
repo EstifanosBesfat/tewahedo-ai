@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from app.preparation.schemas import PreparedDocument
@@ -13,6 +14,9 @@ _URL_ONLY_FETCH_PADDING = 8
 
 
 class RetrievalService:
+    # Measured in docs/superpowers/specs/2026-12-22-whole-section-answers-design.md.
+    min_title_similarity = 0.70
+
     def __init__(
         self,
         embedding_provider: EmbeddingProvider,
@@ -61,9 +65,19 @@ class RetrievalService:
         normalized = query.strip()
         if not normalized:
             raise ValueError("query must not be empty")
+        return self.search_vector(self.embed_query(normalized), top_k)
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embedding_provider.embed_query(query)
+
+    embed_title = embed_query
+
+    def texts(self) -> list[tuple[str, str]]:
+        return self.vector_store.texts()
+
+    def search_vector(self, query_vector: Sequence[float], top_k: int) -> list[SearchResult]:
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
-        query_vector = self.embedding_provider.embed_query(normalized)
         available = self.vector_store.count
         if available == 0:
             return []

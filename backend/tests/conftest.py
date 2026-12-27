@@ -4,4 +4,5 @@ import os
 import tempfile
 
 os.environ["TEWAHEDO_STATE_DIR"] = tempfile.mkdtemp(prefix="tewahedo-tests-")
-os.environ.pop("TEWAHEDO_REQUIRE_INVITE", None)
+for name in ("TEWAHEDO_REQUIRE_INVITE", "TEWAHEDO_DATABASE_URL"):
+    os.environ.pop(name, None)

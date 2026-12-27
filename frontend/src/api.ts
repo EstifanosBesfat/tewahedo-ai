@@ -41,7 +41,7 @@ type ErrorBody = { detail?: { code?: string } };
 
 export type Verdict = "good" | "wrong" | "missing";
 
-/** The server answers under the page's own address: see vite.config.ts and Caddyfile. */
+/** The server answers under the page's own address: see vite.config.ts and app/site.py. */
 export const API_URL = "/api";
 
 /** Carries only a message that is safe and clear for the reader. */
