@@ -28,6 +28,10 @@ backend/data/extracted/books/
 # Chunks and units for books rebuilt from git-ignored OCR output.
 backend/data/processed/books/
 
+# Long passages of a scanned book, made for review. This repository is public, so they stay on this computer.
+backend/data/extracted/samples/
+backend/data/evaluation/*-pooled-review.md
+
 # Unit exports and GPU vectors for books.
 backend/data/exports/
 

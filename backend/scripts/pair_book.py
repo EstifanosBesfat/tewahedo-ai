@@ -4,7 +4,7 @@ Reads data/extracted/books/<document_id>/pages/*.json (from extract_book.py)
 and the book's layout file, then writes:
 
     data/extracted/books/<document_id>/passages.json      (git-ignored)
-    data/extracted/samples/<document_id>.pairing-review.md (small, tracked)
+    data/extracted/samples/<document_id>.pairing-review.md (git-ignored)
 
 The layout file decides each page's kind and whether it is indexed, so a
 range corrected after OCR applies without OCRing again.

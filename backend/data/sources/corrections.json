@@ -5,7 +5,9 @@
       "pdf_page": 74,
       "old": "ነቢየ ፪፤ እግዚአብሔር ኢያሱ",
       "new": "ነቢየ እግዚአብሔር ኢያሱ",
-      "status": "proposed",
+      "status": "approved",
+      "reviewed_by": "project owner",
+      "reviewed_on": "2026-12-31",
       "note": "A stray mark, not on the printed page, splits 'the prophet of God, Joshua'. Answers then call Joshua God."
     },
     {
@@ -47,6 +49,14 @@
       "new": "ከነፍሳቸው ጋር ተዋሕዶ የሚቀር",
       "status": "proposed",
       "note": "The page prints ተዋሕዶ (joined). The scanned word has no meaning."
+    },
+    {
+      "document_id": "halewotegziabher",
+      "pdf_page": 2,
+      "old": "አስንበት ዘመን",
+      "new": "አለንበት ዘመን",
+      "status": "proposed",
+      "note": "The page says 'until the time we live in'. The stored word has no meaning, and an answer turned it into 'until the day of the Sabbath'."
     }
   ]
 }

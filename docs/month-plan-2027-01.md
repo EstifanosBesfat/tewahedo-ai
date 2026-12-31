@@ -7,28 +7,24 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 
 ## Where we stopped
 
-**Last updated: 27 December 2026.** Claude's part of Week 1 is finished except for the steady misses and the unseen test.
-Week 2 started a week early. **The lead decided: no paid server.** The beta goes on free services (see "Deployment options").
+**Last updated: 31 December 2026.** Week 1. Claude's part is finished except for the steady misses and the unseen test, and most of
+Week 2 is done early. **The lead decided: no paid server** (see "Deployment options").
 
-- **Done:** the app was made small enough for a free host. One small server gives the page, the answers and the page pictures.
-  Testers, limits and feedback can live in a free database online. Google's free search replaces the 2 GB search model, and
-  it sent the needed passages for every visible test question. The packed app ran on the laptop with only the host's
-  packages, in about 125 MB of memory, and answered real questions on a phone-sized screen. The page now says that Google
-  may use the questions.
-- **Test score with the free search: 28 of 37 complete, 90 of 101 points, 5 of 5 outside questions declined.** With the old search
-  it was 27 complete and 91 points, so about the same. Judged only by Claude, one try each. The laptop keeps the old search
-  until the new index is complete.
-- **Two wrong claims were found.** Answer 3 calls Joshua God, which is the known scanning error (it was in answer 8 before). The first
-  word correction fixes it, and it waits for the lead. Answer 13 says that Jacob did something the book only imagines
-  ("if he thought"). The second check missed both.
-- **Not done:** 61 of 978 texts are missing in the new search index, because of Google's daily limit. Nothing has run on the
-  real host. Going back to an older version is not tried. The unseen test has no score. The steady misses (14, 15, 16, 18, 19)
-  are not fixed.
-- **Next for Claude:** finish the index (from 28 December, 11 in the morning in Addis Ababa), repeat the comparison, ask
-  again the questions whose passages changed, and ask 3 and 13 three times each. Then pack the app for the host.
-- **Waiting on the lead:** approve the 6 word corrections (most urgent: the first one); make the free Render and Neon accounts and
-  allow a private GitHub repository for the packed app; send 30 real questions; confirm 8 test questions; check the
-  Amharic wording; choose testers (adults, outside Europe); ask for permissions.
+- **Done today:** the lead approved the first word correction, and it is applied: answers no longer call Joshua God (nine tries).
+  The free search index is complete, and the comparison was repeated. The app is packed again with both. The unsent
+  work goes to GitHub, and a hook now sends every new commit there after a safety check.
+- **Test score with the free search: 32 of 37 complete, 95 of 101 points, 5 of 5 outside questions declined.** On 27 December it was 28 and 90.
+  Most of the difference is luck between tries, so do not read it as a real step forward. Judged only by Claude.
+- **One wrong claim was found, from a second scanning error.** Answer 31 says "until the day of the Sabbath" where the page says "until the time we
+  live in". A seventh correction is ready and waits for the lead. The Jacob mistake in answer 13 did not come back in three tries.
+- **GitHub is still public.** Four files with long passages of ሃይማኖተ አበው were taken out of the unsent commits and stay on the
+  laptop. The three oldest books were already public there, whole. This plan can be read there too.
+- **Not done:** nothing has run on the real host. Going back to an older version is not tried. The unseen test has no score. The steady
+  misses (14, 15, 16, 19) are not fixed. The laptop still uses the old search.
+- **Next for Claude:** the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
+- **Waiting on the lead:** make the GitHub repository private; make the free Render and Neon accounts and a private GitHub repository for the
+  packed app; send 30 real questions; decide about the other 6 word corrections; confirm 8 test questions; check the Amharic
+  wording; choose testers (adults, outside Europe); ask for permissions.
 
 ## Where we start (24 December 2026)
 
@@ -39,7 +35,7 @@ Week 2 started a week early. **The lead decided: no paid server.** The beta goes
 - Before anyone else can use it: the frontend calls a fixed `http://127.0.0.1:8000`, the API only accepts
   the local frontend, there is no sign-in or request limit, and the PDF ingestion route must not be public.
   All of this was solved on 27 December (see Week 2).
-- The GitHub repository is public and the newer work has never been pushed.
+- The GitHub repository is public and the newer work has never been pushed. Pushed since 31 December; still public.
 
 ## Week 1 (28 Dec to 3 Jan): an honest test and safer answers
 
@@ -53,7 +49,7 @@ Week 2 started a week early. **The lead decided: no paid server.** The beta goes
 
 **Done when:** the unseen test has a first score, and no unsupported claim is found in the answers checked against their pages.
 
-**Progress on 27 December 2026.** Week 1 is not finished: the unseen test has no score yet, and answer 8 still holds a wrong claim
+**Progress on 31 December 2026.** Week 1 is not finished: the unseen test has no score yet, and answer 31 can hold a wrong claim
 until its word correction is approved. Details: `backend/data/evaluation/answer-test-week1-2026-12-26-report.md`
 
 | Task | State |
@@ -65,10 +61,11 @@ until its word correction is approved. Details: `backend/data/evaluation/answer-
 | Steady misses 14, 15, 16, 18, 19 | **Not fixed.** The cause is known. Two general wordings were tried and neither was kept |
 | Amharic messages | Done. "The books disagree" no longer sends the reader to a priest. "Not in our books" still does. A native reader still has to check the wording |
 | Cost per question | Measured: see "Costs" |
-| Lead: approve 6 corrections | Open, most urgent. Without the first one, answers can call Joshua God |
+| Lead: approve the word corrections | **The first one is approved and applied (31 December).** The other five wait, as the lead asked. A seventh was added: ህላዌ እግዚአብሔር, page 2 |
 | Lead: confirm 8 questions | Open: `backend/data/evaluation/answer-test-confirm-8.md` |
 | Lead: paid Gemini | **Decided: free.** The page now says what that means for privacy |
-| Lead: private repository, permissions | Open |
+| Lead: private repository, permissions | Open. More urgent now, because new work goes to the public repository after every commit |
+| Pushing to GitHub | Done. `.claude/hooks/push.mjs` sends each commit Claude makes. It holds back files that `.gitignore` names, keys and passwords, never forces, and never sends `main` |
 
 ## Week 2 (4 to 10 Jan): ready to deploy
 
@@ -91,8 +88,8 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 |---|---|
 | Dockerfile, address, health check, instructions | Rewritten for the free host: `docs/deploy.md`. The packed app ran on the laptop with only the host's packages: ready in 2 seconds, about 125 MB of the 512 MB. **The container itself was never built**: the host builds it |
 | Small enough for a free host | Done. The 2 GB search model on the laptop is replaced online by Google's free search. See `backend/data/evaluation/search-comparison-2026-12-27-report.md` |
-| Search index for the free host | **61 of 978 texts are missing**, because Google allows 1,000 a day. They can be made from 28 December, 11 in the morning |
-| Same score from the container | On the laptop with the free search: 28 of 37 complete, 90 of 101 points, about the same as before, but 2 wrong claims were found instead of 1. **Open** on the real host |
+| Search index for the free host | Done on 31 December: all 978 texts. The comparison gave the same numbers as before |
+| Same score from the container | On the laptop with the free search: 32 of 37 complete, 95 of 101 points, 1 wrong claim found (31 December). **Open** on the real host |
 | Invite codes, limits, spending stop | Done. Online: 12 questions a person each day, because a free key answers about 250 a day for everyone. Codes and limits are kept in a free database (Neon), because the free host erases its disk. Tested with a real database of the same kind on the laptop |
 | No uploads, page pictures only | Done. The upload address and the whole PDFs are gone. A reader can open only pages that an answer showed |
 | Phone layout and feedback buttons | Done, checked on a phone-sized screen. Feedback keeps the pages, never the question, so a "wrong" click does not say what was asked |
@@ -107,7 +104,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 |---|---|
 | Deploy, then check speed, memory and errors on the server | Try it on a phone and send the first problems |
 | Prepare 3 to 5 new books, one at a time; run the full test after each | Supply those books as clean PDFs with permission, including one on how ሜሮን is prepared |
-| Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December, with 6 corrections waiting for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
+| Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December. 1 correction is applied and 6 wait for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
 | If time allows: test whether a second AI reading of the page picture finds the 6 known scan mistakes. If it does, build a simple review screen (page picture beside the text, suspicious places or all pages) | Try the screen on one book |
 
 **Done when:** five testers have used it, and no added book has lowered the score.

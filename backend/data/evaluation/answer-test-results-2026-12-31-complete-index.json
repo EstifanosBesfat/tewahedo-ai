@@ -1,0 +1,403 @@
+{
+  "answer-test-03": {
+    "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኃጢአትን ለካህን ወይም ለንስሐ አባት መናዘዝ አስፈለገ ምክንያቱም ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ እና ለካህኑ በተሰጠው ሥልጣን መሠረት በካህኑ አማካኝነት ኃጢአቱን ለእግዚአብሔር ስለሚናገር ነው። ተነሳሒው የሠራውን ኃጢአት ለካህኑ በመናዘዝ የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችለውን ፈቃድ ያገኛል፤ ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርገው መንፈሳዊ ኃይልና በረከት ያገኛል፤ እንዲሁም ሥርየትና ይቅርታ በማግኘት የልቡናው ኃጢአት በመታጠቡ በልቡ ሰላም ይሆናለታል አዲስ ሕይወትም ይጀምራል። ለዚህ ማረጋገጫ የሚሆነው ነቢየ እግዚአብሔር ኢያሱ አካንን ለእግዚአብሔር ክብርን ሰጥቶ እንዲናዘዝ ማለቱ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0194",
+      "yeniseha-hiywet:chunk-0042"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-03#2": {
+    "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኃጢአትን ለንስሐ አባት መናዘዝ የሚያስፈልገው ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ በመሆኑ በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ስለሚናዘዝ ነው። በተጨማሪም ተነሳሒው የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችለውን ፈቃድ ያገኛል፤ ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርገው መንፈሳዊ ኃይልና በረከትም ይሰጠዋል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0194"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-03#3": {
+    "question": "ኃጢአትን ለንስሐ አባት መናዘዝ ለምን አስፈለገ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኃጢአትን ለካህን ወይም ለንስሐ አባት መናዘዝ የሚያስፈልገው ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ ነው፤ በካህኑ ፊት የሚናዘዝ በእግዚአብሔር ፊት ይናዘዛል። ተነሳሒው የሠራውን ኃጢአት ለካህኑ በመናዘዝ የንጽሕና ማረጋገጫና ሥጋወደሙን ለመቀበል የሚያስችለውን ፈቃድ ያገኛል። እንዲሁም የሠራውን ኃጢአት በካህኑ ፊት የገለጠና የተናዘዘ ሰው ዳግመኛ ያንን ኃጢአት እንዳይሠራ የሚያደርገው መንፈሳዊ ኃይልና በረከት ያገኛል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0194"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-05": {
+    "question": "የንስሐ ሦስቱ ደረጃዎች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የንስሐ ሦስቱ የአፈጻጸም ደረጃዎች ንስሐ ለመግባት ማሰብ ወይም መፈለግ፣ ኃጢአትን መተው እና ኃጢአትን መጥላት ናቸው። የመጀመሪያው ደረጃ ንስሐ ለመግባት ማሰብ ወይም መፈለግ ሲሆን፣ ሁለተኛው ደረጃ ኃጢአትን ከኅሊናና ከልቡና ጨርሶ በፍጹም ማጥፋት ማለትም ኃጢአትን መተው ነው። የመጨረሻው ደረጃ ደግሞ ኃጢአትን በፍጹም ልብ መጥላት፣ አለማሰብና ባሕርይን ለኃጢአት አለማስገዛት ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0015",
+      "yeniseha-hiywet:chunk-0016",
+      "yeniseha-hiywet:chunk-0014"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-06": {
+    "question": "አንድ ሰው ኃጢአት መሥራቱን አቁሞ በልቡ ግን ኃጢአትን ቢወድ፣ ንስሐ ገብቷል ይባላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው በተግባር ኃጢአትን ባይፈጽምና በልቡ ግን የኃጢአት ፍቅር ቢኖር ይህ ሰው ንስሐ ገብቷል ለማለት አይቻልም። ኃጢአትን መተው ሲባል ኃጢአትን ከኅሊናና ከልቡና ጨርሶ በፍጹም ማጥፋት በመሆኑ ነው። የዚህ ዓይነቱ ሰው ኃጢአትን የተወው ኃጢአትን ጠልቶ ሳይሆን የእግዚአብሔርን ሕግ ለመጠበቅ ብሎ ስለሆነና በልቡናው የኃጢአት ፍቅር ቅሪት እንዳለ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0015"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-08": {
+    "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች ኃጢአትን ለራስ ኅሊና መናዘዝ፣ በጸሎት በደልን ለእግዚአብሔር መናዘዝ፣ በደልን ለካህን መናዘዝ እና ኃጢአትን ለበደሉት ሰው መናዘዝ ናቸው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0195"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-08#2": {
+    "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኑዛዜ አራት ዋና ዋና ነጥቦችን ያጠቃልላል። እነርሱም ኃጢአትን ለራስ ኅሊና መናዘዝ፣ በጸሎት በደልን ለእግዚአብሔር መናዘዝ፣ በደልን ለካህን መናዘዝ እና ኃጢአትን ለበደሉት ሰው መናዘዝ ናቸው። ኃጢአትን ለራስ ኅሊና መናዘዝ የሚቀድም ሲሆን እንደበደልን ካላመንንና በበደላችን ካላዘንን በኃጢአታችን ላይ ልንናዘዝና ንስሐ ልንገባ አንችልም። በጸሎት በደልን ለእግዚአብሔር መናዘዝ የሚገባው ኃጢአትን መሥራት በመጀመሪያ ደረጃ እግዚአብሔርን መበደል ስለሆነ ነው። በደልን ለካህን መናዘዝ የሚገባው ካህኑ የእግዚአብሔር እንደራሴና አገልጋይ ስለሆነ ነው። ኃጢአትን ለበደሉት ሰው መናዘዝ የራስን ልብ ለማስተካከልና ለማረጋጋት ከተበደለው ሰው ጋር እርቅን ለመመሥረት ይጠቅማል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0195"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-08#3": {
+    "question": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች የትኞቹ ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ኑዛዜ የሚያጠቃልላቸው አራት ዋና ዋና ነጥቦች ኃጢአትን ለራስ ኅሊና መናዘዝ፣ በጸሎት በደልን ለእግዚአብሔር መናዘዝ፣ በደልን ለካህን መናዘዝ እና ኃጢአትን ለበደሉት ሰው መናዘዝ ናቸው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0192",
+      "yeniseha-hiywet:chunk-0193",
+      "yeniseha-hiywet:chunk-0195"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-10": {
+    "question": "ለኃጢአት ጊዜ ከተሰጠው በሰው ልብ ውስጥ እንዴት ያድጋል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ለኃጢአት ጊዜ በሰጠ ጊዜ ኃጢአት ቀስ በቀስ በልቡና ውስጥ ከውጫዊ ውጊያ ጀምሮ እስከ ስሜት፣ ፍላጎት፣ አስተሳሰብና አካል ቁጥጥር፣ ተግባር፣ ልማድ እና የኃጢአት ባሪያ እስከ መሆን ያድጋል። ሰው ለኃጢአት ጊዜ ከመስጠት የተነሣ ደጋግሞ ይወድቃል። የኃጢአት እድገት ደረጃዎች የሚከተሉት ናቸው፤ ውጫዊ ውጊያ ሆነው በማየት፣ በመስማትና በማድነቅ ስሜቱ ወደ ልቡና መዝለቅ ይጀምራል፤ ለስሜት ጊዜ ከተሰጠው ፍላጎት ወደ መሆን ይለወጣል፤ በሰው ልቡና ውስጥ ኃጢአትን ለመሥራት ለተቀሰቀሰው ፍላጎት ጊዜ የተሰጠው እንደሆነ ሀሳብን፣ ስሜትን፣ ውስጣዊ ማንነትን፣ አካልንም ጭምር ለመቆጣጠር ወደ መቻል ያድጋል፤ በተግባር ወደ መተርጎም ያድጋል፤ በድርጊት ለመርካት ወደ መቻል ያድጋል፤ እንዲሁም ኃጢአትን እንደ ልማድ ያደርገዋል፣ ደጋግሞ ኃጢአትን በመሥራትም የኃጢአት ባሪያ ይሆናል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0156"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-12": {
+    "question": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል ይቻላልን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የእግዚአብሔርን ምሕረትና ፍርድ መነጣጠል አይቻልም። ምክንያቱም የእግዚአብሔር ባሕርያት አንዱ ከሌላው የማይነጣጠሉና የእግዚአብሔር ምሕረት ትክክለኛ በመሆኑ፣ እግዚአብሔር በምሕረቱ እውነተኛ ፈራጅ ስለሆነ፣ ፍርዱም በምሕረት የተመሠረተና የእግዚአብሔር ፍርድ ቸርነትን የተሞላ በመሆኑ፣ ቸርነቱ (ምሕረቱም) በቅን ፍርድ ላይ የተመሠረተ ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0077"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-13": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝና ንስሐም እንዳይገባ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ምክንያት መደርደርና ማካካሻ መስጠት ኃጢአትን በመሸፋፈን ቅጣትን ለመቀነስና ለማቅለል መጣር ሲሆን፣ ራስን በማጽደቅ መመጻደቅ ግን ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-13#2": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ምክንያት መደርደርና ማካካሻ መስጠት ኃጢአትን በመሸፋፈን ቅጣትን ለመቀነስና ለማቅለል መጣር ነው። ራስን በማጽደቅ መመጻደቅ ግን በጣም አደገኛ ነው፤ ኃጢአት እንደሌለና ፈጽሞ እንዳልተሠራ ያስቆጥራልና። ለምሳሌ ጌታችን ፈሪሳዊውን ሰው መገሠፁ ራሱን ከፍ ከፍ የሚያደርግ እንደሚዋረድ ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-13#3": {
+    "question": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ምንድን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሰው ኃጢአቱን እንዳይናዘዝ የሚያደርጉት ሁለት ታላላቅ ምክንያቶች ኃጢአትን በተለያዩ ሁኔታዎችና ምክንያቶች መሸፋፈንና ማካካስ እንዲሁም ራስን ጻድቅ አድርጎ መመጻደቅ ናቸው። ለምሳሌ ያዕቆብ ወንድሙን አታልሎ ብኩርናውን በመውሰዱ:- አባቱንም አታልሎ በመባረኩ:- አጎቱን ለባንም አሞኝቶ በጎቹን በመውሰዱ ጠቢብ እንደሆነ ካሰበ የሠራውን ኃጢአት እንደጽድቅ ስለሚቆጥረው ንስሐ አይገባም።",
+    "abstained": false,
+    "corrected_claims": 1,
+    "cited": [
+      "yeniseha-hiywet:chunk-0195",
+      "yeniseha-hiywet:chunk-0196",
+      "yeniseha-hiywet:chunk-0166"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-14": {
+    "question": "ሳጥናኤል ከክብሩ የወደቀው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ሳጥናኤል ከክብሩ የወደቀው በትዕቢቱ ምክንያት ነው። ሳጥናኤል የተሰጠውን ትቶ ከሚገባው በላይ ታላቅና ከፍ ያለ ለመሆን በመሻቱ፣ ራሱን የሁሉ የበሳይ በማድረጉ እና ፈጣሪነትን በእጄ እይዛለሁ ብሎ በታበየ ጊዜ ከቀደመ ክብሩ ተዋርዷል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0020",
+      "semaetinet-ayamlitachu:chunk-0034",
+      "yeniseha-hiywet:chunk-0172"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-15": {
+    "question": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል የተባለው ለምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ትዕቢት ከዝሙት ይልቅ ሰውን ያቆሽሻል፤ ምክንያቱም በዝሙት የቆሸሸ ሰው ንስሐ ቅርብ ሲሆን በትዕቢት የታመመ ሰው ግን እንደ ዘማዊው ያለ ዓቅምን አያገኝም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0034",
+      "semaetinet-ayamlitachu:chunk-0035"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-17": {
+    "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0004"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-18": {
+    "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናችን ነው። የክርስቲያኖች ትክክለኛ ሀብት ጌጣጌጥ፣ ሠራተኞች፣ ልብስና ሠረገላ አይደሉም።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "semaetinet-ayamlitachu:chunk-0020",
+      "semaetinet-ayamlitachu:chunk-0019"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-26": {
+    "question": "የፈጣሪን ስም ስንጠራ ምን ዓይነት ስሜት ሊኖረን ይገባል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የፈጣሪን ስም ስንጠራ ባማረ ቃል፣ በአክብሮት፣ በመፍራትና በመንቀጥቀጥ እንዲሁም በታላቅ ትሕትናና በክብር ሊኖረን ይገባል፡፡ ምክንያቱም የአምላካችን ስም ቅዱስ ታላቅና ድንቅ በመሆኑ እንዲሁም እግዚአብሔርን ከሚፈራና ከሚወድ ከሚያከብረውም ትሑት ልብ የሚመነጭ በመሆኑ ነው፡፡",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "10commandments:chunk-0022",
+      "10commandments:chunk-0029"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-28": {
+    "question": "ስጸልይ ሐሳቤ ይበታተናል፤ ምን ላድርግ?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "ጸሎት ስንጀምር ሃሳብ ሲበታተን ትኩረታችንን በመሰብሰብ እና ራሳችንን በመግዛት መታገል ይገባል። ጸሎት ከመጀመራችን በፊት በአካባቢያችን ያሉ የሚረብሹ ነገሮችን በማራቅ እና በውዝፍ ያሉ ሃሳቦችን በማቆየት ለጸሎት ዝግጁ ሆኖ መቅረብ ያስፈልጋል። ለጸሎት ስንቆም ከአለባበሳችን ጀምሮ አመሳቅለን በመልበስ፣ ወደ ምስራቅ ዞረን በመቆም፣ በተረጋጋ መንፈስ ሕሊናችንን ሰብሰብ አድርገን፣ ስርዓት ባለው መልኩ በማማተብ ጸሎታችንን መጀመር አለብን። ጸሎት ከእግዚአብሔር ጋር መነጋገር ነው ብለን እንደጀመርን ክርስቶስ ፊት እንደቆምን እያስታወስን መጸለይ ተገቢ ነው። እንዲሁም የቀደመ ልማዳችን በኅሊናችን በመጣ ጊዜ ወዲያው በመነሣት «አቤቱ ከንቱ ነገርን እንዳያዩ ዓይኖቼን መልስ» በማለት መጸለይ ይገባል። ይህ የሃሳብ መበታተን በጊዜ ሂደት የሚቀረፍ ችግር ነው።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "tselot-slides:chunk-0003",
+      "tselot-slides:chunk-0004",
+      "tselot-slides:chunk-0005"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-31": {
+    "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "እግዚአብሔር መኖሩን የምናውቀው ፍጥረትን፣ ልቡናን እና ታሪክን በመመርመር ከሚያስረዱን የአእምሮ ማስረጃዎች ነው። በመጀመሪያ ፍጥረት ሲሆን፣ ለማንኛውም ነገር ምክንያት እንዳለው (ለምሳሌ ሥዕል ሠዓሊ፣ መጽሐፍ ጸሐፊ፣ ወንበር ጠራቢ እንዳለው እና ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ እንዳለው) ሁሉ ፍጥረትም ያለ ፈጣሪ የተገኘ አለመሆኑን ያሳያል። ሁለተኛው ልቡና ሲሆን፣ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም እንዲሠራና ከክፉ እንዲርቅ የሚያደርግ እንዲሁም ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ሦስተኛው ታሪክ ሲሆን፣ ከጥንት ጀምሮ እስከ እለተ ሰንበት ድረስ የአምልኮቱ ዓይነት ቢለያይም ሁሉም በየወገኑ አማልክትን ማመልኩ እግዚአብሔር መኖሩን ያሳያል።",
+    "abstained": false,
+    "corrected_claims": 0,
+    "cited": [
+      "halewotegziabher:chunk-0001",
+      "halewotegziabher:chunk-0002",
+      "halewotegziabher:chunk-0003"
+    ],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": true,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-36": {
+    "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ አላካተቱም፤ ስለዚህ ከቀረቡት ማስረጃዎች በመነሳት መልስ መስጠት አይቻልም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-37": {
+    "question": "ዐቢይ ጾም ስንት ቀን ነው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች ዐቢይ ጾም ስንት ቀን እንደኾነ አልገለጹም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-39": {
+    "question": "የኪዳነ ምሕረት በዓል መቼ ይከበራል?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች የኪዳነ ምሕረት በዓል መቼ እንደሚከበር የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አይቻልም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  },
+  "answer-test-40": {
+    "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+    "model": "gemini-3.5-flash-lite",
+    "answer_text": "የቀረቡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+    "abstained": true,
+    "corrected_claims": 0,
+    "cited": [],
+    "points": [],
+    "checks": {
+      "declined_as_expected": true,
+      "cited_expected_passage": null,
+      "unproven_points": 0
+    }
+  }
+}

@@ -3,9 +3,9 @@
 **Why.** The lead has no money for a server. Free hosts give 512 MB of memory, and the search model on the laptop (BGE-M3)
 needs over 2 GB. So the search online has to be done by a free service. Three were compared.
 
-**Not finished:** Google allows 1,000 texts a day. 61 of the 978 texts, all from ሰማዕትነት አያምልጣችሁ, were not ready.
-Questions that need one of those passages were left out of the first table. No question of the second table needs one,
-but the new search also had slightly fewer wrong passages to choose from. All of this is repeated when the index is complete.
+**Repeated on 31 December with the complete index** (973 passages and 5 part titles). The first run missed 61 texts, all from
+ሰማዕትነት አያምልጣችሁ. The second table below holds the new numbers, which are the same as in the first run. The first table was not
+repeated: it only served to choose the model.
 
 ## The search alone
 
@@ -73,7 +73,32 @@ here, so this is Gemini's mistake, and the second check let it pass. The laptop 
 Only the examples in answers 3, 13 and 30 were compared with the book text. Other wrong claims may have been missed.
 
 **Decision.** The free host has no other choice than the new search. On the laptop the old search stays for now, because the test did
-not get better. When the index is complete: repeat the comparison, and ask questions 3 and 13 three times each.
+not get clearly better.
+
+### Asked again on 31 December, with the complete index and the first word correction
+
+15 of the 37 questions now get slightly different passages, so they were asked once more. Questions 3, 8 and 13 were asked three times.
+Results: `answer-test-results-2026-12-31-complete-index.json`. **Judged by Claude alone.** The first new try counts; the
+other 19 answers are those of 27 December.
+
+| 37 questions | 27 December | 31 December |
+|---|---|---|
+| Expected points included | 90 of 101 | 95 of 101 |
+| Complete answers | 28 of 37 | 32 of 37 |
+| Outside questions declined | 5 of 5 | 5 of 5 |
+| Answers with a wrong claim that was found | 2 (answers 3 and 13) | 1 (answer 31) |
+
+- **Do not read this as a real step forward.** Most of the difference is luck between tries. Question 3 was complete in only one of
+  its three tries (4, 3 and 3 of 4 points), and that was the first one. Counted strictly, answer 6 would lose a point: 94 and 31.
+- Incomplete now: 14, 15, 16, 19 and 21. Of these, 16, 19 and 21 were not asked again.
+- **Joshua is no longer called God.** None of the nine answers says it, and one calls him «ነቢየ እግዚአብሔር ኢያሱ», as the page does.
+- **The Jacob mistake did not come back in three tries.** One answer used the example, and kept the book's "if he thought". It
+  appeared in one of four tries in all, so it can still happen.
+- **A new wrong claim, from another scanning error.** Answer 31 says that people worshipped "until the day of the Sabbath". The printed page
+  (ህላዌ እግዚአብሔር, PDF page 2) says «እስከ አለንበት ዘመን ድረስ», "until the time we live in". The stored text has «አስንበት». The seventh
+  word correction fixes it and waits for the lead. The second check cannot see such errors, because it reads the same wrong text.
+- The unusual claims in answers 3, 6, 8, 12, 13, 14, 15, 26, 28 and 31 were compared with the stored book text. Only answer 31's was
+  also compared with the printed page.
 
 ## When a whole book part is sent
 
