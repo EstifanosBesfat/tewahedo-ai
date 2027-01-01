@@ -18,15 +18,17 @@ Week 2 is done early. **The lead decided: no paid server** (see "Deployment opti
   Most of the difference is luck between tries, so do not read it as a real step forward. Judged only by Claude.
 - **No wrong claim that was found is left,** but only some answers were compared with the books. The Jacob mistake in answer 13 did not come back
   in three tries, and can still happen.
-- **New finding: misread letters are common.** In ህላዌ እግዚአብሔር even God's name is stored wrongly all 29 times («አግዚአብሔር»), and in two other
-  books 18% of the time. Gemini usually repairs it in the answer. Nothing was changed for this yet.
+- **A better reading is ready for ህላዌ እግዚአብሔር, as a test only.** The app's text of this book has a mistake in 134 of 753 words, even in God's
+  name, and one sentence says the opposite of the page. The PDF still holds the typed letters, so an exact text is possible. The app is
+  unchanged until the lead approves. ምስጢረ ሜሮን can be read the same way. The scanned books cannot: in two of them God's name is wrong 18% of the
+  time. Report: `backend/data/evaluation/reading-check-halewotegziabher-2027-01-01-report.md`
 - **GitHub is still public.** Four files with long passages of ሃይማኖተ አበው were taken out of the unsent commits and stay on the
   laptop. The three oldest books were already public there, whole. This plan can be read there too.
 - **Not done:** nothing has run on the real host. Going back to an older version is not tried. The unseen test has no score. The steady
   misses (14, 15, 16, 19) are not fixed. The laptop still uses the old search.
 - **Next for Claude:** the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
 - **Waiting on the lead:** make the GitHub repository private; make the free Render and Neon accounts and a private GitHub repository for the
-  packed app; send 30 real questions; decide about the other 5 word corrections; confirm 8 test questions; check the Amharic
+  packed app; send 30 real questions; approve the new reading of ህላዌ እግዚአብሔር; decide about the other 5 word corrections; confirm 8 test questions; check the Amharic
   wording; choose testers (adults, outside Europe); ask for permissions.
 
 ## Where we start (24 December 2026)
@@ -107,6 +109,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | Deploy, then check speed, memory and errors on the server | Try it on a phone and send the first problems |
 | Prepare 3 to 5 new books, one at a time; run the full test after each | Supply those books as clean PDFs with permission, including one on how ሜሮን is prepared |
 | Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December. 2 corrections are applied and 5 wait for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
+| Read two books again from the typed letters inside their PDFs. Tested for ህላዌ እግዚአብሔር on 1 January, and not in the app yet | Look at the differences and approve: `backend/data/exports/reading-check-halewotegziabher.html` (on the laptop only) |
 | If time allows: test whether a second AI reading of the page picture finds the 6 known scan mistakes. If it does, build a simple review screen (page picture beside the text, suspicious places or all pages) | Try the screen on one book |
 
 **Done when:** five testers have used it, and no added book has lowered the score.
