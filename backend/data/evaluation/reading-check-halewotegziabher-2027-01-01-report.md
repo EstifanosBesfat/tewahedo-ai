@@ -21,7 +21,7 @@ Compared on the 71 printed lines with Amharic text (the third page has only a we
 - **God's name** is wrong in the old reading every time, and right in the new one.
 - **One sentence says the opposite.** Page 1: «ሥራውንም እያዩ ፈጣሪያቸውን አላወቁም», "while seeing His work, they did not know their Creator".
   The old reading has «አያዩ», "they do not see".
-- **Seven Bible references are wrong in the old reading:** Exodus 3፣6, Romans 1፤19-20, Leviticus 19፤2, Revelation 16፤7, Jeremiah 23፤23, Psalm 89፤1-2 and
+- **Eight Bible references are wrong in the old reading:** Exodus 3፣6, Romans 1፤19-20, Acts 17፤26-29, Leviticus 19፤2, Revelation 16፤7, Jeremiah 23፤23, Psalm 89፤1-2 and
   Isaiah 44፤6. Four questions lost their question mark.
 - The first lines also held rubbish made from the English title and the web address.
 
