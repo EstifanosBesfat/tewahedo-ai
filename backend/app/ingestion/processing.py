@@ -52,7 +52,7 @@ def _is_margin(line: OcrLine, result: OcrResult) -> bool:
     )
 
 
-def _is_url(text: str) -> bool:
+def is_web_address(text: str) -> bool:
     compact = _canonical_line(text)
     return URL_MARKER in compact or (
         "ethiopian" in compact and "orthodox" in compact
@@ -187,7 +187,7 @@ def clean_ocr_result(
     removed: list[str] = []
 
     for line in result.lines:
-        if _is_url(line.text) or _matches_repeated_margin(
+        if is_web_address(line.text) or _matches_repeated_margin(
             line, result, repeated_margin_patterns
         ):
             removed.append(line.text)

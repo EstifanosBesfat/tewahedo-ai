@@ -69,6 +69,12 @@ def test_a_proposed_correction_changes_nothing() -> None:
     assert corrected.text("meron:chunk-0001") == STORED
 
 
+def test_a_correction_that_is_no_longer_needed_changes_nothing_but_stays_listed() -> None:
+    done = _correction(status="no_longer_needed")
+    assert CorrectionList(corrections=[done]).apply(_corpus()).text("meron:chunk-0001") == STORED
+    assert (done.reviewed_by, done.reviewed_on) == ("project owner", "2026-12-26")
+
+
 def test_a_correction_cannot_be_approved_without_a_person_and_a_date() -> None:
     with pytest.raises(ValidationError):
         _correction(reviewed_by=None)
@@ -102,4 +108,5 @@ def test_every_listed_correction_matches_the_stored_books() -> None:
                 continue  # large books are rebuilt from the PDF and not in git
             chunks = json.loads(path.read_text(encoding="utf-8"))["chunks"]
             on_page = [c["text"] for c in chunks if c["page_start"] <= item.pdf_page <= c["page_end"]]
-            assert any(item.old in text for text in on_page), item
+            found = any(item.old in text for text in on_page)
+            assert found == (item.status != "no_longer_needed"), item

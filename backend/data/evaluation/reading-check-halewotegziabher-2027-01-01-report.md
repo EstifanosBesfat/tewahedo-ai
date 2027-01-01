@@ -1,6 +1,7 @@
 # A better reading of ህላዌ እግዚአብሔር, 1 January 2027
 
-**A test only. Nothing in the app was changed.** The lead asked to read the three pages again and see the differences.
+**Put into the app on 1 January 2027, after the lead approved it.** First it was only a test: the lead asked to read the three pages again and see the
+differences. "Reading in the app" below means the old one.
 
 **How it was read before.** A program guessed each letter from a picture of the page (OCR). In this book it nearly always took እ for አ, and often ለ for ስ.
 
@@ -45,10 +46,40 @@ Three words look like the book's own typing mistakes and are kept as printed: «
 - **The scanned books cannot.** አሠርቱ ትእዛዛት, የንስሐ ሕይወት, ሰማዕትነት አያምልጣችሁ and ሃይማኖተ አበው have no typed letters inside. Sharper pictures
   did not help here, so they need another way. ጸሎት was already read from its typed letters, except for its picture pages.
 
-## If the lead approves
+## Put into the app
 
-Replace the stored reading of this book (5 passages), keep the old one, make its search texts and page highlights again, and run the answer test before and after.
-The seventh word correction is then no longer needed. The code for this needs its own tests first; today's scripts were only for the check.
+The lead asked to keep the old reading, test before and after, and undo it if answers get worse. **Judged by Claude alone.**
+
+**Search.** Everything needed is sent for all 69 test questions, before and after. In the older set (gold v4) the right passage comes first 25 times and not 26. In that
+question God's name is misspelled the way the old scan had it.
+
+**Answers.** Only 11 of the 72 older questions ever read this book. They were asked three times with each text, together with 7 new ones: 3 older questions with God's
+name spelled right, and 4 about sentences that the old reading had wrong. The four were chosen for that reason, so they show the repair and not
+the general quality.
+
+| | Old text | New text |
+|---|---|---|
+| **The 4 questions about wrong sentences** | 1 of 12 answers right | 12 of 12 right |
+| - what Solomon says | 3 times the opposite («አያዩ», they do not see) | 3 times right |
+| - creation from not being | 3 times a word without meaning | 3 times right |
+| - verses on God's eternity | 1 right, 2 with "889፤1-2" and "4426" | 3 times right |
+| - the verse in Revelation | the verse was never named | 16፤7, 3 times |
+| **Main test, questions 4, 17, 31, 35**, 4 and 31 asked 7 and 8 times | 51 of 51 points | 48 of 51 points |
+| Outside questions declined (3) | 9 of 9 | 9 of 9 |
+
+- **The main test lost three small points:** question 4 left out one point once, question 31 two different points, once each. No wrong claim was found.
+  Question 4 no longer gets this book at all, so its miss is chance. For question 31 chance is likely but not proven.
+- **The score** counts the first new try: 94 of 101 points and 31 of 37 complete, one point less than on 31 December, because of question 4.
+- God's name is now right in the answers and in the source text that readers see.
+- **Decision: kept.** It stops wrong statements; the cost is a few points left out now and then.
+
+Results: `answer-test-results-2027-01-01-new-reading.json`.
+
+**What changed in the app.** The stored text, its 5 passages (same numbers), 7 search units (there were 9), the page highlights and both search indexes. The PDF
+cuts words at the line end without a mark, so 32 words are joined from a list in `data/layouts/halewotegziabher.json`, which a person should check once. Five test
+quotes that had copied the misspelling were corrected; questions and expected points were not touched. The seventh word correction is marked `no_longer_needed`.
+
+**To undo it:** `data/replaced/README.md`. The old files and indexes are kept.
 
 ## The table
 

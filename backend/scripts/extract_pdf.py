@@ -8,6 +8,7 @@ Run from the backend directory:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -28,13 +29,24 @@ def emit(stream, message: str) -> None:
     buffer.flush()
 
 
+def split_words(filename: str) -> list[str]:
+    """Words that a line end cuts in this PDF, listed in the book's layout file."""
+
+    layout = BACKEND_ROOT / "data" / "layouts" / Path(filename).with_suffix(".json").name
+    if not layout.is_file():
+        return []
+    return json.loads(layout.read_text(encoding="utf-8")).get("split_words", [])
+
+
 def run(
     filename: str,
     source_dir: Path | None = None,
     output_dir: Path | None = None,
 ) -> int:
     try:
-        document, output_path = ingest_pdf(filename, source_dir, output_dir)
+        document, output_path = ingest_pdf(
+            filename, source_dir, output_dir, split_words=split_words(filename)
+        )
     except IngestionError as exc:
         emit(sys.stderr, f"error: {exc}")
         return 1

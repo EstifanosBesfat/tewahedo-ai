@@ -6,7 +6,7 @@ import hashlib
 import json
 import unicodedata
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Collection
 
 import pymupdf
 
@@ -16,6 +16,7 @@ from app.ingestion.processing import (
     assess_quality,
     clean_ocr_result,
     detect_repeated_margin_lines,
+    is_web_address,
 )
 from app.ingestion.schemas import (
     ExtractedDocument,
@@ -23,6 +24,7 @@ from app.ingestion.schemas import (
     PageQuality,
     PageText,
 )
+from app.ingestion.washra import join_split_words, read_washra_page, uses_washra
 
 EXTRACTION_METHOD = "pymupdf"
 OUTPUT_ENCODING = "utf-8"
@@ -142,10 +144,32 @@ def _quality_summary(pages: list[PageText]) -> dict[str, int | float]:
     }
 
 
+def _typed_page(
+    number: int, page: pymupdf.Page, pymupdf_text: str, split_words: Collection[str]
+) -> PageText:
+    """A page typed in an old font, read from its own letters."""
+
+    read = read_washra_page(page)
+    kept = [line.text for line in read.lines if not is_web_address(line.text)]
+    removed = [line.text for line in read.lines if is_web_address(line.text)]
+    text = "\n".join(join_split_words(kept, split_words)[0])
+    quality = assess_quality(text, None, len(removed))
+    return PageText(
+        page_number=number,
+        text=normalize_text(text),
+        extraction_method="pymupdf",
+        raw_text=read.raw_text,
+        pymupdf_text=pymupdf_text,
+        removed_fragments=removed,
+        quality=PageQuality(**quality.__dict__),
+    )
+
+
 def extract_pdf(
     source: Path,
     filename: str,
     ocr_engine: PageOcr | None = None,
+    split_words: Collection[str] = (),
 ) -> ExtractedDocument:
     original_hash = _sha256(source)
     run_ocr = ocr_engine or ocr_page
@@ -156,7 +180,7 @@ def extract_pdf(
                     f"'{filename}' is encrypted and cannot be extracted."
                 )
 
-            pending: list[tuple[int, str, str | OcrResult]] = []
+            pending: list[tuple[int, str, str | OcrResult | PageText]] = []
             text_pages: set[int] = set()
             for index, page in enumerate(document, start=1):
                 try:
@@ -170,7 +194,11 @@ def extract_pdf(
                         f"Page {index} of '{filename}' did not return text."
                     )
 
-                if has_real_text(page, pymupdf_text):
+                if uses_washra(page):
+                    pending.append(
+                        (index, pymupdf_text, _typed_page(index, page, pymupdf_text, split_words))
+                    )
+                elif has_real_text(page, pymupdf_text):
                     pending.append((index, pymupdf_text, pymupdf_text))
                     text_pages.add(index)
                 else:
@@ -197,6 +225,9 @@ def extract_pdf(
             repeated_patterns = detect_repeated_margin_lines(structured_results)
             pages: list[PageText] = []
             for index, pymupdf_text, output in pending:
+                if isinstance(output, PageText):
+                    pages.append(output)
+                    continue
                 if isinstance(output, OcrResult):
                     cleaned = clean_ocr_result(output, repeated_patterns)
                     quality = assess_quality(
@@ -276,12 +307,13 @@ def ingest_pdf(
     source_dir: Path | None = None,
     output_dir: Path | None = None,
     ocr_engine: PageOcr | None = None,
+    split_words: Collection[str] = (),
 ) -> tuple[ExtractedDocument, Path]:
     source_directory = (source_dir or raw_dir()).resolve()
     destination_directory = (output_dir or extracted_dir()).resolve()
     source = resolve_raw_pdf(filename, source_directory)
     relative_name = source.relative_to(source_directory).as_posix()
-    document = extract_pdf(source, relative_name, ocr_engine)
+    document = extract_pdf(source, relative_name, ocr_engine, split_words)
     output_path = save_extraction(
         document, source, source_directory, destination_directory
     )

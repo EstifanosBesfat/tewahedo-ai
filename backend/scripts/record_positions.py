@@ -1,4 +1,4 @@
-"""Record where each OCR word sits on the page, for highlighting quotes.
+"""Record where each word sits on the page, for highlighting quotes.
 
 Writes ``data/positions/<document_id>.json``. Stored text, chunks, and the
 index are not touched. Usage: python -m scripts.record_positions meron ...
@@ -14,6 +14,7 @@ from pathlib import Path
 import pymupdf
 
 from app.ingestion.ocr import OcrResult, ocr_page
+from app.ingestion.washra import read_washra_page, uses_washra
 from app.sources.registry import SourceRegistry
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +43,9 @@ def page_positions(pdf_page: int, result: OcrResult) -> dict[str, object]:
 def _read_page(path: Path, pdf_page: int) -> dict[str, object]:
     # Each worker opens its own document: PyMuPDF documents are not shared safely.
     with pymupdf.open(path) as document:
-        return page_positions(pdf_page, ocr_page(document[pdf_page - 1]))
+        page = document[pdf_page - 1]
+        read = read_washra_page if uses_washra(page) else ocr_page
+        return page_positions(pdf_page, read(page))
 
 
 def main(document_ids: list[str]) -> None:

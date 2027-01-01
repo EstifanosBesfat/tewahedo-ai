@@ -55,10 +55,10 @@
       "pdf_page": 2,
       "old": "አስንበት ዘመን",
       "new": "አለንበት ዘመን",
-      "status": "approved",
+      "status": "no_longer_needed",
       "reviewed_by": "project owner",
       "reviewed_on": "2027-01-01",
-      "note": "The page says 'until the time we live in'. The stored word has no meaning, and an answer turned it into 'until the day of the Sabbath'."
+      "note": "The page says 'until the time we live in'. The stored word has no meaning, and an answer turned it into 'until the day of the Sabbath'. The book was read again on 2027-01-01 and its stored text is right now. Approve this again only if the old reading comes back."
     }
   ]
 }

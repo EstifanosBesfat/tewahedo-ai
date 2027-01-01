@@ -1,0 +1,2257 @@
+{
+  "note": "Same questions, same search, old and new text of ህላዌ እግዚአብሔር. #2, #3 ... are further tries.",
+  "extra_questions": [
+    {
+      "question_id": "typed-set20-direct-05",
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "የባሕርይ ስም ነው። ትርጉሙም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "key_facts": [],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0001"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": [
+            "አግዚአብሔር የሚለው የባሕርይ ስም ነው። ትርጉሙም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+      },
+      "origin": {
+        "set": "manual-review-questions-20",
+        "id": "set20-direct-05"
+      }
+    },
+    {
+      "question_id": "typed-set20-paraphrased-05",
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "language": "am",
+      "category": "paraphrased",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "የለውም። የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል። ለአብርሃምም «ሁሉን ቻይ ነኝ» ብሎ ተናግሯል።",
+      "key_facts": [],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0004"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "ሁሉን ቻይነት (ክሃሌ ኩሉ)፤ እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም ሁሉን ማድረግ ይችላል። አግዚአብሔር ራሱ ለአብርሃም «ሁሉን ቻይ ነኝ» ብሎ ገልጦለታል።"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm the omnipotence paragraph on page 2. The extracted line prints ስአግዚአብሔር and ስአብርሃም; the sense is God speaking to Abraham. Bible citations on that line are OCR-damaged."
+      },
+      "origin": {
+        "set": "manual-review-questions-20",
+        "id": "set20-paraphrased-05"
+      }
+    },
+    {
+      "question_id": "typed-set20-logical-05",
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "language": "am",
+      "category": "logical",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ሁለቱንም አይቀበልም። በቦታ አይወሰንም፤ በየትም ቦታ አለ። ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። በዘመንም አይወሰንም። ከዘመን በፊት ነበረ፤ መጀመሪያና መጨረሻ የለውም፤ በእርሱም ዘንድ ለውጥ የለም።",
+      "key_facts": [],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0004"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": [
+            "አግዚአብሔር በቦታና በጊዜ አይወሰንም በየትም ቦታ አለ … ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። … አግዚአብሔር በዘመናት አይወሰንም። ከዘመን በፊት ነበረ። … መጀመሪያና መጨረሻ የለውም … ለውጥ የለም።"
+          ]
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: The answer needs the omnipresence paragraph and the eternity paragraph on page 2. The heading ዘስዓስማዊነት is the OCR form of the eternity heading."
+      },
+      "origin": {
+        "set": "manual-review-questions-20",
+        "id": "set20-logical-05"
+      }
+    },
+    {
+      "question_id": "swap-01",
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ከንቱ ናቸው ሥራውን እያዩ ፈጣሪያቸውን አላወቁም",
+      "key_facts": [
+        "ከንቱ ናቸው",
+        "ሥራውን እያዩ ፈጣሪያቸውን አላወቁም"
+      ],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0001"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+      },
+      "origin": {
+        "set": "reading-swap-2027-01-01",
+        "id": "swap-01"
+      }
+    },
+    {
+      "question_id": "swap-02",
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ካለመኖር ወደ መኖር",
+      "key_facts": [
+        "ካለመኖር ወደ መኖር"
+      ],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0002"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+      },
+      "origin": {
+        "set": "reading-swap-2027-01-01",
+        "id": "swap-02"
+      }
+    },
+    {
+      "question_id": "swap-03",
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "መዝ. 89፤1-2 ኢሳ. 44፤6 ያዕ. 1፣17",
+      "key_facts": [
+        "መዝ. 89፤1-2",
+        "ኢሳ. 44፤6",
+        "ያዕ. 1፣17"
+      ],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0004"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+      },
+      "origin": {
+        "set": "reading-swap-2027-01-01",
+        "id": "swap-03"
+      }
+    },
+    {
+      "question_id": "swap-04",
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ራእይ 16፤7",
+      "key_facts": [
+        "ራእይ 16፤7"
+      ],
+      "evidence": [
+        {
+          "document_id": "halewotegziabher",
+          "chunk_ids": [
+            "halewotegziabher:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (exact match). Reviewer check: Confirm the sentence under ሀልዎተ አግዚአብሔር on page 1. The following sentence about the invisible eternal God is a further description, not the definition of the name."
+      },
+      "origin": {
+        "set": "reading-swap-2027-01-01",
+        "id": "swap-04"
+      }
+    }
+  ],
+  "before": {
+    "answer-test-04": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣-መቀጮ፣ ቅጣት፣ ቀኖና፣ የኃጢአት ካሣ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#2": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ ከግዕዝ ግስ ነስሐ የመጣ ቃል ሲሆን የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#3": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግሥ የወጣ ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#4": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ቃል ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባል ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#5": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#7": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ነው። የቃሉ ትርጉምም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባል ዐዘነ፣ ተፀፀተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#8": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ሲሆን፣ የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተፀፀተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ነው፤ ንስሐ ማለትም አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17#2": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ ከጥሩ ክርስቲያን ቤተ ሰብ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17#3": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ ከጥሩ ክርስቲያን ቤተ ሰብ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት፣ በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ለማንኛውም ነገር ምክንያት አለው፤ ስዕል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ አለው፤ ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ አለው፤ በዚህ መሠረት ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም ወደሚለው እምነት ተደርሶአል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ ተላልፎ ክፉ ቢሠራም እንኳ ሕሊናው ይወቅሰዋል፤ ይህም ዓይነቱ ሕሊና ለአንድ አምላክ መኖር ይመራል። በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ የሰው ልጅ ታሪክ ያስረዳል። በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ አለበት፤ እንደዚሁም ምንም በዓይነ ሥጋ ባይታይ ሁሉንም የሚመራ እግዚአብሔር እንደሆነ ማስተዋል ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#2": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት፣ በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። የማይታይና የማይመረመር ሁሉን ማድረግ የሚችል አምላክ መኖሩ ራሱን ለሰው ልጆች እንደገለጠ በቅዱሳት መጻሕፍት ተረጋግጧል። ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም፤ ምክንያቱም ለማንኛውም ነገር ምክንያት አለው። ለምሳሌ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እና ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ አለው። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ ይህም ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ከጥንት ጀምሮ እስከ አሁን ድረስ አምልኮት የሌለው ሕዝብ እንደሌለ የሰው ልጅ ታሪክ ያስረዳል። እንዲሁም በባሕር ላይ የምትጓዝ መርከብን የሚመለከት ሰው በውስጧ የሚመራት ነጂ እንዳለ ማወቅ አለበት፤ አንዲሁም በዓይነ ሥጋ ባይታይም ሁሉንም የሚመራ እግዚአብሔር መሆኑን ማስተዋል ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#3": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ለማንኛውም ነገር ምክንያት አለው፤ ሥዕል ለሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ አለው፤ በዚህ መሠረት ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም ወደሚለው እምነት ተደርሷል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ ይህ ዓይነቱ ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ የሰው ልጅ ታሪክ ያስረዳል፤ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ። በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ፣ ምንም በዓይነ ሥጋ ባይታይ ሁሉንም የሚመራ እግዚአብሔር እንደሆነ ማስተዋል ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#4": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት፣ እንዲሁም በፍጥረት፣ በልቡና እና በታሪክ አእምሯዊ ማስረጃዎች እናውቃለን። ለማንኛውም ነገር ምክንያት እንዳለው (ለምሳሌ ስዕል ሠዓሊ፣ መጽሐፍ ጸሐፊ፣ ወንበር ጠራቢ እንዳለው ሁሉ) ከፍጥረት አንፃር ፍጥረት ያለ ፈጣሪ የተገኘ አለመሆኑ ይታወቃል፤ በዚህም ሰሎሞን እና ቅዱስ ጳውሎስ ፍጥረታት ፈጣሪያቸውን እንደሚያሳዩ ገልጸዋል። ልቡና ደግሞ ሰው በልቡ ውስጥ ባለው መንፈሳዊ ሕግ መልካም እንዲሠራና ከክፉ እንዲርቅ በማድረግ ዋጋ የሚከፍል አንድ አምላክ መኖሩን ይመራል። ታሪክም በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልነበረና እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደማይችል ያስረዳል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#5": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የዚህን ዘላለማዊ አምላክ መኖር ከሚያስረዱን ማስረጃዎች መካከል ፍጥረት፣ ልቡና እና ታሪክ ዋናዎቹ ናቸው። የመጀመሪያው ፍጥረት ሲሆን፣ ለማንኛውም ነገር ምክንያት አለው፤ ፍጥረትም ያለ ፈጣሪ የተገኘ አይደለም ወደሚለው እምነት ተደርሷል። ሁለተኛው ልቡና ሲሆን፣ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳነት መልካም ይሠራል ከክፉም ይርቃል፤ ይህ ዓይነቱ ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ሦስተኛው ታሪክ ሲሆን፣ ከጥንት ጀምሮ እስከ እኛበት ዘመን ድረስ አምልኮት የሌለው ሕዝብ እንደሌለ እና ሁሉም በየወገኑ አማልክትን እንደሚያመልከው ያሳያል፤ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0003",
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#6": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የእግዚአብሔርን መኖር ከፍጥረት፣ ከልቡና እና ከታሪክ ማወቅ እንችላለን። ፍጥረት ለማንኛውም ነገር ምክንያት እንዳለውና ያለ ፈጣሪ የተገኘ አለመሆኑን ያሳያል፤ ልክ ሥዕል ሠዓሊ፣ መጽሐፍ ጸሐፊ፣ ወንበር ጠራቢ እንዳለው እና ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ እንዳለው ሁሉ ማለት ነው። ልቡና ሰው በልቡ ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም እንዲሠራና ከክፉ እንዲርቅ በማድረግ ለአንድ አምላክ መኖር ይመሰክራል። ታሪክ ደግሞ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረና እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደሚችል ያስረዳል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#7": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በፍጥረት፣ በልቡና፣ በታሪክ እና በቅዱሳት መጻሕፍት እናውቃለን። ለማንኛውም ነገር ምክንያት እንዳለው ሁሉ ሥዕል ሠዓሊ፣ መጽሐፍ ጸሐፊ፣ ወንበር ጠራቢ፣ እንዲሁም የሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ እንዳለው በመረዳት ፍጥረት ያለ ፈጣሪ የተገኘ ባለመሆኑ ወደ እግዚአብሔር መኖር ይደረሳል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ መልካም እንደሚሠራና ከክፉ እንደሚርቅ፣ ይህ ሕሊና ለደግና ለክፉ ዋጋ የሚከፍል አምላክ መኖሩን እንደሚያሳይ ይታወቃል፤ እንዲሁም በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ የሰው ልጅ ታሪክ የሚያሳይ ሲሆን እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደማይችል ያስረዳል። በተጨማሪም የዘላለማዊ አምላክ መኖር በቅዱሳት መጻሕፍት ተረጋግጧል። በባሕር ላይ ተንሳፍፋ የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ፣ እግዚአብሔርም በሥጋዊ ዐይን ባይታይ በፈቃዱና በሥራው እንደሚገለጥና እንደሚታወቅ በምሳሌ ይታያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#8": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ፍጥረት፦ ለማንኛውም ነገር ምክንያት እንዳለው (ሥዕል ሠዓሊ፣ መጽሐፍ ጸሐፊ እንዳለው ሁሉ) ፍጥረትም ያለ ፈጣሪ የተገኘ አይደለም። ልቡና፦ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ መልካም ይሠራል ከክፉም ይርቃል፤ ተላልፎ ክፉ ቢሠራም ሕሊናው ይወቅሰዋል፤ ይህም ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ታሪክ፦ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ የሰው ልጅ ታሪክ ያስረዳል፤ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ። በተጨማሪም በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ ምንም በዓይነ ሥጋ ባይታይ ሁሉንም የሚመራ እግዚአብሔር እንደሆነ ማስተዋል ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ አይገልጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#2": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። «ሜሮን» ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#3": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#2": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#3": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት በተመለከተ ምንም መረጃ አይሰጡም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«አግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05#2": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«አግዚአብሔር» የሚለው ስም የባሕርይ ስም ሲሆን ትርጉሙም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05#3": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«አግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን እንደሚወሰን ሁለቱንም አይቀበልም። እግዚአብሔር በቦታና በጊዜ የማይወሰን በመሆኑ በየትም ቦታ አለ፤ ምንም እንኳ ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05#2": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር በቦታና በጊዜ አይወሰንም። ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም እንዲሁም በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05#3": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን እንደሚወሰን ሁለቱንም አይቀበልም። እግዚአብሔር ምንም አንኳን ስለ ልዕልናው በሰማይ አንደሚኖር ቢነገርም በቦታና በጊዜ አይወሰንም፤ በየትም ቦታ አለ። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#2": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መረጃዎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ ሐሳብ ስለሌላቸው ጥያቄውን ከቀረቡት ማስረጃዎች ብቻ በመነሳት መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#3": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ጽሑፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠራ በተሰጡት ምንባቦች ውስጥ አልተገለጸም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#2": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሠራ በተሰጡት ምንጮች ውስጥ የተገለጸ ነገር የለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#3": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሩ የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወይም ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04#2": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሣነት መልካም ሲሠራና ከክፉ ሲርቅ፣ እንዲሁም ክፉ ሲሠራ ሕሊናው ሲወቅሰው መልካም ለሚሠራ ዋጋ እንደሚሰጥና ክፉ ለሚሠራም እንደሚቀጣ በመመስከሩ ምክንያት፤ ይህ ውስጣዊ ምስክር ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04#3": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉንም ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05#2": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05#3": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች እንደሆኑ፣ በዚህ ዓለም በሚታዩ ፍጥረቶቹ አርሱን ያውቁ ዘንድ እንደተሳናቸው፣ ሥራውንም አያዩ ፈጣሪያቸውን እንዳላወቁ ይናገራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01#2": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች እንደሆኑ፣ በዚህ ዓለም በሚታዩ ፍጥረታት ውስጥ የሚኖረውን እርሱን ማወቅ እንደተሳናቸው እና ሥራውንም አያዩ ፈጣሪያቸውን አላወቁም ይናገራል።",
+      "abstained": false,
+      "corrected_claims": 1,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01#3": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች ናቸው፤ በሚታዩ ፍጥረቶቹ በዚህ ዓለም የሚኖር እርሱን ያውቁ ዘንድ ተሳናቸው፣ ሥራውንም አያዩ ፈጣሪያቸውን አላወቁም፤ እንዲሁም ፀሐይና ጨረቃን አይተው የፈጠራቸውን ይወቁ በማለት ይናገራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ እግዚአብሔር ገናናነቱ በሥራው ይታወቅ ዘንድ ሁሉን ካስመኖር ወደ መኖር እንዳመጣ ይናገራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02#2": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ዮሐንስ አፈወርቅ እግዚአብሔር ሁሉን ካስመኖር ወደ መኖር እንዳመጣ ይናገራል። ይህንንም ያደረገው ገናናነቱ በሥራው ይታወቅ ዘንድ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02#3": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ዮሐንስ አፈወርቅ እግዚአብሔር ሁሉን ካስመኖር ወደ መኖር እንዳመጣ ይናገራል። ይህንንም ያደረገው እግዚአብሔር ገናናነቱ በሥራው ይታወቅ ዘንድ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች መዝሙር 89፥1-2፣ ኢሳይያስ 44፥6 እና ያዕቆብ 1፥17 ናቸው። እነዚህ ጥቅሶች የተጠቀሱት እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረ፣ ዘመናትንም አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለበት መሆኑን ለማስረዳት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03#2": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ስለ እግዚአብሔር ዘለዓለማዊነት (ዘሰዓስማዊነት) የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች መዝሙር (መዝ889፤1-2)፣ ኢሳይያስ (ኢሳ. 4426) እና ያዕቆብ (ያዕ. 1፣17) ናቸው። እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረ፣ ዘመናትንም አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለበት መሆኑን ለማሳየት እነዚህ ጥቅሶች ተጠቅሰዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03#3": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረና ዘመናትን አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለ መሆኑን ለማስረዳት ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች (መዝ889፤1-2)፣ (ኢሳ. 4426) እና (ያዕ. 1፣17) እንዲሁም (ዘጸአ. 3) ናቸው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004",
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ «አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ አውነተኛና የሚገባ ነው» የሚለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04#2": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ «አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ አውነተኛና የሚገባ ነው» የሚለው ነው። እግዚአብሔር በሁሉ አውነተኛ በመሆኑና በአውነተኛነቱ ለሁሉ በትክክል ስለሚፈርድ ይህን ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04#3": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ «አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ አውነተኛና የሚገባ ነው» የሚለው ነው። ምክንያቱም እግዚአብሔር በሁሉ አውነተኛ በመሆኑና በአውነተኛነቱ ለሁሉ በትክክል ስለሚፈርድ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05#2": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05#3": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን የሚወሰን ከሆነ ሁለቱንም አይቀበልም። ምክንያቱም እግዚአብሔር በቦታና በጊዜ አይወሰንም፤ በየትም ቦታ አለ፤ ምንም እንኳ ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05#2": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን የሚወሰን መሆኑን አይቀበልም። እግዚአብሔር በቦታና በጊዜ አይወሰንም፤ በየትም ቦታ አለ። ምንም አንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05#3": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ ይህንን ሁለቱን አይቀበልም፤ ምክንያቱም እግዚአብሔር በቦታና በጊዜ የማይወሰን መሆኑ ይገለጻል። ምንም እንኳ ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም፤ እንዲሁም በዘመናት አይወሰንም ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራልና።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05#2": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05#3": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    }
+  },
+  "after": {
+    "answer-test-04": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ሲሆን፣ ትርጉሙም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#2": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ ከግዕዝ ግስ «ነስሐ» የመጣ ቃል ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#3": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ሲሆን፣ የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጠጠተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#4": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ሲሆን፣ ትርጉሙም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መጸጸቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#5": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባል አዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ አመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ በሠራው ጥፋት፣ ባደረገው ስህተትና በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መጸጸቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#6": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ነው። የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#7": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ሲሆን ትርጉሙም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ ከጥሩ ክርስቲያን ቤተ ሰብ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17#2": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-17#3": {
+      "question": "ቅዱስ ዮሐንስ አፈወርቅ መቼና የት ተወለደ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ በ347 ዓ.ም. በአንጾኪያ ከተማ ተወለደ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት የተረጋገጠ ሲሆን ከሚያስረዱን ማስረጃዎች መካከል ፍጥረት፣ ልቡና እና ታሪክ ዋናዎቹ ናቸው። ፍጥረት በሚለው ረገድ ለማንኛውም ነገር ምክንያት እንዳለው ሁሉ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እንዳለው እና ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ እንዳለው በመረዳት ፍጥረት ያለ ፈጣሪ የተገኘ አይደለም ወደሚለው እምነት ይደረሳል፤ እንዲሁም በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ በዓይነ ሥጋ ባይታይም ሁሉንም የሚመራ እግዚአብሔር መሆኑ ይታወቃል። ልቡናን በተመለከተ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም እንደሚሠራ፣ ከክፉ እንደሚርቅ እና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ይረዳል፤ ሕሊናውም ይመሰክርበታል። ታሪክን በተመለከተ ደግሞ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረና እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ በሚለው የአንድ እውነተኛ አምላክ መኖር ይታወቃል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#2": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን ከሚያስረዱን የአእምሮ ማስረጃዎች ጥቂቶቹ ፍጥረት፣ ልቡና እና ታሪክ ናቸው። ፍጥረት በሚንቀሳቀስ ነገርና በምክንያት ይታወቃል፤ ለማንኛውም ነገር እንደ ሠዓሊ፣ ጸሐፊ እና ጠራቢ ሁሉ አንቀሳቃሽ አለውና። ልቡና በሰው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም እንዲሠራና ከክፉ እንዲርቅ በማድረግ ለደግና ለክፉ ዋጋ የሚከፍል አምላክ መኖሩን ያሳያል። ታሪክ ደግሞ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልነበረና ሁሉም በየወገኑ አማልክትን ማመልኩ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደቻለ በማሳየት የአንድ እውነተኛ አምላክ መኖርን ያስረዳል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#3": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት፣ በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። የማይታይና የማይመረመር ዘለዓለማዊ አምላክ መኖሩና ራሱን ለሰው ልጆች እንደገለጠ በቅዱሳት መጻሕፍት ተረጋግጧል። ለእግዚአብሔር መኖር እንደ ምክንያት የሚጠቀሰው ለማንኛውም ነገር ምክንያት እንዳለው (ለምሳሌ ለሥእል ሠዓሊና ለወንበር ጠራቢ እንዳለ ሁሉ ፍጥረትም ያለ ፈጣሪ እንዳልተገኘ)፤ ሰው በልቡናው ባለው መንፈሳዊ ሕግ መልካም እንደሚሠራና ክፉ እንደሚርቅ፣ መልካም ለሚሠራ ዋጋ እንደሚሰጥና ክፉ ለሚሠራ እንደሚቀጣ ሕሊናው እንደሚመሰክር፤ እንዲሁም እግዚአብሔር ባይኖር ሰው የአምልኮት ጠባይ ከየት ሊያገኝ እንደማይችል ነው። ሰሎሞን ፀሐይና ጨረቃን አይተው ፈጣሪያቸውን እንዲያውቁ፣ ኢዮብ እንስሳትንና የሰማይ ወፎችን ጠይቆ የእግዚአብሔር እጅ ይህን እንዳደረገ እንዲረዳ፣ ዳዊት ሰማያት የእግዚአብሔርን ክብር እንደሚናገሩ፣ ሐዋርያው ቅዱስ ጳውሎስ እግዚአብሔር ለፍጥረቱ በሥነ ፍጥረት እንደሚታወቅ፣ እንዲሁም ቅዱስ ዮሐንስ አፈወርቅ ነፍስ በሰውነት እንቅስቃሴ እንደምትታወቅ ሁሉ እግዚአብሔርም በፈቃዱና በሥራው እንደሚታወቅ ገልጸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#4": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩ በቅዱሳት መጻሕፍት የተረጋገጠ ሲሆን፣ በፍጥረት፣ በልቡና እና በታሪክ ይታወቃል። የመጀመሪያው ፍጥረት ሲሆን፤ ለማንኛውም ነገር ምክንያት እንዳለውና ፍጥረት ያለ ፈጣሪ የተገኘ እንዳልሆነ ያሳያል። ሰሎሞን በእነዚህ በሚታዩ ፍጥረቶቹ በዚህ ዓለም የሚኖር እርሱን ያውቁ ዘንድ ተሳናቸው ብሏል። ኢዮብ እንስሶችን እና የሰማይ ወፎችን ጠይቅ ብሏል። ቅዱስ ዳዊት ሰማያት የእግዚአብሔርን ክብር ይናገራሉ፤ የሰማይ ጠፈርም የእጆቹን ሥራ ያወራል ብሏል። ቅዱስ ጳውሎስ ዓለም ከተፈጠረ ጀምሮ ታይቶ የማይታወቅ እግዚአብሔር ለፍጥረቱ በሥነ ፍጥረት ይታወቃል ብሏል። ቅዱስ ዮሐንስ አፈወርቅም እግዚአብሔር ገናናነቱ በሥራው ይታወቅ ዘንድ ሁሉን ካለመኖር ወደ መኖር አመጣ ብሏል። ሁለተኛው ልቡና ሲሆን፤ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ሦስተኛው ታሪክ ሲሆን፤ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ እና እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ እንደማይችል ያስረዳል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#5": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ለማንኛውም ነገር ምክንያት አለው፤ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ አለው፣ ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ አለው። ነፍስ በሰው ውስጥ እንደማትታይ ግን በሰውነት እንቅስቃሴ እንደምትታወቅ፣ እንዲሁም በባሕር ላይ ተንሳፍፋ ወደፊት የምትጓዝ መርከብን የሚመለከት ሰው በውስጥዋ የሚመራት ነጂ እንዳለ ማወቅ እንዳለበት ሁሉ እግዚአብሔርም በሥራው ይታወቃል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ ይህ ዓይነቱ ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ የሰው ልጅ ታሪክ ያስረዳል፤ ከጥንት ጀምሮ እስከ አለንበት ዘመን ድረስ ሁሉም በየወገኑ አማልክትን ያመልካል፤ ይህም ሁሉ የሚያሳየው የአንድ እውነተኛ አምላክ መኖርን ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#6": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት ከተረጋገጠው በተጨማሪ በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። በመጀመሪያ ፍጥረት፤ ለማንኛውም ነገር ምክንያት በመኖሩና ፍጥረት ያለ ፈጣሪ የተገኘ ባለመሆኑ ወደ እግዚአብሔር መኖር እውቀት ይመራል። በምሳሌም ሲታይ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እና ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ መኖሩ ለማንኛውም ነገር ምክንያት እንዳለው ያሳያል፤ እንዲሁም በመርከብ ምሳሌ እንደሚታየው ሁሉንም የሚመራ እግዚአብሔር መሆኑን ማስተዋል ይገባል። ሁለተኛ ልቡና፤ ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም ይሠራል ከክፉም ይርቃል፤ መልካም የሚሠራ ዋጋ እንደሚያገኝ ክፉ የሚሠራም እንደሚቀጣ ሕሊናው ይመሰክርበታል፤ ይህም ዓይነቱ ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል። ሦስተኛ ታሪክ፤ በዚህ ዓለም አምልኮት የሌለው ሕዝብ እንዳልኖረ እና ሁሉም በየወገኑ አማልክትን ማመልኩ የአንድ እውነተኛ አምላክ መኖርን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 1,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#7": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን ከፍጥረት፣ ከልቡና እና ከታሪክ ማስረጃዎች እናውቃለን። ለማንኛውም ነገር ምክንያት እንዳለው ሁሉ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እና ለሚንቀሳቀስ ነገር አንቀሳቃሽ እንዳለው በመረዳት ፍጥረት ያለ ፈጣሪ የተገኘ አለመሆኑ ይታወቃል። በባሕር ላይ የምትጓዝ መርከብ ነጂ እንዳላት ሁሉ ምንም በዓይነ ሥጋ ባይታይ ሁሉንም የሚመራ እግዚአብሔር መኖሩን ማስተዋል ይገባል። ሰው በልቡናው ባለው መንፈሳዊ ሕግ መልካም እንደሚሠራ፣ ከክፉ እንደሚርቅ እና ለደግም ሆነ ለክፉ ዋጋ የሚከፍል አንድ አምላክ መኖሩን ሕሊናው ይመሰክራል። ከጥንት ጀምሮ አምልኮት የሌለው ሕዝብ እንዳልኖረ ታሪክ ያስረዳል፤ እግዚአብሔር ባይኖር ሰው ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ?",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0003",
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-31#8": {
+      "question": "እግዚአብሔር መኖሩን በምን እናውቃለን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር መኖሩን በቅዱሳት መጻሕፍት ከተረጋገጠው በተጨማሪ ከእነዚህ የአእምሮ ማስረጃዎች ማለትም በፍጥረት፣ በልቡና እና በታሪክ እናውቃለን። ለማንኛውም ነገር ምክንያት እንዳለው ሁሉ ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እንዲሁም ለሚንቀሳቀስ ነገር ሁሉ አንቀሳቃሽ እንዳለው በመጥቀስ ፍጥረት ያለ ፈጣሪ የተገኘ እንዳልሆነ ይታወቃል። ሰው በልቡናው ውስጥ ባለው መንፈሳዊ ሕግ አነሳሽነት መልካም እንደሚሠራ፣ ከክፉ እንደሚርቅ፣ መልካም የሚሠራ ዋጋ እንደሚያገኝ ክፉ የሚሠራም እንደሚቀጣ ሕሊናው በመመሥከሩ አንድ አምላክ መኖሩ ይታወቃል። እንዲሁም ከጥንት ጀምሮ እስከ አለንበት ዘመን ድረስ አምልኮት የሌለው ሕዝብ አለመኖሩና ሁሉም አማልክትን ማመለኩ እግዚአብሔር ባይኖር ይህን የአምልኮት ጠባይ ከየት ሊያገኝ ቻለ በሚል ታሪካዊ ማስረጃ ይታወቃል። በተጨማሪም ለሥእል ሠዓሊ፣ ለመጽሐፍ ጸሐፊ፣ ለወንበር ጠራቢ እና ለሚንቀሳቀስ ነገር አንቀሳቃሽ እንዳለው ሁሉ፤ በባሕር ላይ ተንሳፍፋ የምትጓዝ መርከብ ነጂ እንዳላትም በዓይነ ሥጋ ባይታይም ሁሉንም የሚመራ እግዚአብሔር መሆኑን ማስተዋል እንደሚገባ በምሳሌ ይታያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0002",
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ከየትኞቹ ቅመሞች እንደሚሠራ አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#2": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#3": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ አይነግሩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#2": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን እንደሆኑ በተሰጡት ምንጮች ውስጥ አልተገለጸም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#3": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05#2": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-05#3": {
+      "question": "«አግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን እንደሚወሰን ሁለቱንም አይቀበልም። ምክንያቱም እግዚአብሔር በቦታና በጊዜ አይወሰንም፤ ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም እና በየትም ቦታ አለ። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05#2": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን የሚወሰን ሁለቱንም አይቀበልም። እግዚአብሔር በቦታና በጊዜ የማይወሰን በመሆኑ በየትም ቦታ አለ፤ ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት የማይወሰን በመሆኑ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-05#3": {
+      "question": "አግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን እንደሚወሰን የሚለውን አይቀበልም። እግዚአብሔር በቦታና በጊዜ አይወሰንም፤ በየትም ቦታ አለ፤ ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረና ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት በቀረቡት ምንጮች ውስጥ አልተገለጸም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#2": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጸው ሐሳብ በቀረቡት ጽሑፎች ውስጥ አልተጠቀሰም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#3": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ መረጃ አያካትቱም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በቀረቡት ማስረጃዎች መሠረት ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠራ አልተገለጸም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#2": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መጻሕፍት ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሠራ በግልጽ አልገለጹም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#3": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠራ የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04#2": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-04#3": {
+      "question": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚነግረው ውስጣዊ ምስክር ወደ ምን እውቀት ይመራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰው መልካም ሲሠራ ዋጋ እንደሚያገኝ፣ ክፉ ሲሠራም እንደሚቀጣ የሚመሰክርለት ሕሊና ለደግም ሆነ ለክፉ እንደ ሥራው ዋጋ የሚከፍል አንድ አምላክ መኖሩን ወደ ማወቅ ይመራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05#2": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር የማይችለው ነገር የለም፤ ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም ሁሉን ማድረግ ይችላል። እግዚአብሔር ራሱ ለአብርሃም ሁሉን ቻይ ነኝ ብሎ ገልጦለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-05#3": {
+      "question": "አግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል። እግዚአብሔር ራሱ ለአብርሃም «ሁሉን ቻይ ነኝ» ብሎ መገለጡ ለእግዚአብሔር የሚሳነው ነገር እንደሌለ ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች እንደሆኑ ይላል። ምክንያቱም በሚታዩ ፍጥረቶቹ በዚህ ዓለም የሚኖር እርሱን ያውቁ ዘንድ ተስኗቸዋልና ሥራውንም እያዩ ፈጣሪያቸውን አላወቁም። መጽሐፉ ፀሐይና ጨረቃን አይተው የፈጠራቸውን ይወቁ በማለት ያብራራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01#2": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች እንደሆኑና በዚህ ዓለም በሚታዩ ፍጥረታት ውስጥ የሚኖር እርሱን ያውቁ ዘንድ ተስኗቸው ሥራውን እያዩ ፈጣሪያቸውን እንዳላወቁ ይላል። ፀሐይና ጨረቃን አይተው የፈጠራቸውን ማወቅ እንደሚገባቸው ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-01#3": {
+      "question": "ሰሎሞን እግዚአብሔርን ስለማያውቁ ሰዎች ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሰሎሞን እግዚአብሔርን የማወቅ ጉድለት በልባቸው ያለባቸው ሰዎች ሁሉ በእውነት ከንቱዎች እንደሆኑና ሥራውን እያዩ ፈጣሪያቸውን ማወቅ እንዳልቻሉ ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ እግዚአብሔር ሁሉን ካለመኖር ወደ መኖር እንዳመጣው ይናገራል። ይህንን ያደረገውም ገናናነቱ በሥራው ይታወቅ ዘንድ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02#2": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ዮሐንስ አፈወርቅ እግዚአብሔር ሁሉን ካለመኖር ወደ መኖር እንዳመጣ ይናገራል። እግዚአብሔር ይህን ያደረገው ገናናነቱ በሥራው ይታወቅ ዘንድ ነው። ነፍስ በሰው ውስጥ እንደማትታይ ግን በሰውነት እንቅስቃሴ እንደምትታወቅ፣ እንዲሁም በባሕር ላይ ተንሳፍፋ የምትጓዝ መርከብ በውስጧ የሚመራት ነጂ እንዳላት ሁሉ፣ እግዚአብሔርም በሥጋዊ ዐይን ሳይታይ በፈቃዱና በሥራው እንደሚታወቅ በምሳሌ አሳይቷል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-02#3": {
+      "question": "ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ከምን እንዳመጣ ይናገራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ዮሐንስ አፈወርቅ እግዚአብሔር ፍጥረትን ሁሉ ካለመኖር ወደ መኖር እንዳመጣው ይናገራል። እግዚአብሔር ይህንን ያደረገው ገናናነቱ በሥራው ይታወቅ ዘንድ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች መዝሙር 89፥1-2፣ ኢሳይያስ 44፥6 እና ያዕቆብ 1፥17 ናቸው። እነዚህ ጥቅሶች የተጠቀሱት እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረና ዘመናትን አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለበት አምላክ መሆኑን ለማስረዳት ነው።",
+      "abstained": false,
+      "corrected_claims": 1,
+      "cited": [
+        "halewotegziabher:chunk-0001",
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03#2": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች መዝሙር 89፤1-2፣ ኢሳይያስ 44፤6 እና ያዕቆብ 1፤17 ናቸው። እነዚህ ጥቅሶች የተጠቀሱበት ምክንያት እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረ፣ ዘመናትንም አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለበት አምላክ መሆኑን ለማስረዳት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-03#3": {
+      "question": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች የትኞቹ ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ስለ እግዚአብሔር ዘለዓለማዊነት የተጠቀሱት የመጽሐፍ ቅዱስ ጥቅሶች መዝሙር 89፤1-2፣ ኢሳይያስ 44፤6 እና ያዕቆብ 1፤17 ናቸው። ምክንያቱም እግዚአብሔር በዘመናት የማይወሰን፣ ከዘመን በፊት የነበረ፣ ዘመናትንም አሳልፎ የሚኖር፣ መጀመሪያና መጨረሻ የሌለው እና በእርሱ ዘንድ ለውጥ የሌለበት በመሆኑ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የዮሐንስ ራእይ 16፤7 «አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ እውነተኛና የሚገባ ነው» የሚለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04#2": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የራእይ 16፤7 ሲሆን ዮሐንስ በራእዩ 16፤7 አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ እውነተኛና የሚገባ ነው ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "swap-04#3": {
+      "question": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "እግዚአብሔር እውነተኛ ፈራጅ መሆኑን የሚያሳየው የራእይ ጥቅስ ራእይ 16፤7 ነው። ምክንያቱም እግዚአብሔር በሁሉ እውነተኛ በመሆኑና በእውነተኛነቱ ለሁሉ በትክክል ስለሚፈርድ ነው፤ ዮሐንስም በራእዩ 16፤7 ላይ «አዎ ጌታዬ ሁሉን የምትገዛ ፍርድህ እውነተኛና የሚገባ ነው» ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05#2": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉሙ ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-direct-05#3": {
+      "question": "«እግዚአብሔር» የሚለው ስም ትርጉሙ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "«እግዚአብሔር» የሚለው የባሕርይ ስም ትርጉም ዓለምን ፈጥሮ የሚገዛ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን የሚወሰን መሆኑን አይቀበልም፤ ምክንያቱም እግዚአብሔር በቦታና በጊዜ የማይወሰን በመሆኑ በየትም ቦታ አለ፤ ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም እንዲሁም በዘመናት አይወሰንም ከዘመን በፊት ነበረ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05#2": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ እግዚአብሔር በሰማይ ብቻ እንደሚኖርና በዘመን የሚወሰን መሆኑን ፈጽሞ አይቀበልም። እግዚአብሔር በቦታና በጊዜ አይወሰንም በየትም ቦታ አለ። ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም። እንዲሁም እግዚአብሔር በዘመናት አይወሰንም፤ ከዘመን በፊት ነበረ፤ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-logical-05#3": {
+      "question": "እግዚአብሔር በሰማይ ብቻ የሚኖርና በዘመን የሚወሰን ከሆነ፣ መጽሐፉ ይህን ሁለቱንም ይቀበላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "መጽሐፉ ይህን ሁለቱንም አይቀበልም፤ ምክንያቱም እግዚአብሔር በቦታና በጊዜ አይወሰንም። ምንም እንኳን ስለ ልዕልናው በሰማይ እንደሚኖር ቢነገርም በሰማይ ብቻ አይወሰንም እንዲሁም እግዚአብሔር በዘመናት አይወሰንም ከዘመን በፊት ነበረ ዘመናትንም አሳልፎ ይኖራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል። እግዚአብሔር ራሱ ለአብርሃም «ሁሉን ቻይ ነኝ» ብሎ ገልጦለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05#2": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "typed-set20-paraphrased-05#3": {
+      "question": "እግዚአብሔር የማይችለው ነገር አለውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ለእግዚአብሔር የሚሳነው ነገር ፈጽሞ የለም፤ ሁሉን ማድረግ ይችላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "halewotegziabher:chunk-0004",
+        "yeniseha-hiywet:chunk-0109"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    }
+  }
+}

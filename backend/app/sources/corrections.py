@@ -17,13 +17,17 @@ from app.answers.passages import ParentCorpus
 
 
 class Correction(BaseModel):
-    """``old`` holds enough words around the mistake to be found only there."""
+    """``old`` holds enough words around the mistake to be found only there.
+
+    ``no_longer_needed``: the page was read again and the stored text is right now.
+    The approval stays on record.
+    """
 
     document_id: str
     pdf_page: int = Field(ge=1)
     old: str = Field(min_length=1)
     new: str = Field(min_length=1)
-    status: Literal["proposed", "approved", "rejected"]
+    status: Literal["proposed", "approved", "rejected", "no_longer_needed"]
     reviewed_by: str | None = None
     reviewed_on: str | None = None
     note: str | None = None

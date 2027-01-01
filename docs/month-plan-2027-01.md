@@ -10,25 +10,24 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 **Last updated: 1 January 2027.** Week 1. Claude's part is finished except for the steady misses and the unseen test, and most of
 Week 2 is done early. **The lead decided: no paid server** (see "Deployment options").
 
-- **Done today:** the lead approved the seventh word correction. Question 31 was asked three times: every answer is complete and none has the
-  wrong claim. The app is packed again with it.
+- **Done today:** ህላዌ እግዚአብሔር was read again from the typed letters in its PDF, and the lead approved putting it in. The old text had a mistake in
+  134 of 753 words, even in God's name. Four questions about the wrong sentences went from 1 right answer in 12 to 12 in 12. The old reading is
+  kept, with steps to undo it (`backend/data/replaced/README.md`). The app is packed again.
 - **Done on 31 December:** the first word correction is applied, so answers no longer call Joshua God (nine tries). The free search index
   is complete, and the comparison was repeated. All work is on GitHub, and a hook sends every new commit there after a safety check.
-- **Test score with the free search: 32 of 37 complete, 95 of 101 points, 5 of 5 outside questions declined.** On 27 December it was 28 and 90.
-  Most of the difference is luck between tries, so do not read it as a real step forward. Judged only by Claude.
+- **Test score with the free search: 31 of 37 complete, 94 of 101 points, 5 of 5 outside questions declined.** One point less than on 31 December:
+  question 4 left out one point in its first new try, and was complete in the other six. The main test hardly reads this book. Judged only by Claude.
 - **No wrong claim that was found is left,** but only some answers were compared with the books. The Jacob mistake in answer 13 did not come back
   in three tries, and can still happen.
-- **A better reading is ready for ህላዌ እግዚአብሔር, as a test only.** The app's text of this book has a mistake in 134 of 753 words, even in God's
-  name, and one sentence says the opposite of the page. The PDF still holds the typed letters, so an exact text is possible. The app is
-  unchanged until the lead approves. ምስጢረ ሜሮን can be read the same way. The scanned books cannot: in two of them God's name is wrong 18% of the
-  time. Report: `backend/data/evaluation/reading-check-halewotegziabher-2027-01-01-report.md`
+- **Misread letters stay in the other books.** ምስጢረ ሜሮን can be read the same way (a mistake in 56 of 688 words). አሠርቱ ትእዛዛት and ሰማዕትነት አያምልጣችሁ are
+  scans, have God's name wrong 18% of the time, and need another way.
 - **GitHub is still public.** Four files with long passages of ሃይማኖተ አበው were taken out of the unsent commits and stay on the
   laptop. The three oldest books were already public there, whole. This plan can be read there too.
 - **Not done:** nothing has run on the real host. Going back to an older version is not tried. The unseen test has no score. The steady
-  misses (14, 15, 16, 19) are not fixed. The laptop still uses the old search.
-- **Next for Claude:** the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
+  misses (14, 15, 16, 19) are not fixed. The laptop still uses the old search, with the new text in it.
+- **Next for Claude:** read ምስጢረ ሜሮን again if the lead agrees; the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
 - **Waiting on the lead:** make the GitHub repository private; make the free Render and Neon accounts and a private GitHub repository for the
-  packed app; send 30 real questions; approve the new reading of ህላዌ እግዚአብሔር; decide about the other 5 word corrections; confirm 8 test questions; check the Amharic
+  packed app; send 30 real questions; decide about reading ምስጢረ ሜሮን again, and about the other 5 word corrections; confirm 8 test questions; check the Amharic
   wording; choose testers (adults, outside Europe); ask for permissions.
 
 ## Where we start (24 December 2026)
@@ -65,7 +64,7 @@ Week 2 is done early. **The lead decided: no paid server** (see "Deployment opti
 | Steady misses 14, 15, 16, 18, 19 | **Not fixed.** The cause is known. Two general wordings were tried and neither was kept |
 | Amharic messages | Done. "The books disagree" no longer sends the reader to a priest. "Not in our books" still does. A native reader still has to check the wording |
 | Cost per question | Measured: see "Costs" |
-| Lead: approve the word corrections | **The first (31 December) and the seventh (1 January) are approved and applied.** The other five wait, as the lead asked |
+| Lead: approve the word corrections | **The first is applied (31 December).** The seventh was applied on 1 January and is no longer needed, because the book was read again. The other five wait, as the lead asked |
 | Lead: confirm 8 questions | Open: `backend/data/evaluation/answer-test-confirm-8.md` |
 | Lead: paid Gemini | **Decided: free.** The page now says what that means for privacy |
 | Lead: private repository, permissions | Open. More urgent now, because new work goes to the public repository after every commit |
@@ -93,7 +92,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | Dockerfile, address, health check, instructions | Rewritten for the free host: `docs/deploy.md`. The packed app ran on the laptop with only the host's packages: ready in 2 seconds, about 125 MB of the 512 MB. **The container itself was never built**: the host builds it |
 | Small enough for a free host | Done. The 2 GB search model on the laptop is replaced online by Google's free search. See `backend/data/evaluation/search-comparison-2026-12-27-report.md` |
 | Search index for the free host | Done on 31 December: all 978 texts. The comparison gave the same numbers as before |
-| Same score from the container | On the laptop with the free search: 32 of 37 complete, 95 of 101 points (31 December). The one wrong claim found then is fixed (1 January). **Open** on the real host |
+| Same score from the container | On the laptop with the free search: 31 of 37 complete, 94 of 101 points (1 January). The wrong claims found so far are fixed. **Open** on the real host |
 | Invite codes, limits, spending stop | Done. Online: 12 questions a person each day, because a free key answers about 250 a day for everyone. Codes and limits are kept in a free database (Neon), because the free host erases its disk. Tested with a real database of the same kind on the laptop |
 | No uploads, page pictures only | Done. The upload address and the whole PDFs are gone. A reader can open only pages that an answer showed |
 | Phone layout and feedback buttons | Done, checked on a phone-sized screen. Feedback keeps the pages, never the question, so a "wrong" click does not say what was asked |
@@ -108,8 +107,8 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 |---|---|
 | Deploy, then check speed, memory and errors on the server | Try it on a phone and send the first problems |
 | Prepare 3 to 5 new books, one at a time; run the full test after each | Supply those books as clean PDFs with permission, including one on how ሜሮን is prepared |
-| Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December. 2 corrections are applied and 5 wait for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
-| Read two books again from the typed letters inside their PDFs. Tested for ህላዌ እግዚአብሔር on 1 January, and not in the app yet | Look at the differences and approve: `backend/data/exports/reading-check-halewotegziabher.html` (on the laptop only) |
+| Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December. 1 correction is applied, 1 is no longer needed and 5 wait for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
+| Read two books again from the typed letters inside their PDFs. ህላዌ እግዚአብሔር is done and in the app (1 January). ምስጢረ ሜሮን is open | **Approved for ህላዌ እግዚአብሔር.** Decide about ምስጢረ ሜሮን, and check the 32 joined words in `backend/data/layouts/halewotegziabher.json` |
 | If time allows: test whether a second AI reading of the page picture finds the 6 known scan mistakes. If it does, build a simple review screen (page picture beside the text, suspicious places or all pages) | Try the screen on one book |
 
 **Done when:** five testers have used it, and no added book has lowered the score.

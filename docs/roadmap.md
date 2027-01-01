@@ -100,7 +100,7 @@ Lessons from M1 that change later milestones:
 - Persist OCR line boxes and per-unit character offsets.
 - Read printed page numbers and chapter/section headings where present; never invent them.
 - Three text layers (raw, corrections, normalized search text).
-- Re-extract halewotegziabher with the current extractor.
+- Done on 1 January 2027: halewotegziabher was read again, from the typed letters in its PDF.
 - Accept: integrity tests prove every chunk resolves to a registered PDF hash, a page, and text that appears on that page; no chunk mixes columns.
 
 ### M2 — Gold evaluation v4
