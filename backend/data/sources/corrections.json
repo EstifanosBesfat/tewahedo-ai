@@ -55,7 +55,9 @@
       "pdf_page": 2,
       "old": "አስንበት ዘመን",
       "new": "አለንበት ዘመን",
-      "status": "proposed",
+      "status": "approved",
+      "reviewed_by": "project owner",
+      "reviewed_on": "2027-01-01",
       "note": "The page says 'until the time we live in'. The stored word has no meaning, and an answer turned it into 'until the day of the Sabbath'."
     }
   ]

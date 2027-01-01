@@ -100,6 +100,33 @@ other 19 answers are those of 27 December.
 - The unusual claims in answers 3, 6, 8, 12, 13, 14, 15, 26, 28 and 31 were compared with the stored book text. Only answer 31's was
   also compared with the printed page.
 
+### Question 31 on 1 January 2027, with the seventh word correction
+
+The lead approved it. It changes one word in one passage (ህላዌ እግዚአብሔር, PDF page 2); the passages for question 31 stayed the same. Asked three
+times: 3 of 3 points each time, and no answer mentions the Sabbath. Results: `answer-test-results-2027-01-01-question-31.json`.
+**Judged by Claude alone.** All claims in the three answers were compared with the stored book text and fit it.
+
+- The total stays 95 of 101 points and 32 of 37 complete, because answer 31 already had its three points. No wrong claim that was found
+  is left, but only some answers were compared with the books.
+- The mistake had appeared in one of two earlier tries, so three good tries alone prove little. The stronger reason is that the wrong word
+  no longer reaches Gemini. None of the three answers used the corrected sentence.
+- Question 35 gets the same passage. Its earlier answers do not use that sentence, so it was not asked again.
+
+**The same kind of misread letter is common.** The stored text often has አ where the page prints እ. Counted on God's name alone:
+
+| Book | Stored as «አግዚአብሔር» (wrong) | Share |
+|---|---|---|
+| ህላዌ እግዚአብሔር | 29 of 29 | 100% |
+| ምስጢረ ሜሮን | 1 of 1 | 100% |
+| አሠርቱ ትእዛዛት | 61 of 336 | 18% |
+| ሰማዕትነት አያምልጣችሁ | 59 of 322 | 18% |
+| የንስሐ ሕይወት | 1 of 1,157 | under 1% |
+| ጸሎት | 0 of 16 | 0% |
+
+14 of these words from አሠርቱ ትእዛዛት and ሰማዕትነት አያምልጣችሁ were cut out of the page pictures. All 14 print እ.
+
+Gemini usually writes the right letter in its answer, but it can also guess wrong, as in question 31. Nothing was changed for this.
+
 ## When a whole book part is sent
 
 A list question ("which are the...") can get a whole part of a book when the question is close enough to the part's title.
