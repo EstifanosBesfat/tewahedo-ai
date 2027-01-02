@@ -38,6 +38,17 @@ the refusal came twice in five tries, and in none of the earlier kept results, s
 rule is right for wrong quotes. It may be too strict when only one of several sources has a wrong name.
 **What is not known:** which of the two happened. The test did not save it. Now it does (`refused` in the results).
 
+## The one word, later the same day
+
+The lead approved the waiting correction «መወስዱ» → «መወለዱ» for the old text. It changes one word in one passage, and the search finds the same passages.
+**The answers are not tested yet.** The saved requests are in `backend/data/exports/meron-word-test/`.
+
+- Ask first: `meron-wrong-01`, `set20-paraphrased-03` and `set20-direct-03`. Their answers said "taken" before.
+- Then the other questions that receive this passage: 4, 29, 35 and 40 of the main test.
+- Ask question 18 with it. Its passages do not hold this word, so nothing should change there.
+
+From now on, the "old text" in the steps below means the text with this word corrected.
+
 ## To finish it
 
 Google's 500 free requests for the day were used up. Still missing: 14 older answers and 11 extra tries with the new text, and 18 with the old.

@@ -15,7 +15,9 @@
       "pdf_page": 1,
       "old": "ከመንፈስ ቅዱስ መወስዱ",
       "new": "ከመንፈስ ቅዱስ መወለዱ",
-      "status": "proposed",
+      "status": "approved",
+      "reviewed_by": "project owner",
+      "reviewed_on": "2027-01-02",
       "note": "Changes the meaning: the page says he is born of the Holy Spirit, the scan says he is taken from Him."
     },
     {
