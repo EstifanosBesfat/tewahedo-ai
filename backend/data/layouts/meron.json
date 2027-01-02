@@ -1,0 +1,33 @@
+{
+  "document_id": "meron",
+  "notes": "The PDF cuts words at the line end without a mark. Claude listed these words by reading the printed pages; a person has not checked the list.",
+  "split_words": [
+    "ከተፈጸመለት",
+    "ቅዱስን",
+    "ተመስሎ",
+    "ጥምቀት፣",
+    "ምስጢራት",
+    "ይቀባል",
+    "ሐዋርያት",
+    "አረጋግጠዋል።",
+    "ሲተረጉም",
+    "በክርስቶስ",
+    "ዘእስክንድርያም",
+    "ምልክት",
+    "መንግሥት",
+    "በጥምቀት",
+    "«እናንተስ",
+    "የተቀበላችሁት",
+    "የቤተ",
+    "ሳሙ.10፣1፤",
+    "(የተቀደሱ",
+    "በመንፈስ",
+    "ያድርባቸዋል።",
+    "የተጠመቀዉ",
+    "የክርስትና",
+    "እንደሚገባዉ",
+    "ሃይማኖትን",
+    "አባት",
+    "ተቀብተዉ"
+  ]
+}

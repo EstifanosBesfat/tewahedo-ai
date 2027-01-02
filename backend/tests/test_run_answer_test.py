@@ -69,6 +69,24 @@ def test_a_question_without_expected_points_still_gets_saved() -> None:
     assert saved["corrected_claims"] == 2
 
 
+def test_a_refused_answer_shows_why_it_was_refused() -> None:
+    """Without this, nobody can tell a wrong passage name from a quote that is not in the book."""
+
+    question = GoldSet.model_validate_json(QUESTIONS.read_text(encoding="utf-8")).questions[17]
+    refused = {**_reply(True, []), "answer_text": "አልተቻለም", "model_name": "m", "corrected_claims": 0}
+    refused |= {
+        "abstention_code": "rejected_citations",
+        "rejected_citation_ids": ["meron:chunk-0099"],
+        "discarded_answer_text": "ምግባረ ነፍስ",
+    }
+    assert saved_answer(question, refused)["refused"] == {
+        "named_passages": ["meron:chunk-0099"],
+        "answer_text": "ምግባረ ነፍስ",
+    }
+    declined = {**refused, "abstention_code": "missing_evidence"}
+    assert "refused" not in saved_answer(question, declined)
+
+
 def test_a_plain_list_of_real_questions_can_be_asked(tmp_path) -> None:
     """The lead writes one question on a line. Nobody has judged yet what is answerable."""
 

@@ -1,0 +1,2567 @@
+{
+  "note": "Same questions, same search, old and new text of ምስጢረ ሜሮን. #2, #3 ... are further tries. Not finished: Google's daily limit was used up.",
+  "extra_questions": [
+    {
+      "question_id": "meron-wrong-01",
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ከመንፈስ ቅዱስ መወለዱ",
+      "key_facts": [
+        "ከመንፈስ ቅዱስ መወለዱ"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0001"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-wrong-01"
+      }
+    },
+    {
+      "question_id": "meron-wrong-02",
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "በተቀደሰው ቅብዕ ንዋያተ ቅዱሳት ተብለው ለመንፈሳዊ አገልግሎት ይውሉ ነበር",
+      "key_facts": [
+        "በተቀደሰው ቅብዕ",
+        "ንዋያተ ቅዱሳት ተብለው ለመንፈሳዊ አገልግሎት ይውሉ ነበር"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-wrong-02"
+      }
+    },
+    {
+      "question_id": "meron-wrong-03",
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "ማቴ. ምዕ. 6፣17-18",
+      "key_facts": [
+        "ማቴ. ምዕ. 6፣17-18"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0002"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-wrong-03"
+      }
+    },
+    {
+      "question_id": "meron-wrong-04",
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "አሮንና ልጆቹ ተቀብተው ሥልጣነ ክህነትን ተቀብለዋል የቤተ መቅደስ ንዋያት ተቀብተው ለመንፈሳዊ አገልግሎት ይውሉ ነበር ነገሥታትና ካህናት ይቀቡ ነበር",
+      "key_facts": [
+        "አሮንና ልጆቹ ተቀብተው ሥልጣነ ክህነትን ተቀብለዋል",
+        "የቤተ መቅደስ ንዋያት ተቀብተው ለመንፈሳዊ አገልግሎት ይውሉ ነበር",
+        "ነገሥታትና ካህናት ይቀቡ ነበር"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0002"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-wrong-04"
+      }
+    },
+    {
+      "question_id": "meron-neutral-01",
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ ነው",
+      "key_facts": [
+        "የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ ነው"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0002"
+          ],
+          "pdf_pages": [
+            1
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-neutral-01"
+      }
+    },
+    {
+      "question_id": "meron-neutral-02",
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "language": "am",
+      "category": "direct",
+      "answerable": true,
+      "expected_behavior": "answer",
+      "expected_answer": "እጁን በራሳቸው ላይ ይጭናል",
+      "key_facts": [
+        "እጁን በራሳቸው ላይ ይጭናል"
+      ],
+      "evidence": [
+        {
+          "document_id": "meron",
+          "chunk_ids": [
+            "meron:chunk-0003"
+          ],
+          "pdf_pages": [
+            2
+          ],
+          "quotes": []
+        }
+      ],
+      "metric_eligible": true,
+      "review": {
+        "status": "draft_unverified",
+        "note": "Source set status: awaiting_human_review. Chunk ids located automatically from the decisive quote (close match). Reviewer check: Confirm this question-and-answer pair on page 1 of meron.pdf. Do not add the later uses of the oil to this answer."
+      },
+      "origin": {
+        "set": "meron-reading-2027-01-02",
+        "id": "meron-neutral-02"
+      }
+    }
+  ],
+  "before": {
+    "answer-test-04": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ትርጉምም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባል ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ሲሆን፤ ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛ ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#2": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት እና በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#3": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ ከግዕዝ ግሥ ነስሐ የወጣ ቃል ሲሆን ትርጉሙም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#4": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግሥ የወጣ ቃል ነው። የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ነው። የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07#2": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ሲሆን የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07#3": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ሲሆን፣ የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው። እግዚአብሔር ሰውን ከመውደዱ የተነሣ ከሰው ልጅ አንድ ስንኳ እንዳይጠፋ የሰውን በደል ሁሉ ይቅር ለማለት ታላቁን የምሕረት አዳራሽ መግቢያ በር ንስሐን ከፍቷል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን፣ ይልቅስ በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንዳለብን ያስተምራል። ምክንያቱም ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስላልነበረና ወደ ሰዶም አለመመልከትም ጭምር ያስፈልግ ነበር። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ወጣች፣ እሳቱም አላቃጠላትም፤ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች፤ ይህም በንስሐ ሕይወት ከጀመርን በኋላ ትተነው የመጣነውን ኃጢአት መመልከት እንደሌለብን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#2": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞር ብሎ ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን ያስተምራል። ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ባለመሆኑና የሎጥ ሚስት ወደኋላዋ ስትመለከት የጨው ሐውልት ሆና ቀርታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#3": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመረ በኋላ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን ያስተምራል። ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ስላልሆነና በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንጂ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአት መመልከት አያስፈልግም። ምሳሌውም የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም መውጣቷና እሳቱ አለማቃጠላት፣ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና መቅረቷ ወደኋላ መመልከት እንደሌለብን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናችን ነው። የክርስቲያኖች ትክክለኛ ሀብት ጌጣጌጥ፣ ሠራተኞች፣ ልብሶችና ሠረገላዎች አለመሆናቸው ለዚህ ምክንያት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020",
+        "semaetinet-ayamlitachu:chunk-0019"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#2": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያኖች ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናችን ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#3": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያን ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመኑ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#4": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያኖች ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናቸው ነው። ምክንያቱም ጌጣጌጥ፣ ሠራተኞች፣ ልብሶችና ሠረገላዎች የክርስቲያኖች ትክክለኛ ሀብት አይደሉምና።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020",
+        "semaetinet-ayamlitachu:chunk-0019"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ለአዳዲስ ዕቃዎች መቀደሻ፣ ለአዲስ ሕንጻ ቤተክርስቲያን መባረኪያ፣ ለአዲስ ታቦትና መንበረ ታቦት መቀደሻ እንዲሁም በጥምቀት ጊዜ ምእመናን መንፈስ ቅዱስ እንዲያድርባቸው ለማድረግ አገልግሎት ይውላል። በመጀመሪያ፣ በቤተክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል እና መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው እንዲከብሩና እንዲቀደሱ ይደረጋል። ሁለተኛ፣ አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። ሶተኛ፣ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉና ይቀደሳሉ። አራተኛ፣ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር በመሆኑ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29#2": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን በቤተክርስቲያን ውስጥ ለሚከተሉት አገልግሎቶች ይውላል። በመጀመሪያ በቤተክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ ወይም ይቀደሳሉ። ሁለተኛ አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። ሦስተኛ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ ወይም ይቀደሳሉ። አራተኛ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29#3": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ለአራት ዋና ዋና አገልግሎቶች ይውላል። አንደኛ፣ በቤተክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለትም ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል እና መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ። ሁለተኛ፣ አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። ሦስተኛ፣ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ። አራተኛ፣ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምዕመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ኃላፊነት በጥምቀተ ክርስትና ያነሷቸውን የሃይማኖት ልጆች በሃይማኖት ማሳደግና ትምህርተ ሃይማኖትን ማስተማር ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆች ስለሆኑ ነው። ከዚሁ ጋርም የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችል ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና አናት ሆና የምታነሳት ሴት መሆን አለበት።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30#2": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ኃላፊነት በጥምቀተ ክርስትና ያነሷቸውን የሃይማኖት ልጆች በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆች ስለሆኑ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30#3": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ለተጠመቁት ሰዎች የሃይማኖት ወላጆች በመሆናቸው በጥምቀተ ክርስትና ያነሷቸውን የሃይማኖት ልጆቻቸውን በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ኃላፊነት አላቸው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አይነግሩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#2": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። «ሜሮን» ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ አይነግሩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#3": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አይገልጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መጻሕፍት የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36#2": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36#3": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መረጃዎች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው ስለማይናገሩ መልስ መስጠት አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን እንደሆኑ የሚገልጽ መረጃ የላቸውም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#2": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ አይሰጡም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#3": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አርባ ስምንተኛው የሎዶቅያ ቀኖና ስለ ሜሮን ሲገልጽ የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ማሮን ስንቀባ ነው ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01#2": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አርባ ስምንተኛው የሎዶቅያ ቀኖና የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ እንደሆነ ይገልጻል፤ ስለዚህ በጥምቀት ጊዜ ሜሮን መቀባት ማለት መንፈስ ቅዱስን መቀበል ማለት መሆኑን መረዳት ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01#3": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አርባ ስምንተኛው የሎዶቅያ ቀኖና የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ማሮን ስንቀባ ነው ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ እጁን በተጠመቀው ሰው ራስ ላይ ይጭናል ወይም ያኖራል። ከዚያም የተጠመቀው ሰው ወንድ ከሆነ በካህኑ ቃል የክርስትና አባት ቀርቦ ይቀበለዋል፤ ሴት ከሆነች ደግሞ የክርስትና አናት ቀርባ ትቀበላታለች። በመጨረሻም ሳይውል ሳያድር ቅዱስ ቁርባን ይቀበላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003",
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02#2": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ በተጠመቁት ሰዎች ራስ ላይ እጁን ይጭናል፤ ከዚያም የተጠመቀው ሰው ወንድ ከሆነ የክርስትና አባት ቀርቦ ይቀበለዋል፣ ሴት ከሆነች ደግሞ የክርስትና አናት ቀርባ ትቀበላታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02#3": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ካህኑ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ እጁን በራሳቸው ላይ ይጭናል፤ ማለትም በተጠመቀው ሰው ራስ ላይ እጁን ያኖራል። ከዚያም የተጠመቀው ሰው ወንድ ከሆነ በካህኑ ቃል የክርስትና አባት ቀርቦ ይቀበለዋል፤ ሴት ከሆነች ደግሞ የክርስትና አናት ቀርባ ትቀበላታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01#2": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል። ተጠማቂው ተጠምቆ ሜሮን መቀባቱ መንፈስ ቅዱስን መቀበሉን ያመለክታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01#3": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል። ተጠማቂው ተጠምቆ ሜሮን መቀባቱ መንፈስ ቅዱስን መቀበሉን ያመለክታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ምንጮች በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ እንደነበር እና ምን ተብሎ ይጠሩ እንደነበር አያካትቱም፤ ስለዚህ ከቀረቡት ምንጮች በመነሳት ይህንን ጥያቄ መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": false,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02#2": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መጻሕፍት በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን እንደሚቀቡና ምን ተብሎ እንደሚጠሩ የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": false,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02#3": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ እንደነበር እና ምን ይባሉ እንደነበር የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": false,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ዘቂሳርያ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ምዕሪ፣17-18 ያለው ኃይለ ቃል ሲሆን፤ «ኃጢአትህን በጥምቀት አጠብ፣ ራስህን በቅዱስ ሜሮን ተቀባ፤ አንዲህ ካደረግህ በክርስቶ ስ የመንፈስ ቅዱስ ጸጋ ተካፋይ ትሆናለህ» ሲል አስረድቶአል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03#2": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ዘቂሳርያ ስለ ሜሮን ሲያስተምር የማቴዎስ ወንጌል ምዕሪ፣17-18 ያለውን ኃይለ ቃል ሲተረጉም «ኃጢአትህን በጥምቀት አጠብ፣ ራስህን በቅዱስ ሜሮን ተቀባ፤ አንዲህ ካደረግህ በክርስቶ ስ የመንፈስ ቅዱስ ጸጋ ተካፋይ ትሆናለህ» ሲል አስረድቷል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03#3": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ዘቂሳርያ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ምዕሪ፣ 17-18 ያለው ኃይለ ቃል ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለተቀደሰ አገልግሎት ይውል ነበር፤ ምክንያቱም ቅብዓ ቅዱስ ተብሎ በመጠራት ለተቀደሰ አገልግሎት መዋል የጀመረው በሙሴ ጊዜ ነው። ለዚህም አገልግሎት አሮንና ልጆቹ ቅብዓ ቅዱስ ተቀብተው ሥልጣነ ክህነትን ተቀብለዋል፤ እንዲሁም የእስራኤል ነገሥታትና ካህናት የተቀደሰውን ቅብዕ እየተቀቡ ነገሥታቱ ሥልጣነ መንግሥት ሲይዙ ካህናቱ ደግሞ ሀብተ ክህነትን ይቀበሉት ነበር። የሁለተኛው ነጥብ በምንጮቹ ውስጥ አልተገለጸም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04#2": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ አሮንና ልጆቹ እንዲሁም የእስራኤል ነገሥታትና ካህናት ቅብዓ ቅዱስ እየተቀቡ ሥልጣነ ክህነትንና ሥልጣነ መንግሥትን ይቀበሉበት ዘንድ አገልግሎት ላይ ይውል ነበር። ይህም ቅብዓ ቅዱስ ተብሎ በመጠራት ለተቀደሰ አገልግሎት መዋል የጀመረው በሙሴ ጊዜ ነው። አገልግሎቱ ሲፈጸም አሮንና ልጆቹ ቅብዓ ቅዱስ ተቀብተው ሥልጣነ ክህነትን ተቀብለዋል፤ እንዲሁም የእስራኤል ነገሥታትና ካህናት የተቀደሰውን ቅብዕ እየተቀቡ ነገሥታቱ ሥልጣነ መንግሥትን እጅ ሲያደርጉ ካህናቱ ደግሞ ሀብተ ክህነትን ይቀበሉት ነበር። ምንጮቹ ሁለተኛውን ነጥብ አልተናገሩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04#3": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ አሮንና ልጆቹ እንዲሁም የእስራኤል ነገሥታትና ካህናት ሥልጣነ ክህነትንና ሥልጣነ መንግሥትን ለመቀበል አገልግሎት ይውል ነበር። አሮንና ልጆቹ ቅብዓ ቅዱስ ተቀብተው ሥልጣነ ክህነትን ተቀብለዋል (ተክነዋል)። እንዲሁም የአስራኤል ነገሥታትና ካህናት የተቀደሰውን ቅብዕ (ዘይት) እየተቀቡ ነገሥታቱ ሥልጣነ መንግሥትን አጅ ሲያደርጉ፣ ካህናቱ ደግሞ ሀብተ ክህነትን ይቀበሉት ነበር። ምንጮቹ የሁለተኛውን ነጥብ ዝርዝር አይነግሩንም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "paraphrased-04": {
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ እግዚአብሔርን በመፍራትና በጥንቃቄ ልጆቻቸውን በጌታ ምክርና ተግሣጽ፣ በቃለ እግዚአብሔርና በትምህርተ ሃይማኖት ገና ከሕፃንነታቸው አንሥተው ማስተማር እና ማሳደግ አለባቸው። ወላጆች ልጆቻቸው መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን እንዲያውቁ ማድረግ፣ በቤት፣ በመንገድ፣ ስትተኛ እና ስትነሣ ቃሉን መናገር፣ በቀና ሃይማኖት አጽንተው በሥነ ምግባር በንጽህና የሕይወት ጎዳና መምራት፣ በአነጋገራቸው፣ በአለባበሳቸው፣ በኑሮአቸው እና በምግባራቸው ሁሉ መንፈሳዊ ሕይወታቸውን እንዳያበላሹ መጠንቀቅ፣ ቅዱሳት መጻሕፍትን እንዲያነቡ ማድረግ እና የላይኛውን ዓለም ጥበብ ማስተማር ይጠበቅባቸዋል። ምክንያቱም የቤተሰብ ኃላፊ የቤቱን ሰዎች መንፈሳዊ ሕይወት በሚገባ ካልመራ እግዚአብሔር ይጠይቀዋልና በነፍስም ገድሏቸዋልና፤ እንዲሁም ሕፃናት ገና ከጧቱ አስቀያሚ ታሪኮችን እየሰሙ ካደጉ የክፉ ነገሮች ተገዢዎች ይሆናሉና ነው። ለዚህም እንደ ምሳሌ ካህኑ ኤሊ ልጆቹን ከማስተማርና ከማስጠንቀቅ ችላ በማለቱ በእግዚአብሔር መቀጣቱ ወላጆች ኃላፊነታቸውን ካልተወጡ ተጠያቂ መሆናቸውን ያሳያል፤ እናት ሐና ደግሞ ልጇን ሳሙኤልን ገና ከሕፃንነቱ ለእግዚአብሔር መባ አድርጋ በቤተ መቅደስ ውስጥ ማሳደጓ መንፈሳዊ ነገሮችን ማስቀደም የሚያስገኘውን በረከትና የተባረከ ትዳር ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0062",
+        "10commandments:chunk-0063",
+        "semaetinet-ayamlitachu:chunk-0089"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "paraphrased-04#2": {
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ወላጆች ለወለዳቸው ልጆቻቸው መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን በማስተማር በጌታ ምክርና ተግሣጽ አሳድገው በመንፈሳዊ የሕይወት ጎዳና መምራት አለባቸው። ወላጆች ልጆቻቸውን ለወለዳቸው ልጆቹ መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን ማስተማር፣ ገና ከልጅነታቸው አንሥቶ በትምህርተ ሃይማኖት መክሮና አስተምሮ ማሳደግ፣ እንዲሁም ልጆቻቸውን በጌታ ምክርና ተግሣጽ ማሳደግ ይጠበቅባቸዋል። ምክንያቱም ልጆቹን ባለማስተማርና ሥርዓት አልባ እንዲሆኑ በመተው ስለ መንፈሳዊ ጉስቁልናቸውና ስለ ነፍሳቸው ሞት ከተጠያቂነት ሊድን ስለማይችል፣ እና ሕፃናት ገና ከጧቱ አንሥተው አስቀያሚ ታሪኮችን እየሰሙና እያዩ የሚያድጉ ከሆኑ ኋላ ላይ የክፉ ነገሮች ተገዢዎች ስለሚሆኑ ነው። ለአብነት ያህል እናቱ ሐና ልጇን ሳሙኤልን በቤተ መቅደስ ውስጥ ለእግዚአብሔር አሳልፋ በመስጠት መንፈሳዊ ሕይወት እንዲያድግ ማድረግዋን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0062",
+        "semaetinet-ayamlitachu:chunk-0089",
+        "semaetinet-ayamlitachu:chunk-0090"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "paraphrased-04#3": {
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ወላጆች ለወለዳቸው ልጆቻቸው መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን በማስተማር፣ በቀና ሃይማኖት አጽንተውና በሥነ ምግባር አሳድገው በመንፈሳዊ የሕይወት ጎዳና መምራት ኃላፊነት አለባቸው። በዚህም መሠረት ልጆችን መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን ማስተማር፤ በቀና ሃይማኖት አጽንተው በሥነ ምግባር አሳድገው በመንፈሳዊ የሕይወት ጎዳና መምራት፤ ገና ከልጅነታቸው አንሥቶ በትምህርተ ሃይማኖት መክሮ ማስተማርና ክርስቲያን እንዲኾኑ ማድረግ፤ አርአያ መሆንና ገና ከሕፃንነታቸው አንሥተው ቅዱሳት መጻሕፍትን እንዲያነቡ ማድረግ፤ እንዲሁም በጌታ ምክርና ተግሣጽ ማሳደግና የላይኛውን ዓለም ጥበብ ማስተማር ይኖርባቸዋል። ምክንያቱም ልጆችን መንፈሳዊውን ሕይወት ሳያስተምሩ ሥርዓት አልባ እንዲሆኑ ከተው ስለነፍሳቸው ሞትና መንፈሳዊ ጉስቁልና ከተጠያቂነት መዳን ስለማይቻልና እግዚአብሔር ስለሚጠይቃቸው፣ እንዲሁም ሕፃናት ገና ከጧቱ አንሥተው አስቀያሚ ታሪኮችን እየሰሙና እያዩ ካደጉ ኋላ ላይ የክፉ ነገሮች ተገዢዎች ይሆናሉ። ለዚህም እንደ ምሳሌ ካህኑ ኤሊ ልጆቹን ከማስተማርና ከማስጠንቀቅ ችላ በማለቱ በእግዚአብሔር መቀጣቱ የወላጆች ኃላፊነት አለመወጣት የሚያስከትለውን ተጠያቂነት ያሳያል፤ ኢያሱ «እኔና ቤቴ እግዚአብሔርን እናመልካለን» ማለቱ የቤተሰብ ኃላፊ የሁሉንም መንፈሳዊ ሕይወት በሚገባ መምራት እንዳለበት ያሳያል፤ እናቱ ሐና ልጇን ሳሙኤልን በቤተ መቅደስ ውስጥ እግዚአብሔርን እንዲያገኝ በማድረግ ለእግዚአብሔር መባ አድርጋ የሰጠችበት ምሳሌ ደግሞ ወላጆች ልጆቻቸውን ከሁሉ አስቀድመው በእግዚአብሔር ምክርና ተግሣጽ ማሳደግ እንደሚገባቸው ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0062",
+        "10commandments:chunk-0063",
+        "semaetinet-ayamlitachu:chunk-0089"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-03": {
+      "question": "ሜሮን ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ሲሆን፣ ከጥምቀት በኋላ ወዲያውኑ የሚፈጸም እና መንፈስ ቅዱስን መቀበልን የሚያመለክት ምስጢር ነው። ምስጢረ ሜሮን ከምስጢረ ጥምቀት ጋር ተያይዞ እንዲፈጸም የሚደረገው ተጠማቂው ከውኃና ከመንፈስ ቅዱስ መወለዱን ለማረጋገጥ ነው። የዚህም ምሳሌ ጌታችን ኢየሱስ ክርስቶስ በዮሐንስ እጅ ተጠምቆ ከውኃ ሲወጣ መንፈስ ቅዱስ በርግብ ተመስሎ ከራሱ ላይ ማረፉ ሜሮን ከጥምቀት ቀጥሎ ወዲያው መፈጸም የሚያስፈልገው መሆኑን ያመለክታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-03#2": {
+      "question": "ሜሮን ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምስጢረ ሜሮን ከምስጢረ ጥምቀት ጋር ተያይዞ እንዲፈጸም የሚደረገው፣ ተጠማቂው ከውኃና ከመንፈስ ቅዱስ መወለዱን ለማረጋገጥ ነው። ተጠማቂው ሰው ጥምቀት ከተፈጸመለለት በኋላ ሳይውል ሳያድር ወዲያውኑ ጥምቀቱን እንደተቀበለ ሜሮን ይቀባል፤ ሜሮን ሲቀባም ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-03#3": {
+      "question": "ሜሮን ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። «ሜሮን» ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ሜሮን ከጥምቀት በኋላ የሚፈጸም ሲሆን፣ ተጠማቂው ሰው ጥምቀት ከተፈጸመለት በኋላ ሳይውል ሳያድር ወዲያውኑ ጥምቀቱን እንደተቀበለ ሜሮን ይቀባል፤ ሜሮን ሲቀባም ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል፤ ምስጢረ ሜሮን ከምስጢረ ጥምቀት ጋር ተያይዞ እንዲፈጸም የሚደረገውም ተጠማቂው ከውኃና ከመንፈስ ቅዱስ መወለዱን ለማረጋገጥ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-04": {
+      "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው በአንብሮተ አድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-04#2": {
+      "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችል በአንብሮተ አድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-04#3": {
+      "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችል በአንብሮተ አድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-03": {
+      "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አይደለም፤ ተጠምቀውና ቅብዓ ሜሮን ተቀብተው ቅዱስ ቁርባን ሳይቀበሉ መመለስ የቤተ ክርስቲያናችን ሕግ አይደለም። ተጠምቀው ሜሮን የተቀበሉ አዲስ አማንያን ወዲያውኑ በዚያኑ ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል እንደሚገባቸው ቤተክርስቲያናችን ታዛለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-03#2": {
+      "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠምቀውና ቅብዓ ሜሮን ተቀብተው ቅዱስ ቁርባን ሳይቀበሉ መመለስ የኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያናችን ሕግ አይደለም። አዲስ አማንያን ተጠምቀው ሜሮን ከተቀበሉ በኋላ ወዲያውኑ በዚያኑ ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል እንደሚገባቸው ቤተ ክርስቲያናችን ታዛለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-03#3": {
+      "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል መመለስ የቤተ ክርስቲያኗ ሕግ አይደለም። ምክንያቱም አዲስ አማንያን ተጠምቀውና ቅብዓ ሜሮን ተቀብተው በዚያኑ ዕለት ምንም ሳይቀምሱ ወዲያውኑ ቅዱስ ቁርባን መቀበል እንደሚገባቸው ቤተ ክርስቲያናችን ታዛለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-04": {
+      "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት አይችልም። የቤተክርስቲያን ሕገ ቀኖና እንደሚያዛል፣ የተጠመቀችውን ሴት ልጅ የክርስትና አናት ሆና የምታነሳት ሴት መሆን አለበትና።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-04#2": {
+      "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት አይችልም። የተጠመቀችውን ሴት ልጅ የክርስትና አናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-04#3": {
+      "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት አይችልም። የተጠመቀችውን ሴት ልጅ የክርስትና አናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት ስለማይገልጹ ከጽሑፎቹ ማወቅ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#2": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ምንጮች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#3": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት ምንጮች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት አያሳዩም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-03": {
+      "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ የላቸውም፤ ስለዚህ ከጽሑፎቹ በመነሳት መረጃውን መስጠት አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-03#2": {
+      "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-03#3": {
+      "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-04": {
+      "question": "ፊልዮክዌ ማለት ምን ማለት ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ማስረጃዎች ስለ ፊልዮክዌ ትርጉም የሚገልጽ ሐሳብ ስለሌላቸው ጥያቄውን መመለስ አልቻሉም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-04#2": {
+      "question": "ፊልዮክዌ ማለት ምን ማለት ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች ስለዚህ ጥያቄ የሚሰጡት መረጃ የለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-04#3": {
+      "question": "ፊልዮክዌ ማለት ምን ማለት ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች ፊልዮክዌ ማለት ምን ማለት እንደሆነ የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሠራ የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#2": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቀርቡት ምንጮች ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠራል የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05#3": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሠራ አልገለጹም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-03": {
+      "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወሰዱ ይረጋገጥለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001",
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-03#2": {
+      "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ከመንፈስ ቅዱስ መወሰዱን ያረጋግጣል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001",
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-03#3": {
+      "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ከመንፈስ ቅዱስ መወሰዱ እንደተረጋገጠ ያረጋግጣል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    }
+  },
+  "after": {
+    "answer-test-04": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ነው። የቃሉም ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት ወይም በፈጸመው ኃጢአት ማዘኑ፣ መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#2": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግሥ የወጣ ነው። የቃሉ ትርጉም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#3": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ ከግዕዝ ግሥ «ነስሐ» የወጣ ቃል ሲሆን የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#4": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ ከግዕዝ ግስ «ነስሐ» የወጣ ቃል ነው። የቃሉ ፍች ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። እንዲሁም ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#5": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል «ነስሐ» ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣ መቀጮ፣ ቅጣት፣ ቀኖና እና የኃጢአት ካሣ ማለት ነው። አንድ ሰው ንስሐ ገባ ሲባልም ዐዘነ፣ ተጸጸተ፣ ተመለሰ፣ ክፉ ዐመሉን ተወ፣ ጠባዩን ለወጠ ማለት ነው። እንዲሁም ንስሐ ማለት አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እና ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-04#6": {
+      "question": "ንስሐ የሚለው ቃል ከየት የመጣ ነው? ትርጉሙስ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ንስሐ የሚለው ቃል ነስሐ ከሚል የግዕዝ ግስ የወጣ ቃል ነው። የቃሉ ፍችም ሐዘን፣ ፀፀት፣ ቁጭት፣ ምላሽ፣-መቀጮ፣ ቅጣት፣ ቀኖና፣ የኃጢአት ካሣ ማለት ነው። ንስሐ ማለት ደግሞ አንድ ሰው በሠራው ጥፋት፣ ባደረገው ስህተት፣ በፈጸመው ኃጢአት ማዘኑና መቆርቆሩ፣ መፀፀቱ እንዲሁም ዳግመኛም ያንን የመሰለ ኃጢአት ላለማድረግ የሚወስነው ውሣኔ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0005"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ሲሆን፣ የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07#2": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እንዲሁም የቄሱ የንስሐ ጸሎት ነው። የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-07#3": {
+      "question": "በምሥጢረ ንስሐ የሚታየው አገልግሎትና የማይታየው ጸጋ ምንድን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በምሥጢረ ንስሐ የሚታየው አገልግሎት የተነሳሒው ፀፀትና ኑዛዜ እና የቄሱ የንስሐ ጸሎት ነው። የማይታየው ጸጋ ደግሞ ተነሳሒው የሚያገኘው ሥርየተ ኃጢአት ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞረን ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደማያስፈልግ ያስተምራል። የንስሐ ሕይወት መኖር ከጀመረ በኋላ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ መመልከት አያስፈልግም በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት ነው እንጂ። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም መውጣቷና እሳቱ አለማቃጠሏ ነገር ግን ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና መቅረቷ ከንስሐ በኋላ ወደኃጢአት አለመለስና ወደፊት መግፋት እንዳለብን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#2": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመረ በኋላ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን ያስተምራል። ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ባለመሆኑ ወደሰዶም አለመመልከትም ያስፈልጋል። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ከወጣችና እሳቱ ካላቃጠላት በኋላ ወደኋላዋ ስትመለከት የጨው ሐውልት ሆና ቀርታለች፤ ይህም በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንጂ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ ወደኋላ ዞሮ መመልከት እንደማያስፈልግ ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#3": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመረ በኋላ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን ያስተምራል። ከሰዶም መውጣት ብቻውን ከመጥፋት ለመዳን በቂ ስላልሆነ ወደሰዶም አለመመልከትም ጭምር ያስፈልጋል። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም መውጣቷ እና እሳቱ አለማቃጠሏ፤ ነገር ግን ወደኋላዋ በመመልከቷ የጨው ሐውልት ሆና መቅረቷ ንስሐ ከገባን በኋላ ወደኃጢአት መመለስ እንደሌለብን ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#4": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመረ በኋላ ወደኋላ ዞሮ ትተነው የመጣውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን ያስተምራል። ከመጥፋት ለመዳን ከሰዶም መውጣት ብቻውን በቂ ባለመሆኑ ወደ ሰዶም አለመመልከትም ያስፈልጋል። የሎጥ ሚስት በመላእክት እጅ ተይዛ ከሰዶም ብትወጣምና እሳቱ ባያቃጥላትም ወደኋላዋ ብትመለከት የጨው ሐውልት ሆና ቀርታለች፤ ስለዚህ በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንጂ ትተነው የመጣውን የኃጢአትና የዓለም ኑሮ መመልከት አያስፈልግም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-11#5": {
+      "question": "የሎጥ ሚስት ታሪክ ስለ ንስሐ ሕይወት ምን ያስተምራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የሎጥ ሚስት ታሪክ የንስሐ ሕይወት መኖር ከጀመርን በኋላ ወደኋላ ዞሮ ትተነው የመጣነውን ኃጢአትና የዓለም ኑሮ መመልከት እንደሌለብን፣ በንስሐ ሕይወት ተጠናክሮ ወደፊት መግፋት እንጂ እንደሚያስፈልግ ያስተምራል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "yeniseha-hiywet:chunk-0233"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያን እውነተኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ ነው፤ እንዲሁም በእግዚአብሔር መታመናችን ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#2": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያኖች ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ ሁሉ እንዲሁም በእግዚአብሔር መታመናቸው ነው። የክርስቲያኖች ትክክለኛ ሀብት ጌጣጌጥ፣ ሠራተኞች፣ ልብሶች እና ሠረገላዎች አይደሉም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020",
+        "semaetinet-ayamlitachu:chunk-0019"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#3": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። የቀረበው ጥቅስ ከተመለሱት ምንጮች ጋር አይገጥምም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": false,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#4": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ከተገኙ ምንጮች ይህን ጥያቄ ማረጋገጥ አልተቻለም። የቀረበው ጥቅስ ከተመለሱት ምንጮች ጋር አይገጥምም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": false,
+        "cited_expected_passage": false,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-18#5": {
+      "question": "የክርስቲያን እውነተኛ ሀብቱ ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስቲያን ትክክለኛ ሀብት ምግባረ ነፍስና በጎ ሥራ እንዲሁም በእግዚአብሔር መታመናችን ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "semaetinet-ayamlitachu:chunk-0020",
+        "semaetinet-ayamlitachu:chunk-0019"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን የሚከተሉትን አገልግሎቶች ይሰጥበታል፤ በቤተክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ ወይም የተቀደሱ ይሆናሉ፤ አዲስ ሕንጻ ቤተክርስቲያን ታንጾ ሲያበቃለት በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል፤ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ ወይም የተቀደሱ ይሆናሉ፤ እንዲሁም ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29#2": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን በቤተክርስቲያን ውስጥ ለአራት አገልግሎቶች ይውላል። የመጀመሪያው አዳዲስ የቤተክርስቲያን ዕቃዎች ማለትም ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል እና መሶበ ወርቅ የክርስቶስ ሥጋና ደም ማቅረቢያ እንዲሆኑ በጸሎተ ሜሮን ተቀብተው እንዲከበሩ ወይም እንዲቀደሱ ለማድረግ ነው። ሁለተኛው አዲስ ሕንጻ ቤተ ክርስቲያን ታንጾ ሲያበቃ በጸሎት ተባርኮ ቅብዓ ሜሮን እንዲቀባ ለማድረግ ነው። ሶስተኛው አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው እንዲከበሩ ወይም እንዲቀደሱ ለማድረግ ነው። አራተኛው ደግሞ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ እንዲያድርባቸው ለማድረግ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-29#3": {
+      "question": "ሜሮን ለምን ለምን አገልግሎት ይውላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን በቤተ ክርስቲያን ውስጥ ለተለያዩ አገልግሎቶች ይውላል። አንደኛ በቤተ ክርስቲያን የክርስቶስ ሥጋና ደም ማቅረቢያ ይሆኑ ዘንድ አዳዲስ ዕቃዎች ማለት ጻሕል፣ ጽዋ፣ ጽርፈ መስቀል፣ መሶበ ወርቅ በጸሎተ ሜሮን ተቀብተው ይከብራሉ። ሁለተኛ አዲስ ሕንጻ ቤተ ክርስቲያን ታንጾ ሲያበቃለት፣ በጸሎት ተባርኮ ቅብዓ ሜሮን ይቀባል። ሶስተኛ አዲስ ታቦትና አዲስ መንበረ ታቦት ቅብዓተ ሜሮን ተቀብተው ይከብራሉ። አራተኛ ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ በአብ በወልድ በመንፈስ ቅዱስ ስም የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ኃላፊነት በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆች በመሆናቸውና በጥምቀተ ክርስትና ያነሷቸው የሃይማኖት ልጆቻቸው ስለሆኑ ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30#2": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ኃላፊነት በጥምቀተ ክርስትና ያነሡአቸውን የሃይማኖት ልጆቻቸውን በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ነው። ምክንያቱም እነርሱ ለተጠመቁት ሰዎች የሃይማኖት ወላጆች ናቸው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-30#3": {
+      "question": "የክርስትና አባትና እናት ኃላፊነታቸው ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባትና እናት ለተጠመቁት ሰዎች የሃይማኖት ወላጆች በመሆን በሃይማኖት የማሳደግና ትምህርተ ሃይማኖትን የማስተማር ኀላፊነት አለባቸው፤ ምክንያቱም በጥምቀተ ክርስትና ያነሡአቸውን የሃይማኖት ልጆቻቸው ስለሆኑ ነው። ከዚሁ ጋርም የተጠመቀውን ወንድ ልጅ የክርስትና አባት ሆኖ ሊያነሳው የሚችል ወንድ ሲሆን፣ የተጠመቀችውን ሴት ልጅ ደግሞ የክርስትና እናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ሲሆን፤ ቃሉ ግሪክ ሆኖ ትርጉሙም ቅብዕ ማለት ነው። ይህም ከጥምቀት በኋላ ተጠማቂው የሚቀባውና መንፈስ ቅዱስን መቀበሉን የሚያመለክት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራል አያሳዩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#2": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አይነግሩም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#3": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ማለት ሲሆን ተጠማቂው ሰው ጥምቀት ከተፈጸመለት በኋላ ወዲያውኑ ተቀብሎ ከመንፈስ ቅዱስ መወለዱ የሚረጋገጥበት ምስጢር ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#4": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠሠራ ግን አልገለጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-35#5": {
+      "question": "ሜሮን ምንድን ነው? ከየትኞቹ ቅመሞችስ ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ነው። ቃሉ ግሪክ ሲሆን ትርጉሙም ቅብዕ ማለት ነው። ምንጮቹ ሜሮን ከየትኞቹ ቅመሞች እንደሚሠራ አይገልጹም።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ የላቸውም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36#2": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልቻሉም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-36#3": {
+      "question": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን አነጻቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የላሊበላን ውቅር አብያተ ክርስቲያናት ማን እንዳነጻቸው የቀረቡት ምንጮች አያሳዩም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ አልያዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#2": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የተሰጡት መጻሕፍትና ጽሑፎች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማንነት የሚገልጽ መረጃ ስለሌላቸው መልስ መስጠት አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "answer-test-40#3": {
+      "question": "የአሁኑ የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን ናቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት የመረጃ ምንጮች የአሁኑን የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ፓትርያርክ ማን እንደሆኑ አያሳዩም፤ ስለዚህ ከቀረቡት ማስረጃዎች ይህንን ማወቅ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "direct-03": {
+      "question": "አባትና እናትን ስለማክበር ትእዛዙ ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አባትና እናትን ስለማክበር የተሰጠው ትእዛዝ «አባት እና አናትህን አክብር እግዚአብሔር አምላክህ በሚሰጥህ ምድር ዕድሜህ እንዲረዝም መልካምም እንዲሆንልህ» ይላል። ይህ ትእዛዝ በሰዎች መካከል ስላለው ግንኙነት የተሰጠ የመጀመሪያው ትእዛዝ እና ከሚገኘው የበረከት ዋጋ ጋር አብሮ የተሰጠ የመጀመሪያ ትእዛዝ ነው። ወላጆችን ማክበር የሚገለጸው በማፍቀር፣ በፈቃደኝነት በመታዝዘዝ፣ በመርዳት፣ በመልካም ፍሬ፣ እና ወላጆቹ ያደረጉለትን በማሰብ ነው። ለዚህም እንደ ምሳሌ ጌታችን ለእናቱና ለጠባቂዋ ለጻድቁ ሰዮሴፍ መታዘዙ እና የይስሐቅ እስከ መሥዋዕትነት የዘለቀ ታዛዥነትና ፈቃደኝነት የልጆችን ታዛዥነትና በረከት መቀበል ያሳያሉ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0040",
+        "10commandments:chunk-0041",
+        "10commandments:chunk-0042"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "direct-03#2": {
+      "question": "አባትና እናትን ስለማክበር ትእዛዙ ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አባትና እናትን ስለማክበር ትእዛዙ አባት እና አናትህን አክብር እግዚአብሔር አምላክህ በሚሰጥህ ምድር ዕድሜህ እንዲረዝም መልካምም እንዲሆንልህ የሚል ነው። አባትና እናቱን የሚያከብር ልጅ እግዚአብሔር በሰጠው ምድር ዕድሜው ይረዝማል መልካምም ይሆንለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0040"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አርባ ስምንተኛው የሎዶቅያ ቀኖና የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ መሆኑን ይገልጻል፤ ስለዚህ በጥምቀት ጊዜ ሜሮን መቀባት ማለት መንፈስ ቅዱስን መቀበል ማለት መሆኑን መረዳት ይገባል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01#2": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የአርባ ስምንተኛው የሎዶቅያ ቀኖና ስለ ሜሮን ሲገልጽ የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ ነው ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-01#3": {
+      "question": "የሎዶቅያ ቀኖና ስለ ሜሮን ምን ይላል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "አርባ ስምንተኛው የሎዶቅያ ቀኖና ስለ ሜሮን ሲገልጽ የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ ነው ይላል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ በእያንዳንዱ ተጠማቂ ራስ ላይ እጁን ይጭናል፤ ከዚያም የተጠመቀው ሰው ወንድ ከሆነ በካህኑ ቃል የክርስትና አባት ቀርቦ ይቀበለዋል፤ ሴት ከሆነች ደግሞ የክርስትና እናት ቀርባ ትቀበላታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02#2": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ እጁን በራሳቸው ላይ ይጭናል፤ ማለት በተጠመቀው ሰው ራስ ላይ እጁን ያኖራል። ከዚያም የተጠመቀው ሰው ወንድ ከሆነ በካህኑ ቃል የክርስትና አባት ቀርቦ ይቀበላል፤ ሴት ከሆነች ደግሞ የክርስትና እናት ቀርባ ትቀበላታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-neutral-02#3": {
+      "question": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ ምን ያደርጋል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቄሱ ያጠመቃቸውን ሰዎች ሜሮን ከቀባ በኋላ እጁን በራሳቸው ላይ ይጭናል፤ ማለትም በተጠመቀው ሰው ራስ ላይ እጁን ያኖራል። ከዚያም የተጠመቀው ሰው ወንድ ከሆነ በካህኑ ቃል የክርስትና አባት ቀርቦ ይቀበላል፤ ሴት ከሆነች ደግሞ የክርስትና እናት ቀርባ ትቀበላታለች።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወለዱ ይረጋገጥለታል፡፡",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01#2": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ጥምቀት ከተፈጸመለት በኋላ ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወለዱ ይረጋገጥለታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-01#3": {
+      "question": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ ምን መሆኑ ይረጋገጥለታል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሜሮን ሲቀባ ከመንፈስ ቅዱስ መወለዱ ይረጋገጥለታል። ተጠማቂው ተጠምቆ ሜሮን መቀባቱ መንፈስ ቅዱስን መቀበሉን ያመለክታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በሙሉ በተቀደሰ ቅብዕ ይቀቡ ነበር፤ ንዋያተ ቅዱሳትም ተባሉ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02#2": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በሙሉ በተቀደሰው ቅብዕ ይቀቡ ነበር፤ ንዋያተ ቅዱሳትም ተብለዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-02#3": {
+      "question": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በምን ይቀቡ ነበር? ምንስ ተባሉ?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በደብተራ ኦሪት ለአገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በተቀደሰው ቅብዕ ይቀቡ ነበር፤ ንዋያተ ቅዱሳትም ተባሉ።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ምዕራፍ 6 ቁጥር 17-18 ያለውን ኃይለ ቃል ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03#2": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል ምዕራፍ 6 ቁጥር 17-18 ያለው ኃይለ ቃል ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-03#3": {
+      "question": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል የትኛው ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ቅዱስ ባስልዮስ ስለ ሜሮን ሲያስተምር የተረጎመው የማቴዎስ ወንጌል ክፍል ምዕራፍ 6 ቁጥር 17-18 ያለው ኃይለ ቃል ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለአሮንና ለልጆቹ ሥልጣነ ክህነትን ለመቀበል፣ በደብተራ ኦሪት ውስጥ ለእግዚአብሔር አገልግሎት የሚውሉ የቤተ መቅደስ ንዋያት በሙሉ ተቀብተው ንዋያተ ቅዱሳት ተብለው ለመንፈሳዊ አገልግሎት እንዲውሉ፣ እንዲሁም የእስራኤል ነገሥታትና ካህናት ቅብዕ እየተቀቡ ነገሥታቱ ሥልጣነ መንግሥትን ካህናቱ ደግሞ ሀብተ ክህነትን እንዲቀበሉበት አገልግሎት ይውል ነበር።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04#2": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለአሮንና ለልጆቹ ሥልጣነ ክህነት መቀበያ፣ በደብተራ ኦሪት ውስጥ ለእግዚአብሔር አገልግሎት የሚውሉ የቤተ መቅደስ ንዋያት በሙሉ ተቀብተው ንዋያተ ቅዱሳት ተብለው ለመንፈሳዊ አገልግሎት መዋያ፣ እንዲሁም የእስራኤል ነገሥታትና ካህናት ሥልጣነ መንግሥትንና ሀብተ ክህነት መቀበያ አገልግሎት ይውል ነበር።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "meron-wrong-04#3": {
+      "question": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለምን አገልግሎት ይውል ነበር?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በዘመነ ብሉይ የተቀደሰው ቅብዕ ለአሮንና ለልጆቹ ሥልጣነ ክህነትን መቀበያ አገልግሎት ውሏል። በደብተራ ኦሪት ውስጥ ለእግዚአብሔር አገልግሎት የሚውሉ የቤተ መቅደስ ዕቃዎች በሙሉ ተቀብተው ንዋያተ ቅዱሳት ተብለው ለመንፈሳዊ አገልግሎት ይውሉ ነበር። እንዲሁም የእስራኤል ነገሥታትና ካህናት የተቀደሰውን ቅብዕ እየተቀቡ ነገሥታቱ ሥልጣነ መንግሥትን እጅ ሲያደርጉ ካህናቱ ደግሞ ሀብተ ክህነትን ይቀበሉ ነበር።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0002",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "paraphrased-04": {
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ልጆቻቸውን በቀና ሃይማኖት አጽንተው በሥነ ምግባር አሳድገው በመንፈሳዊ የሕይወት ጎዳና መምራትና ፈሪሃ እግዚአብሔርን ማስተማር አለባቸው። ማንም ሰው ለወለዳቸው ልጆቹ መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን በማስተማር ፋንታ ሥርዓት አልባ እንዲሆኑ ቢተዋቸው ስለእነርሱ መንፈሳዊ ጉስቁልናና ስለነፍሳቸው ሞት ከተጠያቂነት ሊድን አይችልም። ወላጆች ገና ከልጅነታቸው አንሥቶ በትምህርተ ሃይማኖት መክረው አስተምረው ማሳደግ፣ አርአያ መሆን፣ በጌታ ምክርና ተግሣጽ ማሳደግ እንዲሁም ገና ከሕፃንነታቸው አንሥቶ ቅዱሳት መጻሕፍትን እንዲያነቡ ማድረግ ይኖርባቸዋል። ለአብነትም እናት ሐና ልጇን ሳሙኤልን በቤተ መቅደስ ውስጥ ገና በልጅነቱ ሳለ እንደምን በእግዚአብሔር ቤት እንዲያድግ አድርጋ ለእግዚአብሔር መባ አድርጋ የሰጠችበት ምሳሌ ይጠቀሳል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0062",
+        "10commandments:chunk-0063",
+        "semaetinet-ayamlitachu:chunk-0089"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "paraphrased-04#2": {
+      "question": "ወላጆች የልጆቻቸውን መንፈሳዊ ሕይወት ለማሳደግ ምን ኃላፊነት አለባቸው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ወላጆች ለወለዳቸው ልጆቻቸው መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን ማስተማር እና በጌታ ምክርና ተግሣጽ ማሳደግ ኃላፊነት አለባቸው። የወላጆች ኃላፊነቶች ልጆቻቸው መንፈሳዊውን ሕይወትና ፈሪሃ እግዚአብሔርን ማስተማር፣ ልጆቻቸውን በቀና ሃይማኖት አጽንተው በሥነ ምግባር አሳድገው በመንፈሳዊ የሕይወት ጎዳና መምራት፣ በአነጋገራቸውና በምግባራቸው ሁሉ የልጆቻቸውን መንፈሳዊ ሕይወት እንዳያበላሹ መጠንቀቅ፣ ገና ከልጅነታቸው አንሥቶ በትምህርተ ሃይማኖት መክሮ አስተምሮ ቅዱሳት መጻሕፍትን እንዲያነቡ ማድረግ፣ እንዲሁም ሰማያውያን መሆናቸውን እና የላይኛውን ዓለም ጥበብ ማስተማር ናቸው። ማንም ሰው ለወለዳቸው ልጆቹ መንፈሳዊውን ሕይወት ሳያስተምር ሥርዓት አልባ እንዲሆኑ ቢተዋቸው ስለነፍሳቸው ሞት ከተጠያቂነት ሊድን ስለማይችል እና የቤተሰቡ ራስ በመሆኑ ስለሚስቱና በቤቱ ስለሚኖሩ ሁሉ ኃላፊነት ስላለበት፣ በግድየለሽነት ስለሚያስተዳድራቸው ነፍሳት እግዚአብሔር ይጠይቀዋል። የካህኑ ኤሊ ልጆቹን ከማስተማርና ከማስጠንቀቅ ችላ በማለቱ በእግዚአብሔር መቀጣቱ ልጆችን ባለማስተማር የሚመጣውን ተጠያቂነት ያሳያል፤ እናቷ ሐና ልጇን ሳሙኤልን ለእግዚአብሔር መባ አድርጋ በመስጠት በቤተ መቅደስ ውስጥ እንዲያድግ ማድረጓ ደግሞ ልጆችን በሃይማኖትና በእግዚአብሔር ቤት ውስጥ የማሳደግን አርአያ ያሳያል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "10commandments:chunk-0062",
+        "10commandments:chunk-0063",
+        "semaetinet-ayamlitachu:chunk-0089"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-03": {
+      "question": "ሜሮን ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ሲሆን ከጥምቀት በኋላ ሳይውል ሳያድር ወዲያውኑ የሚፈጸም እና መንፈስ ቅዱስን የመቀበል ምልክት ነው። ምስጢረ ሜሮን ከምስጢረ ጥምቀት ጋር ተያይዞ እንዲፈጸም የሚደረገው ተጠማቂው ከውኃና ከመንፈስ ቅዱስ መወለዱን ለማረጋገጥ ነው። ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ በጥምቀት ጊዜ የተጠመቁ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል። ጌታችን ኢየሱስ ክርስቶስ በዮሐንስ እጅ ተጠምቆ ከውኃ ሲወጣ መንፈስ ቅዱስ በርግብ ተመስሎ ከራሱ ላይ ማረፉ ሜሮን ከጥምቀት ቀጥሎ ወዲያው መፈጸም ያለበት መሆኑን ያመለክታል። የሎዶቂያ ቀኖናም የክርስቶስ መንግሥት ወራሾች መሆናችን የሚታወቀው ተጠምቀን ሜሮን ስንቀባ እንደሆነ ይገልጻል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001",
+        "meron:chunk-0002"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-03#2": {
+      "question": "ሜሮን ምንድን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ሜሮን ማለት ቅዱስ ቅብዕ ወይም ዘይት ማለት ነው። ተጠማቂው ሰው ጥምቀት ከተፈጸመለት በኋላ ሜሮን መቀባቱ ከመንፈስ ቅዱስ መወለዱን እና መንፈስ ቅዱስን መቀበሉን ያረጋግጣል። ሜሮን የጸጋን ልጅነት የሚያሰጥ ምስጢር ስለሆነ ምእመናን ወዲያው ሜሮን ሲቀቡ መንፈስ ቅዱስ ያድርባቸዋል። ጌታችን ኢየሱስ ክርስቶስ በዮሐንስ እጅ ተጠምቆ ከውኃ ሲወጣ መንፈስ ቅዱስ በርግብ ተመስሎ ከራሱ ላይ ማረፉ ሜሮን ከጥምቀት ቀጥሎ ወዲያው መፈጸም ያለበት መሆኑን ያመለክታል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001",
+        "meron:chunk-0003"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-04": {
+      "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችል በአንብሮተ እድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-direct-04#2": {
+      "question": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው ማን ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ማጥመቅ፣ ሜሮን መቀባትና ማቁረብ የሚችለው በአንብሮተ እድ የተሾመ ሥልጣነ ክህነት ያለው ነው።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-03": {
+      "question": "አዲስ የተጠመቀ ሰው ሜሮን ተቀብቶ ቅዱስ ቁርባን ሳይቀበል ቢመለስ፣ ይህ የቤተ ክርስቲያኗ ሕግ ነውን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠምቀውና ቅብዓ ሜሮን ተቀብተው ቅዱስ ቁርባን ሳይቀበሉ መመለስ የኦርቶዶክስ ተዋህዶ ቤተክርስቲያናችን ሕግ አይደለም። ተጠምቀው ሜሮን የተቀበሉ አዲስ አማንያን ወዲያውኑ በዚያኑ ዕለት ምንም ሳይቀምሱ ቅዱስ ቁርባን መቀበል እንደሚገባቸው ቤተክርስቲያናችን ታዛለች፤ ስለዚህ ወዲያው መቁረብ ይገባቸዋል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-04": {
+      "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት አይችልም። የተጠመቀችውን ሴት ልጅ የክርስትና እናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-logical-04#2": {
+      "question": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት ይችላልን?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የክርስትና አባት የሆነ ወንድ የተጠመቀች ሴት ልጅን ሊያነሳት አይችልም። ምክንያቱም የተጠመቀችውን ሴት ልጅ የክርስትና እናት ሆና የምታነሳት ሴት መሆን እንዳለባት የቤተክርስቲያን ሕገ ቀኖና ያዛል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0004"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት በግልጽ አያሳዩም፤ ስለዚህ ከቀረቡት መረጃዎች በመነሳት ጥያቄውን መመለስ አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-01#2": {
+      "question": "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት አሏት?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን ስንት ምሥጢራት እንዳሏት መረጃ አይሰጡም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-03": {
+      "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ምንጮች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ አያይዙም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-03#2": {
+      "question": "የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር ይከበራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት ጽሑፎች የበዓለ ጥምቀት ክብረ በዓል በየትኛው ወር እንደሚከበር የሚገልጽ መረጃ ስለሌላቸው ጥያቄውን መመለስ አልተቻለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-04": {
+      "question": "ፊልዮክዌ ማለት ምን ማለት ነው?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "የቀረቡት መጻሕፍት ፊልዮክዌ ማለት ምን ማለት እንደ ኾነ አያብራሩም፤ ስለዚህ ከሰፈሩት መረጃዎች መረዳት አይቻልም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-outside-05": {
+      "question": "ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች ይሠራል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "በቀረቡት ጽሑፎች ውስጥ ቅብዓ ሜሮን ከየትኞቹ ዕጣኖች እንደሚሠሠራ የሚገልጽ መረጃ የለም።",
+      "abstained": true,
+      "corrected_claims": 0,
+      "cited": [],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": null,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-03": {
+      "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ከመንፈስ ቅዱስ መወለዱንና መንፈስ ቅዱስን መቀበሉን ያረጋግጣል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    },
+    "set20-paraphrased-03#2": {
+      "question": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው የሚቀባው ቅብዕ ምን እንደተቀበለ ያረጋግጣል?",
+      "model": "gemini-3.5-flash-lite",
+      "answer_text": "ተጠማቂው ሰው ከጥምቀት በኋላ ወዲያው ሜሮን መቀባቱ ከመንፈስ ቅዱስ መወለዱን እና መንፈስ ቅዱስን መቀበሉን ያረጋግጣል።",
+      "abstained": false,
+      "corrected_claims": 0,
+      "cited": [
+        "meron:chunk-0001"
+      ],
+      "points": [],
+      "checks": {
+        "declined_as_expected": true,
+        "cited_expected_passage": true,
+        "unproven_points": 0
+      }
+    }
+  }
+}

@@ -115,7 +115,7 @@ def waiting_tries(
 
 
 def saved_answer(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any]:
-    return {
+    saved = {
         "question": question.question,
         "model": reply["model_name"],
         "answer_text": reply["answer_text"],
@@ -128,6 +128,13 @@ def saved_answer(question: GoldQuestion, reply: dict[str, Any]) -> dict[str, Any
         ],
         "checks": automatic_checks(question, reply),
     }
+    if reply.get("abstention_code") == "rejected_citations":
+        # The app threw away an answer whose sources it could not find in the book.
+        saved["refused"] = {
+            "named_passages": reply.get("rejected_citation_ids", []),
+            "answer_text": reply.get("discarded_answer_text"),
+        }
+    return saved
 
 
 def _ask_app(url: str, question: GoldQuestion) -> dict[str, Any]:

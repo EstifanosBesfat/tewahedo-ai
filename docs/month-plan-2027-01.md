@@ -7,27 +7,34 @@ The product decisions in `roadmap.md` still apply. This plan only sets the order
 
 ## Where we stopped
 
-**Last updated: 1 January 2027.** Week 1. Claude's part is finished except for the steady misses and the unseen test, and most of
+**Last updated: 2 January 2027.** Week 1. Claude's part is finished except for the steady misses and the unseen test, and most of
 Week 2 is done early. **The lead decided: no paid server** (see "Deployment options").
 
-- **Done today:** ህላዌ እግዚአብሔር was read again from the typed letters in its PDF, and the lead approved putting it in. The old text had a mistake in
-  134 of 753 words, even in God's name. Four questions about the wrong sentences went from 1 right answer in 12 to 12 in 12. The old reading is
-  kept, with steps to undo it (`backend/data/replaced/README.md`). The app is packed again.
+- **Tested on 2 January and taken out again: a new reading of ምስጢረ ሜሮን.** Four questions about its wrong or missing lines went from 0 right answers in 12 to
+  12 in 12. But question 18, about another book, was refused in 2 of 5 tries, which never happened before. The lead's rule was to undo it if
+  answers get worse, so the app has the old text. The test is not finished, because Google's daily limit was used up. The new text is ready.
+  Report: `backend/data/evaluation/reading-check-meron-2027-01-02-report.md`
+- **New finding: lost lines.** The old cleaning step dropped the first line of text on five pages of አሠርቱ ትእዛዛት (25, 38, 44, 46, 47) and three lines of
+  ምስጢረ ሜሮን. The app cannot answer from them. Not repaired yet.
+- **Done on 1 January:** ህላዌ እግዚአብሔር was read again from the typed letters in its PDF, and this text is in the app. Four questions about its wrong sentences
+  went from 1 right answer in 12 to 12 in 12. The old reading is kept (`backend/data/replaced/README.md`).
 - **Done on 31 December:** the first word correction is applied, so answers no longer call Joshua God (nine tries). The free search index
   is complete, and the comparison was repeated. All work is on GitHub, and a hook sends every new commit there after a safety check.
 - **Test score with the free search: 31 of 37 complete, 94 of 101 points, 5 of 5 outside questions declined.** One point less than on 31 December:
   question 4 left out one point in its first new try, and was complete in the other six. The main test hardly reads this book. Judged only by Claude.
-- **No wrong claim that was found is left,** but only some answers were compared with the books. The Jacob mistake in answer 13 did not come back
+- **One known wrong claim is left:** "taken from the Holy Spirit" (ምስጢረ ሜሮን, page 1). Only some answers were compared with the books. The Jacob mistake in answer 13 did not come back
   in three tries, and can still happen.
-- **Misread letters stay in the other books.** ምስጢረ ሜሮን can be read the same way (a mistake in 56 of 688 words). አሠርቱ ትእዛዛት and ሰማዕትነት አያምልጣችሁ are
-  scans, have God's name wrong 18% of the time, and need another way.
+- **Misread letters stay in the other books.** The old text of ምስጢረ ሜሮን says "taken" from the Holy Spirit where the page says "born", and answers repeat it. አሠርቱ ትእዛዛት and
+  ሰማዕትነት አያምልጣችሁ are scans, have God's name wrong 18% of the time, and need another way.
+- **Testing and readers share Google's limit of 500 requests a day.** A day like 2 January would leave nothing for the testers. Before the beta starts, tests
+  need their own Google project or a fixed time.
 - **GitHub is still public.** Four files with long passages of ሃይማኖተ አበው were taken out of the unsent commits and stay on the
   laptop. The three oldest books were already public there, whole. This plan can be read there too.
 - **Not done:** nothing has run on the real host. Going back to an older version is not tried. The unseen test has no score. The steady
   misses (14, 15, 16, 19) are not fixed. The laptop still uses the old search, with the new text in it.
-- **Next for Claude:** read ምስጢረ ሜሮን again if the lead agrees; the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
+- **Next for Claude:** find out why question 18 was refused, and finish the test of ምስጢረ ሜሮን; the lost lines of አሠርቱ ትእዛዛት; the steady misses, and the unseen test as soon as the questions arrive. Then the first start on the real host.
 - **Waiting on the lead:** make the GitHub repository private; make the free Render and Neon accounts and a private GitHub repository for the
-  packed app; send 30 real questions; decide about reading ምስጢረ ሜሮን again, and about the other 5 word corrections; confirm 8 test questions; check the Amharic
+  packed app; send 30 real questions; decide about the other 5 word corrections (one is the "taken" mistake in ምስጢረ ሜሮን); confirm 8 test questions; check the Amharic
   wording; choose testers (adults, outside Europe); ask for permissions.
 
 ## Where we start (24 December 2026)
@@ -92,7 +99,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | Dockerfile, address, health check, instructions | Rewritten for the free host: `docs/deploy.md`. The packed app ran on the laptop with only the host's packages: ready in 2 seconds, about 125 MB of the 512 MB. **The container itself was never built**: the host builds it |
 | Small enough for a free host | Done. The 2 GB search model on the laptop is replaced online by Google's free search. See `backend/data/evaluation/search-comparison-2026-12-27-report.md` |
 | Search index for the free host | Done on 31 December: all 978 texts. The comparison gave the same numbers as before |
-| Same score from the container | On the laptop with the free search: 31 of 37 complete, 94 of 101 points (1 January). The wrong claims found so far are fixed. **Open** on the real host |
+| Same score from the container | On the laptop with the free search: 31 of 37 complete, 94 of 101 points (1 January). One wrong claim is known (ምስጢረ ሜሮን, "taken"). **Open** on the real host |
 | Invite codes, limits, spending stop | Done. Online: 12 questions a person each day, because a free key answers about 250 a day for everyone. Codes and limits are kept in a free database (Neon), because the free host erases its disk. Tested with a real database of the same kind on the laptop |
 | No uploads, page pictures only | Done. The upload address and the whole PDFs are gone. A reader can open only pages that an answer showed |
 | Phone layout and feedback buttons | Done, checked on a phone-sized screen. Feedback keeps the pages, never the question, so a "wrong" click does not say what was asked |
@@ -108,7 +115,7 @@ Christmas (ገና) is on 7 January, so the lead's list is short.
 | Deploy, then check speed, memory and errors on the server | Try it on a phone and send the first problems |
 | Prepare 3 to 5 new books, one at a time; run the full test after each | Supply those books as clean PDFs with permission, including one on how ሜሮን is prepared |
 | Fix the worst scanning errors through a correction list; the original text stays unchanged. Built on 26 December. 1 correction is applied, 1 is no longer needed and 5 wait for approval in `backend/data/sources/corrections.json` | Check the listed words against the printed pages |
-| Read two books again from the typed letters inside their PDFs. ህላዌ እግዚአብሔር is done and in the app (1 January). ምስጢረ ሜሮን is open | **Approved for ህላዌ እግዚአብሔር.** Decide about ምስጢረ ሜሮን, and check the 32 joined words in `backend/data/layouts/halewotegziabher.json` |
+| Read two books again from the typed letters inside their PDFs. ህላዌ እግዚአብሔር is done and in the app (1 January). ምስጢረ ሜሮን was tested and taken out again (2 January); its test must be finished | **Approved for both books.** Check the joined words in `backend/data/layouts/halewotegziabher.json` (32) and `meron.json` (27) |
 | If time allows: test whether a second AI reading of the page picture finds the 6 known scan mistakes. If it does, build a simple review screen (page picture beside the text, suspicious places or all pages) | Try the screen on one book |
 
 **Done when:** five testers have used it, and no added book has lowered the score.
